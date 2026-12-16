@@ -1,82 +1,19 @@
 # CertiCut
 
-Reference implementation and reproducibility materials for **Representation Dependence of Optimal Cut Placement in Quasiprobability Circuit Cutting**.
+Code, benchmark data, and manuscript sources for **Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits** (Phung Trong Hung & Huong Bui).
 
-The study asks whether two semantics-preserving gate-level representations of the same logical circuit can induce different resource-optimal fragment placements under an independent gate-level quasiprobability-decomposition (QPD) cost model.
+## Overview
 
-## Scientific scope
+Under an independent gate-level quasiprobability-decomposition (QPD) cutting model, semantically equivalent gate-level representations of the same logical unitary can induce disjoint optimal fragment placements. This repository provides:
 
-The primary model fixes the logical wire set, fragment count, and capacity family, and changes only the gate-level circuit representation. The independent-QPD objective is optimized as a weighted graph-partitioning problem in log-overhead units. Cross-representation regret is evaluated over optimal-placement sets rather than one arbitrary solver-returned optimum.
+- Exact capacitated $K$-way MIP and exhaustive partition solvers (`certicut/optimization/`),
+- Set-level cross-representation regret evaluation and scale-invariant $\ell_1$ perturbation bounds,
+- Two-qubit block consolidation (`Collect2qBlocks` + `ConsolidateBlocks`) and independent Weyl-decomposition single-gate QPD cost verification across 50,049 gate occurrences,
+- Executable multi-qubit counterexamples—Sleator–Weinfurter $\mathrm{CCP}(\alpha)_{0,1,2}\cdot R_{ZZ}(\pi/16)_{2,3}$ and Toffoli carry-fanout $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$—across eight compiler pipelines, certified global-optimality `find_cuts` runs (`minimum_reached=True`), and unbiased Monte Carlo QPD finite-shot simulations.
 
-The primary model does **not** claim general joint-QPD optimality, wire-cut optimality, routing-aware optimality, hardware-noise optimality, or end-to-end device performance.
+## Quick start (verify all manuscript tables and claims in under 1 minute)
 
-## Canonical representation experiment
-
-The manuscript's representation-regret table is generated from one canonical result file:
-
-```text
-results/e12_representation_placement_regret.json
-```
-
-Every E12 record uses the same symmetric near-balanced capacity policy in both exhaustive and SCIP tiers:
-
-```text
-L_k = floor(n/K)
-U_k = ceil(n/K)
-```
-
-The derived machine-readable summary is:
-
-```text
-results/e12_canonical_summary.json
-```
-
-and the manuscript table rows are generated from that summary pipeline rather than maintained manually:
-
-```text
-paper/tables/e12_regret_rows.tex
-```
-
-Reproduce the canonical experiment, summary, and release regression checks with:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\reproduce_e12.py
-```
-
-## Semantic checks
-
-Paired circuits are generated from the same deterministic MQT Bench source and carry a parameter-sensitive SHA-256 source fingerprint covering instruction order, wire indices, numeric parameters, dimensions, and global phase. Where practical, provenance is supplemented by an independent semantic check:
-
-- small pairs: dense Qiskit `Operator` comparison up to global phase;
-- medium QAOA/QFT/exact-QPE pairs at `n=12,14,16`: MQT QCEC 3.10.0 equivalence checking up to global phase;
-- other tractable expanded pairs: deterministic random-statevector action checks up to global phase;
-- deepest pairs that are not independently simulated: explicitly marked `by_construction` in the result record.
-
-A `by_construction` record is provenance evidence, not a formal equivalence proof. The verification method is stored per result row.
-
-All symbolic MQT source parameters are bound to the same fixed value `pi/4` before either representation is generated; the representation study is therefore a fixed-instance benchmark rather than a parameter sweep.
-
-Independent exhaustive audits additionally reproduce both `n=14` QPE positive cases and all six medium QFT negative cases. See `results/e12_qpe14_exhaustive_audit.json` and `results/e12_qft_exact_set_audit.json`.
-
-## Repository layout
-
-```text
-certicut/             Core Python package
-scripts/              Public canonical reproduction/generation runners
-results/              Canonical and supporting experiment outputs
-results/legacy/       Superseded historical artifacts, excluded from manuscript evidence
-paper/                LaTeX manuscript, figures, generated tables, references
-reproducibility/      Reference environment and environment verifier
-tests/                Unit and release-regression tests
-requirements.txt      Direct pinned dependencies
-requirements-lock.txt Fully resolved Python environment used for the release
-```
-
-## Reference environment
-
-The release is validated with Python 3.11.9, Qiskit 2.5.1, Qiskit Addon Cutting 0.10.0, Qiskit Aer 0.17.2, PySCIPOpt 6.2.1, SCIP 10.0.2, MQT Bench 2.2.2, MQT QCEC 3.10.0, and KaHIP 3.25 on the Windows reference platform recorded in `results/final_manifest.json`.
-
-Create and verify a clean environment:
+Validated with Python 3.11.9, Qiskit 2.5.1, Qiskit Addon Cutting 0.10.0, Qiskit Aer 0.17.2, PySCIPOpt 6.2.1, SCIP 10.0.2, MQT Bench 2.2.2, and MQT QCEC 3.10.0.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -86,25 +23,32 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-See `reproducibility/ENVIRONMENT.md` for numerical-reproducibility semantics and the exact E12 protocol. Floating-point SCIP results are interpreted at the recorded solver tolerances; bit-for-bit equality across operating systems is not claimed.
+## Reproducing the benchmark suites
 
-## Manuscript
+All manuscript tables and figures can be reproduced from the top-level runners in `scripts/`:
+
+| Script | Scope |
+| --- | --- |
+| `scripts/run_benchmarks.py` | 96-instance MQT Bench cross-representation benchmark (Table 1 & Table 2) |
+| `scripts/run_grover_statevector_check.py` | Independent Qiskit Aer Haar-random statevector equivalence check for deep Grover pairs (`n=12, 14, 16`) |
+| `scripts/run_block_consolidation_benchmark.py` | 53-configuration two-qubit block consolidation evaluation (Table 3) |
+| `scripts/run_weyl_cost_check.py` | Independent Weyl-decomposition QPD extent check across 50,049 gate occurrences |
+| `scripts/run_normalization_limits_benchmark.py` | Commuting rewrites, $\mathrm{CCP}(\alpha)$ & Toffoli carry-fanout counterexamples across 8 pipelines, certified `find_cuts`, and seed-8 resynthesis checks (Table 4) |
+| `scripts/run_scale_swap_qaoa_benchmark.py` | Scale-invariant perturbation bounds, QPE virtual-SWAP ablation, non-uniform weighted QAOA sweep, and Grover relative-tolerance checks |
+| `scripts/run_finite_shot_and_find_cuts.py` | 100-trial full-term and unbiased Monte Carlo QPD ideal-Aer finite-shot simulations (Table 6) and QPE `find_cuts` comparison |
+| `scripts/run_taxonomy_and_scaling_benchmark.py` | Three-regime ($\Delta^{\min}, \Delta^{\max}$) taxonomy, $K\ge3$ orbitope ablation, `wire_lo=True` `find_cuts`, generic-state and depolarizing-noise Monte Carlo (Table 7), and scalable modular $n=12$--$24$ circuits (Table 5) |
+
+## Repository layout
 
 ```text
-paper/certicut.tex
-paper/certicut.pdf
+certicut/             Core Python package (ingestion, QPD costs, interaction graphs, MIP/exact solvers)
+scripts/              Benchmark and verification runners
+results/              JSON outputs and SHA-256 release manifest (results/final_manifest.json)
+paper/                LaTeX manuscript (paper/certicut.tex), figures, and compiled PDF (paper/certicut.pdf)
+reproducibility/      Pinned environment notes and verification script
+tests/                Unit tests and manuscript-to-data regression tests (182 tests)
 ```
 
-The manuscript distinguishes exact model-level propositions from floating-point numerical optimization evidence.
+## Archive and citation
 
-## Archived release
-
-Revision-specific Zenodo record: `10.5281/zenodo.23205464` (CertiCut v2.0.0, 2026-10-07).
-
-The stable Zenodo concept DOI for the CertiCut release series is `10.5281/zenodo.21991465`. The earlier record `10.5281/zenodo.22005561` corresponds to v1.0.0 and is retained only as historical provenance.
-
-`results/final_manifest.json` records the source commit, reference environment, canonical E12 summary, validation status, and SHA-256 hashes of release-critical files.
-
-## Citation
-
-See `CITATION.cff` for machine-readable citation metadata.
+The software and data archive is maintained under Zenodo Concept DOI [`10.5281/zenodo.21991465`](https://doi.org/10.5281/zenodo.21991465). See [`CITATION.cff`](CITATION.cff) for citation metadata and `results/final_manifest.json` for SHA-256 checksums of all manuscript-critical files.

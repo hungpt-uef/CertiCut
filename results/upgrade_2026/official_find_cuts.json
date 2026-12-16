@@ -1,0 +1,1046 @@
+[
+  {
+    "representation": "cx",
+    "metadata": {
+      "cuts": [
+        [
+          "Gate Cut",
+          92
+        ],
+        [
+          "Gate Cut",
+          94
+        ],
+        [
+          "Gate Cut",
+          97
+        ],
+        [
+          "Gate Cut",
+          99
+        ],
+        [
+          "Gate Cut",
+          102
+        ],
+        [
+          "Gate Cut",
+          104
+        ],
+        [
+          "Gate Cut",
+          107
+        ],
+        [
+          "Gate Cut",
+          109
+        ],
+        [
+          "Gate Cut",
+          112
+        ],
+        [
+          "Gate Cut",
+          114
+        ],
+        [
+          "Gate Cut",
+          122
+        ],
+        [
+          "Gate Cut",
+          124
+        ],
+        [
+          "Gate Cut",
+          132
+        ],
+        [
+          "Gate Cut",
+          134
+        ],
+        [
+          "Gate Cut",
+          140
+        ],
+        [
+          "Gate Cut",
+          142
+        ],
+        [
+          "Gate Cut",
+          145
+        ],
+        [
+          "Gate Cut",
+          147
+        ],
+        [
+          "Gate Cut",
+          150
+        ],
+        [
+          "Gate Cut",
+          152
+        ],
+        [
+          "Gate Cut",
+          157
+        ],
+        [
+          "Gate Cut",
+          159
+        ],
+        [
+          "Gate Cut",
+          162
+        ],
+        [
+          "Gate Cut",
+          164
+        ],
+        [
+          "Gate Cut",
+          167
+        ],
+        [
+          "Gate Cut",
+          169
+        ],
+        [
+          "Gate Cut",
+          179
+        ],
+        [
+          "Gate Cut",
+          181
+        ],
+        [
+          "Gate Cut",
+          184
+        ],
+        [
+          "Gate Cut",
+          186
+        ],
+        [
+          "Gate Cut",
+          189
+        ],
+        [
+          "Gate Cut",
+          191
+        ],
+        [
+          "Gate Cut",
+          206
+        ],
+        [
+          "Gate Cut",
+          208
+        ],
+        [
+          "Gate Cut",
+          211
+        ],
+        [
+          "Gate Cut",
+          213
+        ],
+        [
+          "Gate Cut",
+          216
+        ],
+        [
+          "Gate Cut",
+          218
+        ],
+        [
+          "Gate Cut",
+          238
+        ],
+        [
+          "Gate Cut",
+          240
+        ],
+        [
+          "Gate Cut",
+          243
+        ],
+        [
+          "Gate Cut",
+          245
+        ],
+        [
+          "Gate Cut",
+          248
+        ],
+        [
+          "Gate Cut",
+          250
+        ],
+        [
+          "Gate Cut",
+          275
+        ],
+        [
+          "Gate Cut",
+          277
+        ],
+        [
+          "Gate Cut",
+          280
+        ],
+        [
+          "Gate Cut",
+          282
+        ],
+        [
+          "Gate Cut",
+          285
+        ],
+        [
+          "Gate Cut",
+          287
+        ],
+        [
+          "Gate Cut",
+          318
+        ],
+        [
+          "Gate Cut",
+          320
+        ],
+        [
+          "Gate Cut",
+          323
+        ],
+        [
+          "Gate Cut",
+          325
+        ],
+        [
+          "Gate Cut",
+          328
+        ],
+        [
+          "Gate Cut",
+          330
+        ],
+        [
+          "Gate Cut",
+          380
+        ],
+        [
+          "Gate Cut",
+          382
+        ],
+        [
+          "Gate Cut",
+          385
+        ],
+        [
+          "Gate Cut",
+          387
+        ],
+        [
+          "Gate Cut",
+          390
+        ],
+        [
+          "Gate Cut",
+          392
+        ],
+        [
+          "Gate Cut",
+          395
+        ],
+        [
+          "Gate Cut",
+          397
+        ],
+        [
+          "Gate Cut",
+          400
+        ],
+        [
+          "Gate Cut",
+          402
+        ],
+        [
+          "Gate Cut",
+          405
+        ],
+        [
+          "Gate Cut",
+          407
+        ],
+        [
+          "Gate Cut",
+          410
+        ],
+        [
+          "Gate Cut",
+          412
+        ],
+        [
+          "Gate Cut",
+          432
+        ],
+        [
+          "Gate Cut",
+          434
+        ],
+        [
+          "Gate Cut",
+          437
+        ],
+        [
+          "Gate Cut",
+          439
+        ],
+        [
+          "Gate Cut",
+          442
+        ],
+        [
+          "Gate Cut",
+          444
+        ],
+        [
+          "Gate Cut",
+          447
+        ],
+        [
+          "Gate Cut",
+          449
+        ],
+        [
+          "Gate Cut",
+          452
+        ],
+        [
+          "Gate Cut",
+          454
+        ],
+        [
+          "Gate Cut",
+          457
+        ],
+        [
+          "Gate Cut",
+          459
+        ],
+        [
+          "Gate Cut",
+          462
+        ],
+        [
+          "Gate Cut",
+          464
+        ],
+        [
+          "Gate Cut",
+          489
+        ],
+        [
+          "Gate Cut",
+          491
+        ],
+        [
+          "Gate Cut",
+          494
+        ],
+        [
+          "Gate Cut",
+          496
+        ],
+        [
+          "Gate Cut",
+          499
+        ],
+        [
+          "Gate Cut",
+          501
+        ],
+        [
+          "Gate Cut",
+          504
+        ],
+        [
+          "Gate Cut",
+          506
+        ],
+        [
+          "Gate Cut",
+          509
+        ],
+        [
+          "Gate Cut",
+          511
+        ],
+        [
+          "Gate Cut",
+          514
+        ],
+        [
+          "Gate Cut",
+          516
+        ],
+        [
+          "Gate Cut",
+          519
+        ],
+        [
+          "Gate Cut",
+          521
+        ]
+      ],
+      "sampling_overhead": 3.279185047850306e+93,
+      "minimum_reached": false
+    },
+    "seconds": 2.4060656000001472,
+    "recomputed_log_overhead": 215.3280085789492,
+    "cut_count": 98,
+    "protocol": "gate only, width <=7, max_backjumps=10000, seed=0; does not fix fragment count or exact balance"
+  },
+  {
+    "representation": "native",
+    "metadata": {
+      "cuts": [
+        [
+          "Gate Cut",
+          20
+        ],
+        [
+          "Gate Cut",
+          21
+        ],
+        [
+          "Gate Cut",
+          22
+        ],
+        [
+          "Gate Cut",
+          23
+        ],
+        [
+          "Gate Cut",
+          24
+        ],
+        [
+          "Gate Cut",
+          25
+        ],
+        [
+          "Gate Cut",
+          26
+        ],
+        [
+          "Gate Cut",
+          27
+        ],
+        [
+          "Gate Cut",
+          28
+        ],
+        [
+          "Gate Cut",
+          29
+        ],
+        [
+          "Gate Cut",
+          51
+        ],
+        [
+          "Gate Cut",
+          52
+        ],
+        [
+          "Gate Cut",
+          53
+        ],
+        [
+          "Gate Cut",
+          54
+        ],
+        [
+          "Gate Cut",
+          55
+        ],
+        [
+          "Gate Cut",
+          56
+        ],
+        [
+          "Gate Cut",
+          58
+        ],
+        [
+          "Gate Cut",
+          59
+        ],
+        [
+          "Gate Cut",
+          60
+        ],
+        [
+          "Gate Cut",
+          61
+        ],
+        [
+          "Gate Cut",
+          62
+        ],
+        [
+          "Gate Cut",
+          63
+        ],
+        [
+          "Gate Cut",
+          66
+        ],
+        [
+          "Gate Cut",
+          67
+        ],
+        [
+          "Gate Cut",
+          68
+        ],
+        [
+          "Gate Cut",
+          69
+        ],
+        [
+          "Gate Cut",
+          70
+        ],
+        [
+          "Gate Cut",
+          71
+        ],
+        [
+          "Gate Cut",
+          75
+        ],
+        [
+          "Gate Cut",
+          76
+        ],
+        [
+          "Gate Cut",
+          77
+        ],
+        [
+          "Gate Cut",
+          78
+        ],
+        [
+          "Gate Cut",
+          79
+        ],
+        [
+          "Gate Cut",
+          80
+        ],
+        [
+          "Gate Cut",
+          85
+        ],
+        [
+          "Gate Cut",
+          86
+        ],
+        [
+          "Gate Cut",
+          87
+        ],
+        [
+          "Gate Cut",
+          88
+        ],
+        [
+          "Gate Cut",
+          89
+        ],
+        [
+          "Gate Cut",
+          90
+        ],
+        [
+          "Gate Cut",
+          96
+        ],
+        [
+          "Gate Cut",
+          97
+        ],
+        [
+          "Gate Cut",
+          98
+        ],
+        [
+          "Gate Cut",
+          99
+        ],
+        [
+          "Gate Cut",
+          100
+        ],
+        [
+          "Gate Cut",
+          101
+        ],
+        [
+          "Gate Cut",
+          108
+        ],
+        [
+          "Gate Cut",
+          109
+        ],
+        [
+          "Gate Cut",
+          110
+        ],
+        [
+          "Gate Cut",
+          111
+        ],
+        [
+          "Gate Cut",
+          112
+        ],
+        [
+          "Gate Cut",
+          113
+        ]
+      ],
+      "sampling_overhead": 2.50682703121004e+17,
+      "minimum_reached": false
+    },
+    "seconds": 1.7403239000013855,
+    "recomputed_log_overhead": 40.062964403362834,
+    "cut_count": 52,
+    "protocol": "gate only, width <=7, max_backjumps=10000, seed=0; does not fix fragment count or exact balance"
+  },
+  {
+    "representation": "cx_grouped",
+    "metadata": {
+      "cuts": [
+        [
+          "Gate Cut",
+          9
+        ],
+        [
+          "Gate Cut",
+          10
+        ],
+        [
+          "Gate Cut",
+          11
+        ],
+        [
+          "Gate Cut",
+          12
+        ],
+        [
+          "Gate Cut",
+          13
+        ],
+        [
+          "Gate Cut",
+          15
+        ],
+        [
+          "Gate Cut",
+          17
+        ],
+        [
+          "Gate Cut",
+          19
+        ],
+        [
+          "Gate Cut",
+          20
+        ],
+        [
+          "Gate Cut",
+          21
+        ],
+        [
+          "Gate Cut",
+          22
+        ],
+        [
+          "Gate Cut",
+          23
+        ],
+        [
+          "Gate Cut",
+          24
+        ],
+        [
+          "Gate Cut",
+          25
+        ],
+        [
+          "Gate Cut",
+          29
+        ],
+        [
+          "Gate Cut",
+          30
+        ],
+        [
+          "Gate Cut",
+          31
+        ],
+        [
+          "Gate Cut",
+          32
+        ],
+        [
+          "Gate Cut",
+          33
+        ],
+        [
+          "Gate Cut",
+          34
+        ],
+        [
+          "Gate Cut",
+          35
+        ],
+        [
+          "Gate Cut",
+          39
+        ],
+        [
+          "Gate Cut",
+          40
+        ],
+        [
+          "Gate Cut",
+          41
+        ],
+        [
+          "Gate Cut",
+          42
+        ],
+        [
+          "Gate Cut",
+          43
+        ],
+        [
+          "Gate Cut",
+          44
+        ],
+        [
+          "Gate Cut",
+          45
+        ],
+        [
+          "Gate Cut",
+          55
+        ],
+        [
+          "Gate Cut",
+          56
+        ],
+        [
+          "Gate Cut",
+          57
+        ],
+        [
+          "Gate Cut",
+          63
+        ],
+        [
+          "Gate Cut",
+          64
+        ],
+        [
+          "Gate Cut",
+          65
+        ],
+        [
+          "Gate Cut",
+          70
+        ],
+        [
+          "Gate Cut",
+          71
+        ],
+        [
+          "Gate Cut",
+          72
+        ],
+        [
+          "Gate Cut",
+          76
+        ],
+        [
+          "Gate Cut",
+          77
+        ],
+        [
+          "Gate Cut",
+          78
+        ],
+        [
+          "Gate Cut",
+          81
+        ],
+        [
+          "Gate Cut",
+          82
+        ],
+        [
+          "Gate Cut",
+          83
+        ],
+        [
+          "Gate Cut",
+          85
+        ],
+        [
+          "Gate Cut",
+          86
+        ],
+        [
+          "Gate Cut",
+          87
+        ],
+        [
+          "Gate Cut",
+          88
+        ],
+        [
+          "Gate Cut",
+          89
+        ],
+        [
+          "Gate Cut",
+          90
+        ]
+      ],
+      "sampling_overhead": 3292621922726.761,
+      "minimum_reached": false
+    },
+    "seconds": 2.2892475000007835,
+    "recomputed_log_overhead": 28.822705300319157,
+    "cut_count": 49,
+    "protocol": "gate only, width <=7, max_backjumps=10000, seed=0; does not fix fragment count or exact balance"
+  },
+  {
+    "representation": "native_grouped",
+    "metadata": {
+      "cuts": [
+        [
+          "Gate Cut",
+          9
+        ],
+        [
+          "Gate Cut",
+          10
+        ],
+        [
+          "Gate Cut",
+          11
+        ],
+        [
+          "Gate Cut",
+          12
+        ],
+        [
+          "Gate Cut",
+          13
+        ],
+        [
+          "Gate Cut",
+          15
+        ],
+        [
+          "Gate Cut",
+          17
+        ],
+        [
+          "Gate Cut",
+          19
+        ],
+        [
+          "Gate Cut",
+          20
+        ],
+        [
+          "Gate Cut",
+          21
+        ],
+        [
+          "Gate Cut",
+          22
+        ],
+        [
+          "Gate Cut",
+          23
+        ],
+        [
+          "Gate Cut",
+          24
+        ],
+        [
+          "Gate Cut",
+          25
+        ],
+        [
+          "Gate Cut",
+          29
+        ],
+        [
+          "Gate Cut",
+          30
+        ],
+        [
+          "Gate Cut",
+          31
+        ],
+        [
+          "Gate Cut",
+          32
+        ],
+        [
+          "Gate Cut",
+          33
+        ],
+        [
+          "Gate Cut",
+          34
+        ],
+        [
+          "Gate Cut",
+          35
+        ],
+        [
+          "Gate Cut",
+          39
+        ],
+        [
+          "Gate Cut",
+          40
+        ],
+        [
+          "Gate Cut",
+          41
+        ],
+        [
+          "Gate Cut",
+          42
+        ],
+        [
+          "Gate Cut",
+          43
+        ],
+        [
+          "Gate Cut",
+          44
+        ],
+        [
+          "Gate Cut",
+          45
+        ],
+        [
+          "Gate Cut",
+          55
+        ],
+        [
+          "Gate Cut",
+          56
+        ],
+        [
+          "Gate Cut",
+          57
+        ],
+        [
+          "Gate Cut",
+          63
+        ],
+        [
+          "Gate Cut",
+          64
+        ],
+        [
+          "Gate Cut",
+          65
+        ],
+        [
+          "Gate Cut",
+          70
+        ],
+        [
+          "Gate Cut",
+          71
+        ],
+        [
+          "Gate Cut",
+          72
+        ],
+        [
+          "Gate Cut",
+          76
+        ],
+        [
+          "Gate Cut",
+          77
+        ],
+        [
+          "Gate Cut",
+          78
+        ],
+        [
+          "Gate Cut",
+          81
+        ],
+        [
+          "Gate Cut",
+          82
+        ],
+        [
+          "Gate Cut",
+          83
+        ],
+        [
+          "Gate Cut",
+          85
+        ],
+        [
+          "Gate Cut",
+          86
+        ],
+        [
+          "Gate Cut",
+          87
+        ],
+        [
+          "Gate Cut",
+          88
+        ],
+        [
+          "Gate Cut",
+          89
+        ],
+        [
+          "Gate Cut",
+          90
+        ]
+      ],
+      "sampling_overhead": 3292621922726.774,
+      "minimum_reached": false
+    },
+    "seconds": 2.3119738999994297,
+    "recomputed_log_overhead": 28.82270530031916,
+    "cut_count": 49,
+    "protocol": "gate only, width <=7, max_backjumps=10000, seed=0; does not fix fragment count or exact balance"
+  }
+]

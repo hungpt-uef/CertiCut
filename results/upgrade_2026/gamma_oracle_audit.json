@@ -1,0 +1,3302 @@
+{
+  "protocol": "Weyl oracle 2(sum(abs(u)))^2-1 versus QPDBasis.kappa; overhead is gamma squared; regenerated blocks checked against original 53 configurations",
+  "tolerance": 1e-08,
+  "records": [
+    {
+      "name": "qpeexact_4",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 11,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              3,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 5,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              2
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 5,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              2
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 5,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              2
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_6",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 34,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              5,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_6",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 34,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              5,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_8",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 65,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              7,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 31,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 7,
+            "wires": [
+              2,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 31,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              2,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 31,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              2,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_10",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              9,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 47,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 7,
+            "wires": [
+              3,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 47,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              8
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 47,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              8
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_14",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 194,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              13,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 10,
+            "wires": [
+              5,
+              7
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              12
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              12
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qpeexact_14",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 194,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              13,
+              0
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 10,
+            "wires": [
+              5,
+              7
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              12
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 94,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              12
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_4",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              3,
+              2
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 8,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 6,
+            "wires": [
+              0,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 8,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 6,
+            "wires": [
+              0,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 8,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 6,
+            "wires": [
+              0,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_6",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 39,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              5,
+              4
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_6",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 39,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              5,
+              4
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 18,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 15,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_8",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 68,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              7,
+              6
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 32,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 28,
+            "wires": [
+              0,
+              7
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 32,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 28,
+            "wires": [
+              0,
+              7
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 32,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 28,
+            "wires": [
+              0,
+              7
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_10",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 105,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              9,
+              8
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 50,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 45,
+            "wires": [
+              0,
+              9
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 50,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 45,
+            "wires": [
+              0,
+              9
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 50,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 45,
+            "wires": [
+              0,
+              9
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_14",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 203,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              13,
+              12
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qft_14",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 203,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              13,
+              12
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 98,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 91,
+            "wires": [
+              0,
+              13
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_4",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 8,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_6",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 28,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_6",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 28,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 14,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_8",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 56,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 28,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 28,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 28,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_10",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 104,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 52,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 52,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 52,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_14",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 216,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "qaoa_14",
+      "K": 3,
+      "variants": {
+        "cx": {
+          "blocks": 216,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "cx_grouped": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 108,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "grover_6",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 456,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 440,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 97,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 404,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 400,
+          "mismatches": 0,
+          "max_absolute_error": 2.220446049250313e-15,
+          "worst": {
+            "instruction": 59,
+            "wires": [
+              0,
+              3
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.0000000000000027
+          }
+        }
+      }
+    },
+    {
+      "name": "grover_10",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 8874,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              7,
+              9
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 13022,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 442,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.0122717692983088,
+            "gamma_star": 1.0122717692983105
+          }
+        },
+        "cx_grouped": {
+          "blocks": 8211,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              7,
+              9
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 11934,
+          "mismatches": 0,
+          "max_absolute_error": 2.220446049250313e-15,
+          "worst": {
+            "instruction": 266,
+            "wires": [
+              1,
+              4
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.0000000000000027
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_1_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_2_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_3_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.5805693545089259,
+            "gamma_star": 1.5805693545089263
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.5805693545089259,
+            "gamma_star": 1.5805693545089263
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_4_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_5_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.9427934736519958,
+            "gamma_star": 1.9427934736519954
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 1.9427934736519958,
+            "gamma_star": 1.9427934736519954
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_6_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.1111404660392044,
+            "gamma_star": 2.111140466039204
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.1111404660392044,
+            "gamma_star": 2.111140466039204
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_7_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.2687865683272896,
+            "gamma_star": 2.26878656832729
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.2687865683272896,
+            "gamma_star": 2.26878656832729
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_8_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.414213562373096,
+            "gamma_star": 2.4142135623730963
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.414213562373096,
+            "gamma_star": 2.4142135623730963
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_9_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.546020906725474,
+            "gamma_star": 2.5460209067254747
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.546020906725474,
+            "gamma_star": 2.5460209067254747
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_10_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.6629392246050907,
+            "gamma_star": 2.6629392246050902
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.6629392246050907,
+            "gamma_star": 2.6629392246050902
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_11_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.76384252869671,
+            "gamma_star": 2.7638425286967108
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.76384252869671,
+            "gamma_star": 2.7638425286967108
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_12_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              1,
+              2
+            ],
+            "gamma_qiskit": 3.0000000000000004,
+            "gamma_star": 3.000000000000001
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_13_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.913880671464417,
+            "gamma_star": 2.9138806714644168
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.913880671464417,
+            "gamma_star": 2.9138806714644168
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_14_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.961570560806461,
+            "gamma_star": 2.9615705608064617
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.961570560806461,
+            "gamma_star": 2.9615705608064617
+          }
+        }
+      }
+    },
+    {
+      "name": "analytic_theta_15_pi_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 4,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 3,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "native": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 1.7763568394002505e-15,
+          "worst": {
+            "instruction": 2,
+            "wires": [
+              2,
+              3
+            ],
+            "gamma_qiskit": 1.3901806440322568,
+            "gamma_star": 1.390180644032255
+          }
+        },
+        "cx_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.9903694533443943,
+            "gamma_star": 2.9903694533443947
+          }
+        },
+        "native_grouped": {
+          "blocks": 3,
+          "mismatches": 0,
+          "max_absolute_error": 4.440892098500626e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              1
+            ],
+            "gamma_qiskit": 2.9903694533443943,
+            "gamma_star": 2.9903694533443947
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_1_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_2_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_3_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_4_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 34,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_5_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_6_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_7_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_8_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 32,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 15,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_9_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_10_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_11_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_12_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 34,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 16,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 1,
+            "wires": [
+              0,
+              4
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_13_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_14_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    },
+    {
+      "name": "phase_estimation_phi_15_over_32",
+      "K": 2,
+      "variants": {
+        "cx": {
+          "blocks": 36,
+          "mismatches": 0,
+          "max_absolute_error": 8.881784197001252e-16,
+          "worst": {
+            "instruction": 0,
+            "wires": [
+              0,
+              5
+            ],
+            "gamma_qiskit": 3.0,
+            "gamma_star": 3.000000000000001
+          }
+        },
+        "native": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 5,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "cx_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        },
+        "native_grouped": {
+          "blocks": 17,
+          "mismatches": 0,
+          "max_absolute_error": 3.552713678800501e-15,
+          "worst": {
+            "instruction": 4,
+            "wires": [
+              1,
+              3
+            ],
+            "gamma_qiskit": 7.0,
+            "gamma_star": 7.0000000000000036
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "versions": {
+    "qiskit": "2.5.1",
+    "qiskit-addon-cutting": "0.10.0",
+    "mqt.bench": "2.2.2"
+  },
+  "summary": {
+    "blocks": 50049,
+    "mismatches": 0
+  }
+}

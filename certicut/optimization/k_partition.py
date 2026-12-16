@@ -258,10 +258,18 @@ def _add_exact_capacity_strengthening(
     metric_strengthening: bool,
     symmetry_breaking: bool,
 ) -> None:
-    """Add valid fixed-size cardinality and equal-capacity symmetry constraints."""
+    """Add valid fixed-size cardinality and uniform-capacity orbitope symmetry constraints."""
     exact = lower == upper
-    if symmetry_breaking and exact and len(set(lower)) == 1:
+    uniform_caps = len(set(lower)) == 1 and len(set(upper)) == 1
+    if symmetry_breaking and uniform_caps:
+        # Full K! fragment-label symmetry breaking via partitioning-orbitope
+        # inequalities (Kaibel & Pfetsch, 2008): qubit 0 occupies fragment 0, and
+        # fragment k cannot appear at qubit i before fragment k-1 appears on j < i.
         model.addCons(x[0, 0] == 1)
+        for k in range(1, num_fragments):
+            model.addCons(x[0, k] == 0)
+            for i in range(1, graph.num_qubits):
+                model.addCons(x[i, k] <= quicksum(x[j, k - 1] for j in range(i)))
     if not cross_pair_strengthening or not exact:
         return
     edge_by_pair = {(edge.u, edge.v): index for index, edge in enumerate(graph.edges)}

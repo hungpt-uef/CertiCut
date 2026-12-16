@@ -1,0 +1,1539 @@
+{
+  "estimator": "independent paired fragment outcomes per exact QPD term; continuous oracle Neyman allocation; no pilot cost; not Qiskit product-of-means estimator",
+  "records": [
+    {
+      "case": "existing_witness",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 3.0,
+          "overhead": 9.0,
+          "terms": 6,
+          "expectation": 8.326672684688674e-17,
+          "reconstruction_error": 8.326672684688674e-17,
+          "variance_times_fragment_budget": 18.0,
+          "uniform_variance_times_fragment_budget": 18.0
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 5.797806669125821,
+          "overhead": 33.61456217255985,
+          "terms": 216,
+          "expectation": 8.326672684688674e-17,
+          "reconstruction_error": 8.326672684688674e-17,
+          "variance_times_fragment_budget": 66.97203555733651,
+          "uniform_variance_times_fragment_budget": 672.6989878953459
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.9326022230419404,
+          "overhead": 3.73495135250665,
+          "terms": 36,
+          "expectation": 8.326672684688674e-17,
+          "reconstruction_error": 8.673617379884035e-17,
+          "variance_times_fragment_budget": 7.384370610661274,
+          "uniform_variance_times_fragment_budget": 74.70017337579617
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "existing_witness",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 3.0,
+          "overhead": 9.0,
+          "terms": 6,
+          "expectation": 0.9807852804032301,
+          "reconstruction_error": 5.551115123125783e-16,
+          "variance_times_fragment_budget": 6.407172917964122,
+          "uniform_variance_times_fragment_budget": 8.350842577041215
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 5.797806669125821,
+          "overhead": 33.61456217255985,
+          "terms": 216,
+          "expectation": 0.9807852804032301,
+          "reconstruction_error": 1.0769163338864018e-14,
+          "variance_times_fragment_budget": 34.505037592053704,
+          "uniform_variance_times_fragment_budget": 320.4834510588103
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.9326022230419404,
+          "overhead": 3.73495135250665,
+          "terms": 36,
+          "expectation": 0.9807852804032301,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 1.6905926657604882,
+          "uniform_variance_times_fragment_budget": 5.304912245249789
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_0",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7222321482596052,
+          "overhead": 2.9660835724988948,
+          "terms": 6,
+          "expectation": 0.09329601337869645,
+          "reconstruction_error": 6.938893903907228e-17,
+          "variance_times_fragment_budget": 5.889280233158788,
+          "uniform_variance_times_fragment_budget": 12.679305800724311
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.333478430820601,
+          "overhead": 18.77903531038738,
+          "terms": 216,
+          "expectation": 0.09329601337869645,
+          "reconstruction_error": 1.3877787807814457e-17,
+          "variance_times_fragment_budget": 37.13287806880925,
+          "uniform_variance_times_fragment_budget": 499.63003186130334
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.516198780286258,
+          "overhead": 6.331256301914053,
+          "terms": 36,
+          "expectation": 0.09329601337869645,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 12.488070314597156,
+          "uniform_variance_times_fragment_budget": 78.16505155256706
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_0",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7222321482596052,
+          "overhead": 2.9660835724988948,
+          "terms": 6,
+          "expectation": -0.10011348469308184,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 5.885770670236988,
+          "uniform_variance_times_fragment_budget": 12.662544180388618
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.333478430820601,
+          "overhead": 18.77903531038738,
+          "terms": 216,
+          "expectation": -0.10011348469308184,
+          "reconstruction_error": 8.326672684688674e-17,
+          "variance_times_fragment_budget": 37.40361142327851,
+          "uniform_variance_times_fragment_budget": 496.94141171819905
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.516198780286258,
+          "overhead": 6.331256301914053,
+          "terms": 36,
+          "expectation": -0.10011348469308184,
+          "reconstruction_error": 1.3877787807814457e-16,
+          "variance_times_fragment_budget": 12.600535889033086,
+          "uniform_variance_times_fragment_budget": 77.70972084851088
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_1",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3937396936608417,
+          "overhead": 1.942510333685817,
+          "terms": 6,
+          "expectation": 0.07070845985123862,
+          "reconstruction_error": 0.0,
+          "variance_times_fragment_budget": 3.8679249654207566,
+          "uniform_variance_times_fragment_budget": 12.174008328324947
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.058631828743393,
+          "overhead": 9.355228663802153,
+          "terms": 216,
+          "expectation": 0.07070845985123862,
+          "reconstruction_error": 2.498001805406602e-16,
+          "variance_times_fragment_budget": 18.507624971106505,
+          "uniform_variance_times_fragment_budget": 469.21969676976914
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.194550275532077,
+          "overhead": 4.816050911837916,
+          "terms": 36,
+          "expectation": 0.07070845985123862,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 9.517193572454946,
+          "uniform_variance_times_fragment_budget": 76.70907971071607
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_1",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3937396936608417,
+          "overhead": 1.942510333685817,
+          "terms": 6,
+          "expectation": 0.2989572289887919,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 3.572391691738602,
+          "uniform_variance_times_fragment_budget": 11.154076531707972
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.058631828743393,
+          "overhead": 9.355228663802153,
+          "terms": 216,
+          "expectation": 0.2989572289887919,
+          "reconstruction_error": 9.992007221626409e-16,
+          "variance_times_fragment_budget": 17.693158407002517,
+          "uniform_variance_times_fragment_budget": 428.93608523796973
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.194550275532077,
+          "overhead": 4.816050911837916,
+          "terms": 36,
+          "expectation": 0.2989572289887919,
+          "reconstruction_error": 0.0,
+          "variance_times_fragment_budget": 9.051901351093488,
+          "uniform_variance_times_fragment_budget": 70.03687414451352
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_2",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.600579071387008,
+          "overhead": 2.561853363762097,
+          "terms": 6,
+          "expectation": -0.04067160133268179,
+          "reconstruction_error": 6.938893903907228e-18,
+          "variance_times_fragment_budget": 5.114755033970311,
+          "uniform_variance_times_fragment_budget": 12.510500986857632
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.983538856063929,
+          "overhead": 8.901504105643257,
+          "terms": 216,
+          "expectation": -0.04067160133268179,
+          "reconstruction_error": 1.942890293094024e-16,
+          "variance_times_fragment_budget": 17.641720746225335,
+          "uniform_variance_times_fragment_budget": 469.13886355919703
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.864037153427537,
+          "overhead": 3.474634509358235,
+          "terms": 36,
+          "expectation": -0.04067160133268179,
+          "reconstruction_error": 2.0816681711721685e-17,
+          "variance_times_fragment_budget": 6.856309433535249,
+          "uniform_variance_times_fragment_budget": 74.81251643043808
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_2",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.600579071387008,
+          "overhead": 2.561853363762097,
+          "terms": 6,
+          "expectation": -0.5422976922037607,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 4.0890997012433425,
+          "uniform_variance_times_fragment_budget": 9.132261237282986
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.983538856063929,
+          "overhead": 8.901504105643257,
+          "terms": 216,
+          "expectation": -0.5422976922037607,
+          "reconstruction_error": 2.6645352591003757e-15,
+          "variance_times_fragment_budget": 15.612273961342085,
+          "uniform_variance_times_fragment_budget": 349.47155131549505
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.864037153427537,
+          "overhead": 3.474634509358235,
+          "terms": 36,
+          "expectation": -0.5422976922037607,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 5.767618249869341,
+          "uniform_variance_times_fragment_budget": 54.19612617657378
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_3",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.4004634485175673,
+          "overhead": 1.961297870633717,
+          "terms": 6,
+          "expectation": 0.04891876071020738,
+          "reconstruction_error": 1.3183898417423734e-16,
+          "variance_times_fragment_budget": 3.8896681552903445,
+          "uniform_variance_times_fragment_budget": 12.226371302745456
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.337615959089577,
+          "overhead": 5.464448372190283,
+          "terms": 216,
+          "expectation": 0.04891876071020738,
+          "reconstruction_error": 7.632783294297951e-17,
+          "variance_times_fragment_budget": 10.843267748376539,
+          "uniform_variance_times_fragment_budget": 451.98886447427634
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.6691731309117805,
+          "overhead": 2.786138940957836,
+          "terms": 36,
+          "expectation": 0.04891876071020738,
+          "reconstruction_error": 1.734723475976807e-16,
+          "variance_times_fragment_budget": 5.552027825756722,
+          "uniform_variance_times_fragment_budget": 73.79838614832785
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_3",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.4004634485175673,
+          "overhead": 1.961297870633717,
+          "terms": 6,
+          "expectation": 0.48196558964200087,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 3.246911510709044,
+          "uniform_variance_times_fragment_budget": 9.50296080301301
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.337615959089577,
+          "overhead": 5.464448372190283,
+          "terms": 216,
+          "expectation": 0.48196558964200087,
+          "reconstruction_error": 2.1649348980190553e-15,
+          "variance_times_fragment_budget": 9.631372775963378,
+          "uniform_variance_times_fragment_budget": 351.6005985877666
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.6691731309117805,
+          "overhead": 2.786138940957836,
+          "terms": 36,
+          "expectation": 0.48196558964200087,
+          "reconstruction_error": 4.440892098500626e-16,
+          "variance_times_fragment_budget": 4.687773336368057,
+          "uniform_variance_times_fragment_budget": 56.81279649517574
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_4",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3615419898538743,
+          "overhead": 1.8537965901352476,
+          "terms": 6,
+          "expectation": 0.19244914156667242,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 3.5748690443719076,
+          "uniform_variance_times_fragment_budget": 11.752964541075265
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.411450098129366,
+          "overhead": 11.63799177202686,
+          "terms": 216,
+          "expectation": 0.19244914156667242,
+          "reconstruction_error": 7.771561172376096e-16,
+          "variance_times_fragment_budget": 22.11873135366536,
+          "uniform_variance_times_fragment_budget": 457.6315022962956
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.505578324834106,
+          "overhead": 6.277922741878485,
+          "terms": 36,
+          "expectation": 0.19244914156667242,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 11.928474019806236,
+          "uniform_variance_times_fragment_budget": 75.01000004799562
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_4",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3615419898538743,
+          "overhead": 1.8537965901352476,
+          "terms": 6,
+          "expectation": -0.46000286597052176,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 2.9258841035875838,
+          "uniform_variance_times_fragment_budget": 9.61647591441494
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.411450098129366,
+          "overhead": 11.63799177202686,
+          "terms": 216,
+          "expectation": -0.46000286597052176,
+          "reconstruction_error": 1.7208456881689926e-15,
+          "variance_times_fragment_budget": 19.937354988315946,
+          "uniform_variance_times_fragment_budget": 376.54308369886877
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.505578324834106,
+          "overhead": 6.277922741878485,
+          "terms": 36,
+          "expectation": -0.46000286597052176,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 10.748613308140815,
+          "uniform_variance_times_fragment_budget": 61.74110456127674
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_5",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3662791748137035,
+          "overhead": 1.8667187835296146,
+          "terms": 6,
+          "expectation": 0.0032632683356669107,
+          "reconstruction_error": 8.413408858487514e-17,
+          "variance_times_fragment_budget": 3.733362525749906,
+          "uniform_variance_times_fragment_budget": 12.201066123857883
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.150488940327952,
+          "overhead": 4.624602682472839,
+          "terms": 216,
+          "expectation": 0.0032632683356669107,
+          "reconstruction_error": 8.239936510889834e-17,
+          "variance_times_fragment_budget": 9.183925716165996,
+          "uniform_variance_times_fragment_budget": 448.1639643740888
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.5739747629697847,
+          "overhead": 2.47739655446579,
+          "terms": 36,
+          "expectation": 0.0032632683356669107,
+          "reconstruction_error": 1.6479873021779667e-17,
+          "variance_times_fragment_budget": 4.933523071586844,
+          "uniform_variance_times_fragment_budget": 73.47419417216796
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_5",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3662791748137035,
+          "overhead": 1.8667187835296146,
+          "terms": 6,
+          "expectation": -0.9567134345135859,
+          "reconstruction_error": 4.440892098500626e-16,
+          "variance_times_fragment_budget": 0.5389622815648718,
+          "uniform_variance_times_fragment_budget": 1.1959835140747415
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.150488940327952,
+          "overhead": 4.624602682472839,
+          "terms": 216,
+          "expectation": -0.9567134345135859,
+          "reconstruction_error": 1.4432899320127035e-15,
+          "variance_times_fragment_budget": 2.898423485402297,
+          "uniform_variance_times_fragment_budget": 45.3377685325746
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.5739747629697847,
+          "overhead": 2.47739655446579,
+          "terms": 36,
+          "expectation": -0.9567134345135859,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 1.2446947790265679,
+          "uniform_variance_times_fragment_budget": 6.458502711854176
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_6",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.5362855617618503,
+          "overhead": 2.360173327277924,
+          "terms": 6,
+          "expectation": -0.06216934770998117,
+          "reconstruction_error": 9.020562075079397e-17,
+          "variance_times_fragment_budget": 4.696160521753839,
+          "uniform_variance_times_fragment_budget": 12.418173541083705
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.2553395004548955,
+          "overhead": 18.10791426413172,
+          "terms": 216,
+          "expectation": -0.06216934770998117,
+          "reconstruction_error": 1.3877787807814457e-16,
+          "variance_times_fragment_budget": 35.79474445528434,
+          "uniform_variance_times_fragment_budget": 497.87551539067033
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.7698883634464204,
+          "overhead": 7.672281545955889,
+          "terms": 36,
+          "expectation": -0.06216934770998117,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 15.216645279152388,
+          "uniform_variance_times_fragment_budget": 80.2522658925272
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_6",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.5362855617618503,
+          "overhead": 2.360173327277924,
+          "terms": 6,
+          "expectation": -0.6805230361216135,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 2.971103605243442,
+          "uniform_variance_times_fragment_budget": 6.920287325350273
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.2553395004548955,
+          "overhead": 18.10791426413172,
+          "terms": 216,
+          "expectation": -0.6805230361216135,
+          "reconstruction_error": 4.440892098500626e-16,
+          "variance_times_fragment_budget": 27.592838356069713,
+          "uniform_variance_times_fragment_budget": 288.57679822043184
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.7698883634464204,
+          "overhead": 7.672281545955889,
+          "terms": 36,
+          "expectation": -0.6805230361216135,
+          "reconstruction_error": 4.440892098500626e-16,
+          "variance_times_fragment_budget": 10.930415933575476,
+          "uniform_variance_times_fragment_budget": 44.994327414941566
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_7",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.696575204521813,
+          "overhead": 2.8783674245982316,
+          "terms": 6,
+          "expectation": -0.003223726471115712,
+          "reconstruction_error": 1.0755285551056204e-16,
+          "variance_times_fragment_budget": 5.756359694785465,
+          "uniform_variance_times_fragment_budget": 12.727116292578781
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.4507471251987893,
+          "overhead": 6.00616147167013,
+          "terms": 216,
+          "expectation": -0.003223726471115712,
+          "reconstruction_error": 1.240327285323417e-16,
+          "variance_times_fragment_budget": 12.005573965462142,
+          "uniform_variance_times_fragment_budget": 464.2826416811175
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.4445260773981092,
+          "overhead": 2.0866555882831683,
+          "terms": 36,
+          "expectation": -0.003223726471115712,
+          "reconstruction_error": 1.5829351718288365e-16,
+          "variance_times_fragment_budget": 4.1706339829810215,
+          "uniform_variance_times_fragment_budget": 72.95546790570809
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_7",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.696575204521813,
+          "overhead": 2.8783674245982316,
+          "terms": 6,
+          "expectation": -0.9865638808364596,
+          "reconstruction_error": 3.3306690738754696e-16,
+          "variance_times_fragment_budget": 1.041839330891637,
+          "uniform_variance_times_fragment_budget": 1.286439446740695
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.4507471251987893,
+          "overhead": 6.00616147167013,
+          "terms": 216,
+          "expectation": -0.9865638808364596,
+          "reconstruction_error": 1.5543122344752192e-15,
+          "variance_times_fragment_budget": 3.424090952140485,
+          "uniform_variance_times_fragment_budget": 50.98878401641809
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.4445260773981092,
+          "overhead": 2.0866555882831683,
+          "terms": 36,
+          "expectation": -0.9865638808364596,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 0.49257092736686,
+          "uniform_variance_times_fragment_budget": 2.6691299665351242
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_8",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3715876306818728,
+          "overhead": 1.8812526286395137,
+          "terms": 6,
+          "expectation": -0.01285403024791322,
+          "reconstruction_error": 2.7755575615628914e-17,
+          "variance_times_fragment_budget": 3.7619025259926757,
+          "uniform_variance_times_fragment_budget": 12.205071879595678
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.2618467315673376,
+          "overhead": 10.639644100236524,
+          "terms": 216,
+          "expectation": -0.01285403024791322,
+          "reconstruction_error": 8.326672684688674e-17,
+          "variance_times_fragment_budget": 20.83426583810198,
+          "uniform_variance_times_fragment_budget": 474.62935221303957
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.3781540884454744,
+          "overhead": 5.6556168683899255,
+          "terms": 36,
+          "expectation": -0.01285403024791322,
+          "reconstruction_error": 2.6020852139652106e-17,
+          "variance_times_fragment_budget": 11.045186450843655,
+          "uniform_variance_times_fragment_budget": 77.76176516058062
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_8",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.3715876306818728,
+          "overhead": 1.8812526286395137,
+          "terms": 6,
+          "expectation": 0.9508251358685245,
+          "reconstruction_error": 7.771561172376096e-16,
+          "variance_times_fragment_budget": 0.5819772305515772,
+          "uniform_variance_times_fragment_budget": 1.3267039907513745
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 3.2618467315673376,
+          "overhead": 10.639644100236524,
+          "terms": 216,
+          "expectation": 0.9508251358685245,
+          "reconstruction_error": 3.3306690738754696e-15,
+          "variance_times_fragment_budget": 7.897421094357237,
+          "uniform_variance_times_fragment_budget": 70.3438935639523
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.3781540884454744,
+          "overhead": 5.6556168683899255,
+          "terms": 36,
+          "expectation": 0.9508251358685245,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 3.4902229333297794,
+          "uniform_variance_times_fragment_budget": 10.576484340385555
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_9",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7239450522381219,
+          "overhead": 2.9719865431363006,
+          "terms": 6,
+          "expectation": 0.05002726599532076,
+          "reconstruction_error": 1.1796119636642288e-16,
+          "variance_times_fragment_budget": 5.9146424254326995,
+          "uniform_variance_times_fragment_budget": 12.72791437867232
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.633254621613892,
+          "overhead": 21.467048388706488,
+          "terms": 216,
+          "expectation": 0.05002726599532076,
+          "reconstruction_error": 2.3592239273284576e-16,
+          "variance_times_fragment_budget": 41.809926949287934,
+          "uniform_variance_times_fragment_budget": 507.43458221309106
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.687588340242481,
+          "overhead": 7.223131086607335,
+          "terms": 36,
+          "expectation": 0.05002726599532076,
+          "reconstruction_error": 1.734723475976807e-16,
+          "variance_times_fragment_budget": 14.202052274049114,
+          "uniform_variance_times_fragment_budget": 79.49587246835871
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_9",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7239450522381219,
+          "overhead": 2.9719865431363006,
+          "terms": 6,
+          "expectation": 0.92496529631219,
+          "reconstruction_error": 2.220446049250313e-16,
+          "variance_times_fragment_budget": 1.9140736198942367,
+          "uniform_variance_times_fragment_budget": 2.729166555547781
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 4.633254621613892,
+          "overhead": 21.467048388706488,
+          "terms": 216,
+          "expectation": 0.92496529631219,
+          "reconstruction_error": 3.774758283725532e-15,
+          "variance_times_fragment_budget": 23.99995951053177,
+          "uniform_variance_times_fragment_budget": 129.5174024782817
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.687588340242481,
+          "overhead": 7.223131086607335,
+          "terms": 36,
+          "expectation": 0.92496529631219,
+          "reconstruction_error": 3.3306690738754696e-16,
+          "variance_times_fragment_budget": 6.2964077357689465,
+          "uniform_variance_times_fragment_budget": 15.24473109591274
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_10",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.1948342334110773,
+          "overhead": 1.4276288453310368,
+          "terms": 6,
+          "expectation": -0.04281044406339004,
+          "reconstruction_error": 1.1796119636642288e-16,
+          "variance_times_fragment_budget": 2.845014451476357,
+          "uniform_variance_times_fragment_budget": 12.038104762806153
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.736501385303712,
+          "overhead": 7.488439831769136,
+          "terms": 216,
+          "expectation": -0.04281044406339004,
+          "reconstruction_error": 2.2898349882893854e-16,
+          "variance_times_fragment_budget": 14.838412044888221,
+          "uniform_variance_times_fragment_budget": 463.20193881397046
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.290277018169625,
+          "overhead": 5.245368819955949,
+          "terms": 36,
+          "expectation": -0.04281044406339004,
+          "reconstruction_error": 1.3183898417423734e-16,
+          "variance_times_fragment_budget": 10.405399683868708,
+          "uniform_variance_times_fragment_budget": 76.82820672432969
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_10",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.1948342334110773,
+          "overhead": 1.4276288453310368,
+          "terms": 6,
+          "expectation": -0.7724185379828795,
+          "reconstruction_error": 4.440892098500626e-16,
+          "variance_times_fragment_budget": 1.3486758439594582,
+          "uniform_variance_times_fragment_budget": 4.9213964763762394
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.736501385303712,
+          "overhead": 7.488439831769136,
+          "terms": 216,
+          "expectation": -0.7724185379828795,
+          "reconstruction_error": 3.3306690738754696e-15,
+          "variance_times_fragment_budget": 9.839759186510463,
+          "uniform_variance_times_fragment_budget": 195.21709645606805
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 2.290277018169625,
+          "overhead": 5.245368819955949,
+          "terms": 36,
+          "expectation": -0.7724185379828795,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 6.426935430148817,
+          "uniform_variance_times_fragment_budget": 32.02616878804403
+        }
+      ],
+      "gamma_argmin": [
+        0
+      ],
+      "variance_argmin": [
+        0
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_11",
+      "observable": "ZZZZ",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7323103002270148,
+          "overhead": 3.00089897627261,
+          "terms": 6,
+          "expectation": 0.23076516185510224,
+          "reconstruction_error": 2.7755575615628914e-17,
+          "variance_times_fragment_budget": 5.746271141811832,
+          "uniform_variance_times_fragment_budget": 12.353492910416652
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.395197647650738,
+          "overhead": 5.736971771311628,
+          "terms": 216,
+          "expectation": 0.23076516185510224,
+          "reconstruction_error": 3.608224830031759e-16,
+          "variance_times_fragment_budget": 10.946011436264525,
+          "uniform_variance_times_fragment_budget": 449.41712984375374
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.3826608589332139,
+          "overhead": 1.9117510508259328,
+          "terms": 36,
+          "expectation": 0.23076516185510224,
+          "reconstruction_error": 1.3877787807814457e-16,
+          "variance_times_fragment_budget": 3.602351227451434,
+          "uniform_variance_times_fragment_budget": 69.03658267874229
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    },
+    {
+      "case": "ising_chain_seed_11",
+      "observable": "XIII",
+      "partitions": [
+        {
+          "partition": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "gamma": 1.7323103002270148,
+          "overhead": 3.00089897627261,
+          "terms": 6,
+          "expectation": -0.1787844782761194,
+          "reconstruction_error": 5.551115123125783e-17,
+          "variance_times_fragment_budget": 5.82429850190314,
+          "uniform_variance_times_fragment_budget": 12.404253399334397
+        },
+        {
+          "partition": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "gamma": 2.395197647650738,
+          "overhead": 5.736971771311628,
+          "terms": 216,
+          "expectation": -0.1787844782761194,
+          "reconstruction_error": 2.7755575615628914e-16,
+          "variance_times_fragment_budget": 11.18978856603846,
+          "uniform_variance_times_fragment_budget": 450.14481139122177
+        },
+        {
+          "partition": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "gamma": 1.3826608589332139,
+          "overhead": 1.9117510508259328,
+          "terms": 36,
+          "expectation": -0.1787844782761194,
+          "reconstruction_error": 1.1102230246251565e-16,
+          "variance_times_fragment_budget": 3.7211520163330474,
+          "uniform_variance_times_fragment_budget": 70.25933775979938
+        }
+      ],
+      "gamma_argmin": [
+        2
+      ],
+      "variance_argmin": [
+        2
+      ],
+      "disjoint": false,
+      "best_gamma_tie_variance_regret": 1.0
+    }
+  ]
+}

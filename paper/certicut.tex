@@ -1,793 +1,687 @@
 % ===================================================================
-% CertiCut --- Physical Review A (Regular Article) version
-% REVTeX 4.2, aps/pra, two-column reprint layout.
-%
-% Revision focused on the representation-sensitivity question and the
-% quasiprobability resource semantics. Solver/backend and polyhedral
-% engineering are retained as supporting appendices; numerical claims are
-% synchronized with the canonical release records.
-%
-% Section selection (submission form): A-2E Quantum Information Science.
-% PhySH concepts (submission form, not typeset here):
-%   Quantum information; Quantum computation; Quantum algorithms;
-%   Quantum information processing; Optimization; Numerical methods.
+% Representation-Sensitive Circuit Cutting --- Springer Nature sn-jnl v3.1
+% Math and Physical Sciences Numbered Reference Style (sn-mathphys-num)
 % ===================================================================
-\pdfminorversion=7  % allow inclusion of PDF v1.7 figures without warnings
-\documentclass[
-  aps,
-  pra,
-  reprint,
-  amsmath,
-  amssymb,
-  longbibliography,
-  nofootinbib,
-  floatfix
-]{revtex4-2}
+\pdfminorversion=7
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
 
-\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{placeins}
-\usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{
-  pdftitle={Representation Dependence of Optimal Cut Placement in Quasiprobability Circuit Cutting},
-  pdfauthor={Phung Trong Hung and Huong Bui},
-  pdfsubject={Quantum circuit cutting and quasiprobability resource optimization}
-}
+\usepackage{xurl}
 
+% Center single-column text block symmetrically on A4 (eliminating twoside/marginpar left-right jump)
+\geometry{twoside=false,bindingoffset=0mm,marginparwidth=0mm,marginparsep=0mm,hcentering}
+
+\hypersetup{
+  pdftitle={Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits},
+  pdfauthor={Phung Trong Hung and Huong Bui},
+  pdfsubject={Quantum circuit cutting, quasiprobability resource optimization, and block normalization}
+}
+\urlstyle{same}
 \graphicspath{{figures/}}
 
-% Float-placement hygiene: allow more floats per page so the many appendix
-% tables/figures do not get stuck, and soak up unbreakable inline math into
-% the column gutter rather than overflowing the margin.
-\setcounter{topnumber}{5}
-\renewcommand{\topfraction}{0.95}
-\setcounter{bottomnumber}{5}
-\renewcommand{\bottomfraction}{0.95}
-\setcounter{totalnumber}{8}
-\renewcommand{\textfraction}{0.05}
-\renewcommand{\floatpagefraction}{0.80}
-\setcounter{dbltopnumber}{5}
-\renewcommand{\dbltopfraction}{0.95}
-\renewcommand{\dblfloatpagefraction}{0.80}
-\emergencystretch=3em
-
-% Let columns end at their natural height instead of stretching rubber glue
-% to force a flush bottom. On float-heavy pages this removes the large blank
-% gaps that \flushbottom otherwise injects below top floats (e.g. Table IV)
-% and around subsection breaks that fall under a wide figure.
-\raggedbottom
-
-% Theorem-like environments (plain style: bold header, italic body),
-% independent counters so Theorem/Proposition/Corollary each number 1,2,...
-\theoremstyle{plain}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-% Suppress the QED box (kept from the source: it was mistaken for a
-% missing-glyph square in the original build).
-\renewcommand{\qedsymbol}{}
+
+\raggedbottom
 
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\LB}{\mathrm{LB}}
 \newcommand{\UB}{\mathrm{UB}}
-\newcommand{\gap}{\Delta}
-
-% Table sizing: use a single consistent, natural font size (\footnotesize)
-% instead of \resizebox, which would distort each table to a different scale.
-% REVTeX's default \tabcolsep is already compact, so it is left untouched.
-\newcommand{\tabfit}[1]{{\footnotesize #1}}
-\newcommand{\tabfitscript}{\relax}
-\newcommand{\tabfitstar}[1]{{\footnotesize #1}}
 
 \begin{document}
 
-\title{Representation Dependence of Optimal Cut Placement in Quasiprobability Circuit Cutting}
+\title[Representation-Sensitive Circuit Cutting]{Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits}
 
-\author{Phung Trong Hung}
-\email[Contact author: ]{phungtronghung0808@gmail.com}
-\affiliation{Faculty of Information Technology, Ho Chi Minh City University of Technology (HUTECH), Ho Chi Minh City, Vietnam}
+\author*[1,2]{\fnm{Phung Trong} \sur{Hung}}\email{hungpt@uef.edu.vn}
 
-\author{Huong Bui}
-\email{bd.huong@hutech.edu.vn}
-\affiliation{Faculty of Information Technology, Ho Chi Minh City University of Technology (HUTECH), Ho Chi Minh City, Vietnam}
+\author[2]{\fnm{Huong} \sur{Bui}}\email{bd.huong@hutech.edu.vn}
 
-\date{\today}
+\affil[1]{\orgdiv{Faculty of Information Technology}, \orgname{Ho Chi Minh City University of Economics and Finance (UEF)}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}}
 
-% ===================================================================
-% MSC2020 CLASSIFICATION
-% ===================================================================
-% MSC 2020: 05C85 (Graph algorithms), 68Q25 (Analysis of algorithms and problem complexity), 
-%           90C11 (Mixed integer programming), 81P68 (Quantum computation and quantum information)
+\affil[2]{\orgdiv{Faculty of Information Technology}, \orgname{Ho Chi Minh City University of Technology (HUTECH)}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}}
 
-% ===================================================================
-% ABSTRACT
-% ===================================================================
-\begin{abstract}
-Circuit cutting incurs a sampling overhead when two-qubit interactions cross fragment boundaries. Different gate-level representations can implement the same logical unitary while assigning different quasiprobability-decomposition (QPD) costs to those interactions. We ask whether this representation choice alone can change which feasible partition minimizes the modeled cutting overhead. A complication is degeneracy: when several partitions are optimal, comparing one solver-returned partition from each representation can falsely suggest that the optimum changed. We therefore compare the optimal sets themselves by evaluating, in a target representation, the best partition among those that are optimal in the source representation. The resulting cross-representation regret is zero exactly when the two optimal sets overlap. We derive simple perturbation and stability bounds for this quantity. On quantum phase-estimation benchmarks, an $n=14$, $K=2$ pair gives a genuine modeled-overhead ratio $R=729$; exhaustive enumeration of all 1,716 balanced bipartitions confirms unique, disjoint optima, and MQT QCEC independently verifies the circuit equivalence up to global phase. By contrast, six apparent quantum-Fourier-transform changes from single solver outputs disappear under the set-level comparison, and exhaustive enumeration confirms a shared optimum in every case. For a fixed representation, the independent gate-level QPD objective is exactly a capacitated weighted graph-partitioning objective in the log domain. Thus a semantics-preserving representation change can alter the resource-optimal cut placement even when the logical unitary and feasible fragment space are fixed.
-\end{abstract}
+\abstract{Under independent quasiprobability-decomposition (QPD) gate cutting, equivalent circuit representations can yield disjoint optimal fragment placements: expanding a two-qubit rotation into CX gates inflates sampling weight on that wire pair and shifts the minimum-overhead partition. We introduce best- and worst-case set-level regret to classify representation sensitivity into three regimes (strict equivalence, degeneracy inflation, and disjoint optima), prove tight scale-invariant $\ell_1$ stability certificates, establish maximal two-qubit block-DAG invariance, and prove an incompleteness hierarchy showing that partition-oblivious monotonic $k$-qubit local normalizers cannot canonicalize $(k+1)$-qubit decompositions. Across 96 paired benchmarks, 71 are strictly equivalent, 17 exhibit degeneracy inflation (worst-case ratio up to $2.48\times10^8$ on QFT), and 8 have disjoint optima (including exact QPE with transfer-overhead ratio $R=729$); weighted QAOA also incurs primitive reversals ($R=6{,}561$ at optimal overhead $\Gamma^*\approx13.95$). Two-qubit block consolidation restores strict equivalence on QPE and weighted QAOA. Yet executable four-qubit Sleator--Weinfurter $\mathrm{CCP}(\pi/4)$ ($\Gamma^*\approx7.22$ vs.\ $13.95$) and Toffoli carry-fanout counterexamples, along with modular $n=12$--$24$ circuits, survive eight compiler pipelines and official cut-finding with wire cuts enabled, degrading ideal and noisy Monte Carlo QPD root-mean-square error by $5.0\times$--$10.0\times$.}
+
+\keywords{Quantum circuit cutting, Quasiprobability decomposition, Circuit representation, Block normalization, Graph partitioning, Mixed-integer programming}
+
+\pacs[MSC Classification]{05C85, 68Q25, 90C11, 81P68}
 
 \maketitle
 
 % ===================================================================
-% I. INTRODUCTION
+% 1. INTRODUCTION
 % ===================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Near-term quantum processors remain limited in qubit count, fidelity, and connectivity~\cite{preskill2018}. Circuit cutting addresses the width constraint by replacing selected nonlocal operations with combinations of fragment-local operations and reconstructing the target quantity by classical post-processing~\cite{peng2020,bravyi2016,tang2021}. In quasiprobability-based gate cutting, each severed two-qubit interaction contributes a gate-dependent sampling factor. The total overhead is multiplicative, so two placements with the same number of cuts can have very different costs.
+Near-term quantum processors remain constrained in qubit count, fidelity, and connectivity~\cite{preskill2018}. Circuit cutting addresses the width constraint by replacing selected nonlocal operations with fragment-local operations and reconstructing expectation values via classical post-processing~\cite{peng2020,bravyi2016,tang2021}. Under quasiprobability-decomposition (QPD) gate cutting, each severed two-qubit interaction contributes a gate-dependent sampling factor whose product governs total sampling overhead; two placements cutting the same number of gates can therefore differ drastically in cost.
 
-The same logical circuit can also have several gate-level representations. Basis translation or decomposition can preserve the unitary up to global phase while changing the two-qubit gates that appear on each pair of logical wires. Under a gate-dependent QPD model, the corresponding interaction weights therefore change. The question studied here is whether that change can move the resource-minimizing cut placement when the logical wires, fragment count, and capacity constraints are held fixed.
+A given logical unitary also admits many gate-level representations. Basis translation, gate expansion, or alternative multi-qubit decompositions preserve the unitary up to global phase while altering the two-qubit interactions present on each logical wire pair. Under a gate-dependent QPD cost model, the induced interaction weights change accordingly. This raises three linked questions: (i) when does changing the gate representation move the resource-minimizing fragment placement over a fixed logical wire set and fixed capacity constraints, (ii) to what extent does two-qubit block consolidation remove that sensitivity, and (iii) what structural rewrites defeat local normalization even at small, executable sampling overheads?
 
-There is a subtle degeneracy issue. If representation $a$ has several optimal placements, a solver may return one that is suboptimal under representation $b$ even though another $a$-optimal placement is also optimal under $b$. Comparing one returned solution from each representation can therefore create a false representation effect. We avoid this by optimizing over the source-optimal region rather than using one arbitrary returned placement. Section~\ref{sec:rep} defines the resulting cross-representation regret, derives an $\ell_1$ perturbation bound and a sufficient stability condition, and identifies positive rescaling of all interaction weights as an invariant case.
+Answering the first question requires accounting for optimal-set degeneracy. When representation $a$ admits multiple optimal placements, a solver may return one that is suboptimal under representation $b$ even though another $a$-optimal placement is shared with $b$. Comparing single solver outputs conflates tie breaking with disjoint optimal sets, whereas checking only overlap misses cases where CX expansion erases small-angle weights and inflates $\mathcal{A}_a$ so a representation-blind solver suffers severe worst-case transfer loss. We therefore pair best-case and worst-case cross-representation regret to obtain a three-regime taxonomy, alongside tight scale-invariant $\ell_1$ stability certificates (Sect.~\ref{sec:rep}).
 
-\begin{figure*}[tp]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=0.86\textwidth]{fig_certicut_architecture.pdf}
-  \caption{A four-qubit example of the mechanism studied in this work. Panels (a)--(d) show representation $a$, its weighted interaction graph, an optimal balanced bipartition, and the translation of valid log-objective bounds into an overhead ratio. The displayed instance fixes $\theta=\phi=\pi/16$, for which Qiskit Addon Cutting gives $\log\rho_{RZZ(\pi/16)}\approx0.659$ and $\log\rho_{\mathrm{CX}}=\log9\approx2.197$. Panels (e)--(h) replace $R_{ZZ}^{01}(\theta)$ by the exact identity $\mathrm{CX}_{01}[I\otimes R_Z(\theta)]\mathrm{CX}_{01}$. The logical unitary, logical wires, and feasible partition space are unchanged, while the independent-QPD weight on edge $(0,1)$ increases from approximately $0.659$ to $2\log9\approx4.394$. Consequently the three balanced bipartitions can be checked directly: the optimum changes from $\{0,3\}|\{1,2\}$ to $\{0,1\}|\{2,3\}$. Panel (h) shows the set-level comparison used to avoid arbitrary optimizer tie breaking. ChatGPT (OpenAI, GPT-5.6~Sol) assisted with schematic layout revision; the authors specified and verified the circuit identity, graph weights, partitions, labels, and final LaTeX figure.}
+  \includegraphics[width=\textwidth]{fig_certicut_architecture.pdf}
+  \caption{Four-qubit mechanism illustrating representation-induced placement reversal and set-level evaluation ($\theta=\phi=\pi/16$). Panels (a)--(c) show native circuit $a$, its log-weighted interaction graph ($\log\rho_{RZZ(\pi/16)}\approx0.659$, $\log\rho_{\mathrm{CX}}=\ln9\approx2.197$), and its unique balanced optimum $\{0,3\}|\{1,2\}$ ($J_a^*\approx1.32$). Panels (d)--(f) replace $R_{ZZ}^{01}(\theta)$ by the exact identity $\mathrm{CX}_{01}[I\otimes R_Z(\theta)]\mathrm{CX}_{01}$, raising $w_{01}$ to $2\ln9\approx4.394$ and switching the unique optimum to $\{0,1\}|\{2,3\}$ ($J_b^*\approx2.20$) without changing the unitary or feasible partition space. Panel (g) compares log-overheads $J_a(P)$ and $J_b(P)$ across all three balanced bipartitions (asterisks mark representation optima), visualizing the asymmetric best-case transfer regrets $\Delta_{a\to b}\approx2.86$ ($R_{a\to b}\approx17.4$) and $\Delta_{b\to a}\approx0.88$ ($R_{b\to a}\approx2.41$).}
   \label{fig:architecture}
-\end{figure*}
+\end{figure}
 
-The numerical study records a semantic check before comparing representations, with the check method stored alongside each result. Exact-QPE benchmarks contain strict placement changes, including an $n=14$, $K=2$ instance for which transporting a native-QPD-optimal placement to the CX-normalized representation increases the modeled overhead by a factor of $729$. An independent exhaustive audit of all 1,716 balanced bipartitions finds one optimum under each representation and zero overlap between the two argmin sets. The second $n=14$ QPE change, at $K=3$, is likewise confirmed by exhaustive enumeration of 126,126 near-balanced partitions; together with the exact $n=6$, $K=2$ record, all three QPE changes therefore have exhaustive support. In contrast, six large QFT regrets obtained by comparing one solver-selected optimum from each representation vanish under the set-level cross-evaluation; exhaustive enumeration of all six corresponding feasible spaces independently confirms a shared optimum in every case. These two outcomes provide positive and negative tests of the same set-level criterion.
+Our empirical and analytical study separates removable primitive-gate effects from persistent structural conflicts:
+\begin{enumerate}
+  \item \textbf{Three-regime taxonomy of primitive-gate sensitivity:} Across 96 paired benchmark instances with independent mathematical semantic verification, 71 are strictly equivalent ($\Delta^{\min}=\Delta^{\max}=0$), 17 fall into representation-induced degeneracy inflation ($\Delta^{\min}=0<\Delta^{\max}$, including QFT up to $R^{\max}\approx2.48\times10^8$ where CX expansion erases small-angle weights), and 8 exhibit disjoint optimal sets (including exact QPE at $n=14,K=2$ with $R=729$). Absorbing QPE's bit-reversal \texttt{SWAP} network removes disjointness ($R^{\min}\to1$) but still leaves severe degeneracy inflation ($R^{\max}\approx1.14\times10^{10}$ at $(14,3)$), while weighted non-uniform QAOA circuits with zero \texttt{SWAP} gates exhibit executable primitive reversals ($R=6{,}561$ at native $\Gamma^*\approx13.95$).
+  \item \textbf{Effectiveness and scope of two-qubit block consolidation:} Applying a fixed two-qubit consolidation pass restores strict Regime~I equivalence across all QPE and weighted-QAOA conflicts, aligns objectives on 51 of 53 exploratory configurations and all 177 strictly verified four-qubit local-resynthesis pairs, and satisfies exact invariance under maximal two-qubit block-DAG coarsening (Proposition~\ref{prop:block-correspondence}).
+  \item \textbf{Incompleteness hierarchy and executable multi-qubit counterexamples:} We prove a general incompleteness theorem (Theorem~\ref{thm:hierarchy}) showing that for every $k\ge2$, partition-oblivious monotonic $k$-qubit local normalizers cannot canonicalize symmetric $(k+1)$-qubit multi-controlled phase decompositions $\mathrm{C}^k\mathrm{P}(\alpha)$~\cite{sleator1995,barenco1995}. Experimentally, four-qubit Sleator--Weinfurter $\mathrm{CCP}(\pi/4)$ ($\Gamma^*\approx7.22$ vs.\ $13.95$; $R\approx21.69,41.91$) and Toffoli carry-fanout ($\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$, $R_{B\to A}\approx21.46$) counterexamples, together with scalable modular two-cluster circuits at $n\in\{12,16,20,24\}$, survive all eight tested consolidation, commutation, and \texttt{optimization\_level=3} pipelines as well as Qiskit's official \texttt{find\_cuts} API even with wire cuts enabled. Unbiased Monte Carlo QPD simulations across both generic rotated input states and Aer depolarizing noise confirm $5.0\times$--$10.0\times$ RMSE degradation in both transfer directions, backed by an exact pooled-shot variance decomposition.
+\end{enumerate}
 
-For a fixed representation, the independent gate-level QPD objective is a capacitated weighted graph-partitioning problem in the log domain. This reduction supplies the optimization model used in the experiments and gives a direct interpretation of valid global lower and upper bounds: if $\LB\leq\OPT\leq\UB$, then the incumbent overhead is at most $\exp(\UB-\LB)$ times the modeled optimum. The graph-partitioning and mixed-integer machinery itself is standard~\cite{deza1997,lawler1966,kaibel2008}.
-
-Our question differs from work that searches a richer cut space for a fixed circuit. Brandhofer \emph{et al.}~\cite{brandhofer2024} optimize mixed gate and wire cuts, Nakamura \emph{et al.}~\cite{nakamura2025} study scalable multi-fragment partitioning and sampling bounds, and Fr{\"o}hler \emph{et al.}~\cite{frohler2026} consider gate, wire, and joint gate-group cuts. Here the fragment space is fixed and the circuit representation changes. The primary cost model is the independent gate-level QPD model implemented by Qiskit Addon Cutting~0.10.0~\cite{qiskitcutting}.
+Our focus complements work that expands the cut space on a fixed circuit, including mixed gate/wire partitioning~\cite{brandhofer2024}, multi-fragment sampling bounds~\cite{nakamura2025}, and combined gate-group cutting~\cite{frohler2026}. Here we fix the logical wire set, capacity bounds, and independent gate-QPD resource model of Qiskit Addon Cutting~0.10.0~\cite{qiskitcutting} in order to isolate how equivalent circuit representations and compiler normalization passes govern optimal placement.
 
 % ===================================================================
-% II. MODEL
+% 2. MODEL
 % ===================================================================
-\section{Circuit cutting and representation-dependent quasiprobability costs}
+\section{Independent-QPD circuit cutting and interaction graphs}
 \label{sec:model}
 
-\subsection{Independent-QPD circuit cutting}
+\subsection{Independent gate-level QPD cost model}
 
-Gate cutting replaces selected two-qubit channels by quasiprobability decompositions (QPDs) over fragment-local channels~\cite{peng2020,mitarai2021}. For a cuttable channel $\mathcal{U}_g=\sum_i a_{g,i}\mathcal{E}_{g,i}$, the corresponding independent sampling overhead is
+Gate cutting replaces each severed two-qubit channel $\mathcal{U}_g$ by a quasiprobability decomposition $\mathcal{U}_g=\sum_i a_{g,i}\mathcal{E}_{g,i}$ over fragment-local operations~\cite{peng2020,mitarai2021}. The independent single-gate sampling overhead is
 \begin{equation}
   \rho_g = \left(\sum_i |a_{g,i}|\right)^{\!2}.
   \label{eq:gate-overhead}
 \end{equation}
-For a partition $P$ with crossed-gate set $S(P)$, independent sampling across gates gives
+For a partition $P$ with crossed two-qubit gate set $S(P)$, independent sampling across gates yields multiplicative overhead $\Gamma(P)$ and additive log-overhead $J(P)$:
 \begin{equation}
   \Gamma(P) = \prod_{g \in S(P)} \rho_g, \qquad
-  J(P) = \log \Gamma(P) = \sum_{g \in S(P)} \log \rho_g.
+  J(P) = \log \Gamma(P) = \sum_{g \in S(P)} \log \rho_g,
   \label{eq:objective}
 \end{equation}
-This objective matches the independent gate-level model in Qiskit Addon Cutting~0.10.0~\cite{qiskitcutting}; it is not a model of joint decompositions, finite-shot variance, or hardware noise. Because the QPD coefficient one-norm is at least one, $\rho_g\geq1$ and all log weights are nonnegative. We validated the gate costs against the Qiskit QPD registry: $\rho_{\mathrm{CX}}=\rho_{\mathrm{CZ}}=9$, $\rho_{\mathrm{iSWAP}}=\rho_{\mathrm{DCX}}=49$, $\rho_{\mathrm{CS}}=3+2\sqrt{2}\approx5.828$, and $\rho_{RZZ(\theta)}=(1+2|\sin\theta|)^2$ for numerically bound rotations.
+where $\log$ denotes the natural logarithm throughout. Because every QPD satisfies $\sum_i|a_{g,i}|\ge1$, we have $\rho_g\ge1$ and $\log\rho_g\ge0$. This objective matches the independent gate-cutting model implemented in Qiskit Addon Cutting~0.10.0~\cite{qiskitcutting} (e.g., $\rho_{\mathrm{CX}}=\rho_{\mathrm{CZ}}=9$, $\rho_{\mathrm{iSWAP}}=\rho_{\mathrm{DCX}}=\rho_{\mathrm{SWAP}}=49$, $\rho_{\mathrm{CS}}=3+2\sqrt{2}\approx5.828$, and $\rho_{RZZ(\theta)}=(1+2|\sin\theta|)^2$). Joint multi-gate decompositions, wire cuts, hardware routing, and device noise lie outside this primary objective and are discussed in Sect.~\ref{sec:discussion} and Appendix~\ref{app:scope}; Appendix~\ref{app:countqpd} illustrates how gate-dependent QPD weights already diverge sharply from unweighted cut count on fixed circuits.
 
-\subsection{Log-domain interaction graph}
-
-Let $V=\{0,\ldots,n{-}1\}$ be the circuit qubits, and let $G_{ij}$ contain the two-qubit gate occurrences acting on pair $(i,j)$. We assign the nonnegative interaction weight
-\begin{equation}
-  w_{ij} = \sum_{g \in G_{ij}} \log \rho_g.
-  \label{eq:weight}
-\end{equation}
-For any fragment map $f:V\rightarrow\{1,\ldots,K\}$, the objective becomes
-\begin{equation}
-  J(P) = \sum_{i < j} w_{ij} \cdot \mathbb{I}(f(i)\neq f(j)).
-  \label{eq:graph-objective}
-\end{equation}
-The binary bisection identity $\mathbb{I}(f(i)\neq f(j))=|z_i-z_j|$ is recovered when $K=2$.
-
-\begin{proposition}[Objective equivalence]\label{prop:obj-equiv}
-Under independent gate-level QPD, minimizing~\eqref{eq:objective} is equivalent to minimizing~\eqref{eq:graph-objective}.
-\end{proposition}
-\begin{proof}
-Every $g\in G_{ij}$ is cut exactly when $f(i)\neq f(j)$. Regrouping the gate-level sum by qubit pair yields~\eqref{eq:graph-objective}.
-\end{proof}
-
-\subsection{Representation changes and the common edge universe}
+\subsection{Log-domain interaction graph and representation changes}
 \label{sec:rep-changes}
 
-For the semantics-preserving transformations considered here, basis translation and native-gate decomposition produce circuits implementing the same unitary up to global phase while altering the two-qubit interaction multigraph, and hence the weights~\eqref{eq:weight}. Let $a$ and $b$ be two semantically equivalent representations of the same logical circuit on the same logical wire set $V$, with interaction edge sets $E_a$ and $E_b$. We define the common edge universe $E=E_a\cup E_b$ and zero-pad the log-weights, $w^{(a)}_e=0$ for $e\notin E_a$ and $w^{(b)}_e=0$ for $e\notin E_b$, so that both representations are compared over a single feasible partition space. Because the paired representations share the same logical wire set and declared capacity constraints, the same partition map is feasible for both within the supported independent-QPD model; only the induced interaction weights change. Section~\ref{sec:rep} makes precise the sense in which a change from $a$ to $b$ can move the optimal placement.
+Let $V=\{0,\ldots,n{-}1\}$ be the logical qubits, and let $G_{ij}$ denote the set of two-qubit gate occurrences acting on pair $(i,j)$. Aggregating log-overheads by qubit pair gives nonnegative edge weights
+\begin{equation}
+  w_{ij} = \sum_{g \in G_{ij}} \log \rho_g, \qquad
+  J(P) = \sum_{i < j} w_{ij}\,\mathbb{I}\!\left(f(i)\neq f(j)\right),
+  \label{eq:graph-objective}
+\end{equation}
+for any fragment map $f:V\to\{1,\ldots,K\}$. Since every $g\in G_{ij}$ is cut if and only if $f(i)\neq f(j)$, regrouping~\eqref{eq:objective} by wire pair is exact.
 
+Let $a$ and $b$ be two semantically equivalent representations of the same logical unitary on $V$ (without ancilla changes), with edge supports $E_a$ and $E_b$. On the common edge universe $E=E_a\cup E_b$, zero-padding missing edges ($w_e^{(a)}=0$ for $e\notin E_a$, $w_e^{(b)}=0$ for $e\notin E_b$) embeds both representations in a common nonempty finite feasible partition space $\mathcal{F}$ determined by $K$ and the fragment capacity bounds. Both objectives take the linear form $J_r(P)=(w^{(r)})^\top z(P)$ ($r\in\{a,b\}$), where $z(P)\in\{0,1\}^{|E|}$ is the cut-indicator vector.
 
-The four-qubit construction in Fig.~\ref{fig:architecture} gives an analytic example. Set $\theta=\phi=\pi/16$, write $x=\log\rho_{RZZ(\pi/16)}\approx0.658867$ and $c=\log9\approx2.197225$, and impose a balanced $K=2$ partition. There are only three unlabeled bipartitions. In representation $a$, $\{0,3\}|\{1,2\}$ cuts the two $RZZ$ edges and has cost $2x\approx1.317735<c$, while $\{0,1\}|\{2,3\}$ cuts only the central CX edge and has cost $c$; the third bipartition cuts all three edges. After replacing $R_{ZZ}^{01}(\theta)$ by the exactly equivalent $\mathrm{CX}_{01}[I\otimes R_Z(\theta)]\mathrm{CX}_{01}$, the $(0,1)$ weight becomes $2c$, so the first partition costs $2c+x\approx5.053317$ whereas the second remains at $c$. The unique optimum therefore changes although the logical unitary and feasible partition set are unchanged.
+Figure~\ref{fig:architecture} illustrates the mechanism analytically for $n=4$, balanced $K=2$, and $\theta=\phi=\pi/16$. Writing $x=\log\rho_{RZZ(\pi/16)}\approx0.658867$ and $c=\log9\approx2.197225$, the three balanced bipartitions have native costs $2x\approx1.317735$ for $\{0,3\}|\{1,2\}$, $c$ for $\{0,1\}|\{2,3\}$, and $2x+c$ for $\{0,2\}|\{1,3\}$. Expanding $R_{ZZ}^{01}(\theta)=\mathrm{CX}_{01}[I\otimes R_Z(\theta)]\mathrm{CX}_{01}$ raises $w_{01}$ from $x$ to $2c$, shifting the cost of $\{0,3\}|\{1,2\}$ to $2c+x\approx5.053317$ while leaving $\{0,1\}|\{2,3\}$ at $c$. The unique optimum flips even though the logical unitary and feasible partition space are unchanged.
 
 % ===================================================================
-% III. REPRESENTATION THEORY
+% 3. REPRESENTATION THEORY AND FORMULATION
 % ===================================================================
-\section{Representation-sensitive optimal cut placement}
+\section{Set-level cross-representation regret and stability certificates}
 \label{sec:rep}
 
-\subsection{Cross-representation regret over optimal sets}
+\subsection{Best- and worst-case set regret: a three-regime taxonomy}
 \label{sec:set-regret}
 
-Consider the fixed logical qubit set $V=\{0,\ldots,n{-}1\}$ evaluated over a common feasible partition space $\mathcal{F}$ defined by a fixed fragment count $K$ and capacity bounds. For any partition $P\in\mathcal{F}$, the log objectives of the two representations are $J_a(P)=(w^{(a)})^\top z(P)$ and $J_b(P)=(w^{(b)})^\top z(P)$, where $z(P)\in\{0,1\}^{|E|}$ is the cut-indicator vector over the common edge universe $E$ of Sec.~\ref{sec:rep-changes}. Let $\mathcal{A}_a=\arg\min_{P\in\mathcal{F}}J_a(P)$ and $J_b^*=\min_{P\in\mathcal{F}}J_b(P)$. We define the set-level cross-representation regret and corresponding sampling-overhead ratio by
+Let $\mathcal{A}_a=\arg\min_{P\in\mathcal{F}}J_a(P)$ and $J_b^*=\min_{P\in\mathcal{F}}J_b(P)$. We define the best-case and worst-case set-level cross-representation regrets (and associated transfer-overhead ratios) from $a$ to $b$ by
 \begin{equation}
-  \Delta_{a\to b} = \min_{P \in \mathcal{A}_a} J_b(P) - J_b^*, \qquad R_{a\to b} = \exp(\Delta_{a\to b}).
+\begin{aligned}
+  \Delta_{a\to b} &= \Delta^{\min}_{a\to b} = \min_{P \in \mathcal{A}_a} J_b(P) - J_b^*, &
+  R_{a\to b} &= \exp(\Delta_{a\to b}),\\
+  \Delta^{\max}_{a\to b} &= \max_{P \in \mathcal{A}_a} J_b(P) - J_b^*, &
+  R^{\max}_{a\to b} &= \exp(\Delta^{\max}_{a\to b}).
+\end{aligned}
   \label{eq:regret}
 \end{equation}
-The minimum over $\mathcal{A}_a$ reports positive regret only when every $a$-optimal placement is suboptimal under $b$. When $R_{a\to b}=1$, at least one optimal partition under representation $a$ remains optimal under $b$ ($\mathcal{A}_a\cap\mathcal{A}_b\neq\varnothing$). When $R_{a\to b}>1$, every optimal partition under $a$ is strictly suboptimal under $b$. In general $R_{a\to b}\neq R_{b\to a}$.
+Together, $\Delta^{\min}$ and $\Delta^{\max}$ partition all representation pairs into three operationally distinct regimes:
+\begin{itemize}
+  \item \textbf{Regime~I (Strict equivalence, $\mathcal{A}_a=\mathcal{A}_b$):} $\Delta^{\min}=\Delta^{\max}=0$ in both directions. Every optimizer on $a$ is guaranteed optimal under $b$ regardless of tie breaking.
+  \item \textbf{Regime~II (Degeneracy inflation, $\mathcal{A}_a\cap\mathcal{A}_b\neq\varnothing$ with $\mathcal{A}_a\neq\mathcal{A}_b$):} $\Delta^{\min}=0$ in both directions, yet $\max(\Delta^{\max}_{a\to b},\Delta^{\max}_{b\to a})>0$. A shared optimum exists mathematically, but when representation $a$ flattens small-angle weights so that $\mathcal{A}_b\subsetneq\mathcal{A}_a$, a solver operating on $a$ alone has no signal to select $\mathcal{A}_b$ and incurs worst-case penalty $R^{\max}_{a\to b}$.
+  \item \textbf{Regime~III (Disjoint optimal sets, $\mathcal{A}_a\cap\mathcal{A}_b=\varnothing$):} $\Delta^{\min}_{a\to b}>0$ and $\Delta^{\min}_{b\to a}>0$ simultaneously ($R_{a\to b},R_{b\to a}>1$). Throughout, a \emph{strict placement reversal} refers to Regime~III, where no tie-breaking rule can avoid transfer loss.
+\end{itemize}
 
-\subsection{Representation-regret bound}
+\subsection{Tight scale-invariant regret bounds and stability certificates}
+\label{sec:perturbation}
 
-The following perturbation statements are exact model-level results; the medium-tier numerical evaluations of Sec.~\ref{sec:results} are solver-tolerance quantities. Let $\delta=w^{(b)}-w^{(a)}\in\mathbb{R}^{|E|}$ be the interaction-weight perturbation vector over the edge universe $E$.
+Multiplying all interaction weights by a positive scalar $\beta>0$ leaves the ordering of every feasible partition unchanged. Raw weight-difference diagnostics based on $\|w^{(b)}-w^{(a)}\|_1$ fail to reflect this invariance: when $w^{(b)}=c\,w^{(a)}$ with $c>1$, the raw difference $(c-1)\|w^{(a)}\|_1$ can be arbitrarily large even though the optimal sets coincide. Minimizing over positive rescalings removes this scaling artifact.
 
-\begin{proposition}[Representation-regret bound]\label{prop:regret-bound}
-For any common feasible partition space $\mathcal{F}$, $0\le\Delta_{a\to b}\le\|\delta\|_1$, and $R_{a\to b}\le\exp(\|\delta\|_1)$.
+Let $m_b=\min_{P\in\mathcal{F}\setminus\mathcal{A}_b}[J_b(P)-J_b^*]$ denote the optimality margin of representation $b$ (with $m_b=+\infty$ if $\mathcal{F}\setminus\mathcal{A}_b=\varnothing$), and define the directional scale-invariant $\ell_1$ mismatch from $a$ to $b$ (measured in target-$b$ log-overhead units) by
+\begin{equation}
+  \eta_{a\to b} = \inf_{\beta > 0} \left\|w^{(b)} - \beta\,w^{(a)}\right\|_1.
+  \label{eq:scale-mismatch}
+\end{equation}
+Because $f(\beta)=\sum_{e\in E}|w_e^{(b)}-\beta w_e^{(a)}|$ is piecewise linear and convex on $(0,\infty)$, $\eta_{a\to b}$ is computed exactly in $O(|E|\log|E|)$ time via the weighted median of $\{w_e^{(b)}/w_e^{(a)}:w_e^{(a)}>0\}$ with weights $w_e^{(a)}$ (comparing against the $\beta\to0^+$ limit $\|w^{(b)}\|_1$). Setting $\beta=1$ shows $\eta_{a\to b}\le\|w^{(b)}-w^{(a)}\|_1$, with strict improvement whenever interaction weights exhibit a global scaling factor.
+
+\begin{proposition}[Tight scale-invariant regret and stability certificates]\label{prop:scale-bounds}
+For any nonempty finite common feasible partition space $\mathcal{F}$:
+\begin{enumerate}
+  \item \emph{(Regret bound)} $0 \le \Delta_{a\to b} \le \Delta^{\max}_{a\to b} \le \eta_{a\to b}$, and hence $R_{a\to b} \le R^{\max}_{a\to b} \le \exp(\eta_{a\to b})$.
+  \item \emph{(Stability and Regime~I/subset certificate)} Defining $\kappa^{\mathrm{scale}}_{a\to b} = \eta_{a\to b}/m_b$ (with $\kappa^{\mathrm{scale}}_{a\to b}=0$ if $m_b=+\infty$), if $\kappa^{\mathrm{scale}}_{a\to b}<1$, then $\mathcal{A}_a\subseteq\mathcal{A}_b$. Both best-case transfer regrets therefore vanish ($R_{a\to b}=R_{b\to a}=1$) and worst-case transfer regret from $a$ to $b$ vanishes ($\Delta^{\max}_{a\to b}=0$).
+  \item \emph{(Tightness)} Both bounds are sharp without further cut-polytope structure: there exist instances attaining $\Delta_{a\to b}=\eta_{a\to b}>0$ and $\kappa^{\mathrm{scale}}_{a\to b}=1$ with $\mathcal{A}_a\cap\mathcal{A}_b=\varnothing$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Let $P_a\in\arg\min_{P\in\mathcal{A}_a}J_b(P)$ and $P_b\in\mathcal{A}_b$. Then $J_b(P_a)-J_b(P_b)=[J_a(P_a)-J_a(P_b)]+\delta^\top[z(P_a)-z(P_b)]$. Because $P_a$ is $J_a$-optimal, $J_a(P_a)-J_a(P_b)\le0$. Since $\|z(P_a)-z(P_b)\|_\infty\le1$, we obtain $\Delta_{a\to b}\le|\delta^\top[z(P_a)-z(P_b)]|\le\|\delta\|_1$.
+(1) Let $P_a\in\mathcal{A}_a$ and $P_b\in\mathcal{A}_b$. Clearly $J_b(P_a)-J_b(P_b)\ge0$. For any $\beta>0$,
+\[
+  J_b(P_a)-J_b(P_b)
+  = \beta\,[J_a(P_a)-J_a(P_b)] + (w^{(b)}-\beta w^{(a)})^\top[z(P_a)-z(P_b)].
+\]
+Because $P_a\in\mathcal{A}_a$ and $\beta>0$, the first term is nonpositive. Since $\|z(P_a)-z(P_b)\|_\infty\le1$, H\"older's inequality gives $J_b(P_a)-J_b(P_b)\le\|w^{(b)}-\beta w^{(a)}\|_1$ for every $P_a\in\mathcal{A}_a$. Taking the maximum over $P_a\in\mathcal{A}_a$ and the infimum over $\beta>0$ establishes part~(1).
+
+(2) If $\mathcal{F}\setminus\mathcal{A}_b=\varnothing$, then $\mathcal{A}_a\subseteq\mathcal{A}_b$ holds trivially. Otherwise $0<m_b<\infty$, and $\kappa^{\mathrm{scale}}_{a\to b}<1$ implies that there exists $\beta>0$ such that $\|w^{(b)}-\beta w^{(a)}\|_1 < m_b$. For any $P\in\mathcal{A}_b$ and $Q\in\mathcal{F}\setminus\mathcal{A}_b$,
+\[\begin{aligned}
+  \beta\,[J_a(Q)-J_a(P)]
+  &= [J_b(Q)-J_b(P)] + (\beta w^{(a)}-w^{(b)})^\top[z(Q)-z(P)] \\
+  &\ge m_b - \|w^{(b)}-\beta w^{(a)}\|_1 > 0.
+\end{aligned}\]
+Dividing by $\beta>0$ gives $J_a(Q)>J_a(P)$, so no $Q\notin\mathcal{A}_b$ can belong to $\mathcal{A}_a$. Hence $\mathcal{A}_a\subseteq\mathcal{A}_b$, giving $R_{a\to b}=R_{b\to a}=1$ and $\Delta^{\max}_{a\to b}=0$.
+
+(3) Take $n=4$, balanced $K=2$, and edge universe $E=\{(0,1),(1,2)\}$ with $w^{(a)}=(0,1)$ and $w^{(b)}=(1,0)$. Then $\mathcal{A}_a=\{\{0,3\}|\{1,2\}\}$, $\mathcal{A}_b=\{\{0,1\}|\{2,3\}\}$, $J_b^*=0$, $m_b=1$, and $\eta_{a\to b}=\inf_{\beta>0}(1+\beta)=1$. Hence $\Delta_{a\to b}=1=\eta_{a\to b}$ and $\kappa^{\mathrm{scale}}_{a\to b}=1$, yet $\mathcal{A}_a\cap\mathcal{A}_b=\varnothing$ (with strictly positive weights $w^{(a)}=(\varepsilon,1),\,w^{(b)}=(1,\varepsilon)$, $\Delta_{a\to b}/\eta_{a\to b}=(1-\varepsilon)/(1-\varepsilon^2)\to1$ as $\varepsilon\to0^+$).
 \end{proof}
-
-\subsection{Stability and scaling invariance}
-
-Let $m_a=\min_{P\in\mathcal{F}\setminus\mathcal{A}_a}[J_a(P)-J_a^*]$ denote the optimality margin of representation $a$, with the convention $m_a=+\infty$ if $\mathcal{F}\setminus\mathcal{A}_a=\emptyset$. Define $m_b$ analogously for representation $b$.
-
-\begin{proposition}[Sufficient representation stability]\label{prop:stability}
-If $m_a>\|\delta\|_1$, then $\mathcal{A}_b\subseteq\mathcal{A}_a$, and consequently $R_{a\to b}=1$.
-\end{proposition}
-\begin{proof}
-For any $P\in\mathcal{A}_a$ and $Q\in\mathcal{F}\setminus\mathcal{A}_a$, $J_a(Q)-J_a(P)\ge m_a$. The perturbation changes the objective difference by at most $|\delta^\top[z(Q)-z(P)]|\le\|\delta\|_1$. If $m_a>\|\delta\|_1$, then $J_b(Q)-J_b(P)\ge m_a-\|\delta\|_1>0$, so no non-optimal partition $Q\notin\mathcal{A}_a$ can achieve a smaller or equal $J_b$ objective than $P$. Thus $\mathcal{A}_b\subseteq\mathcal{A}_a$, guaranteeing $R_{a\to b}=1$.
-\end{proof}
-
-Defining $\kappa_{a\to b}=\|\delta\|_1/m_a$, the condition $\kappa_{a\to b}<1$ is a sufficient condition for placement stability.
 
 \begin{corollary}[Positive-scaling invariance]\label{cor:scaling}
-If $w^{(b)}=c\,w^{(a)}$ for all edges in the common edge universe with scalar multiplier $c>0$, then the ordering of all feasible partitions across $\mathcal{F}$ is strictly preserved. Consequently, the optimal-partition sets coincide, $\mathcal{A}_a=\mathcal{A}_b$, and $R_{a\to b}=R_{b\to a}=1$.
+If $w^{(b)}=c\,w^{(a)}$ for some scalar $c>0$, then $\eta_{a\to b}=\eta_{b\to a}=0$, so $\mathcal{A}_a=\mathcal{A}_b$ (Regime~I) and both best-case and worst-case transfer regrets vanish in both directions.
 \end{corollary}
 \begin{proof}
-For any partition $P\in\mathcal{F}$, the objective evaluates to $J_b(P)=\sum_e w_e^{(b)}z_e(P)=c\sum_e w_e^{(a)}z_e(P)=c\,J_a(P)$. Because $c>0$, the transformation is a strictly monotonic order-preserving bijection on the objective values across $\mathcal{F}$. Thus $J_a(P)\le J_a(Q)\iff J_b(P)\le J_b(Q)$ for all $P,Q\in\mathcal{F}$, which guarantees $\arg\min_{P\in\mathcal{F}} J_a(P)=\arg\min_{P\in\mathcal{F}} J_b(P)$, i.e., $\mathcal{A}_a=\mathcal{A}_b$, immediately yielding $R_{a\to b}=R_{b\to a}=1$.
+Choosing $\beta=c$ in $\eta_{a\to b}$ and $\beta=1/c$ in $\eta_{b\to a}$ makes both mismatches vanish, so Proposition~\ref{prop:scale-bounds}(2) yields $\mathcal{A}_a\subseteq\mathcal{A}_b$ and symmetrically $\mathcal{A}_b\subseteq\mathcal{A}_a$.
 \end{proof}
 
-\subsection{Set-level evaluation}
+Proposition~\ref{prop:scale-bounds} strictly subsumes the unscaled bound $\Delta_{a\to b}\le\|w^{(b)}-w^{(a)}\|_1$ and unscaled stability condition $\|w^{(b)}-w^{(a)}\|_1<m_b$, while incorporating uniform rescaling directly inside a sharp directional certificate for $\Delta^{\max}_{a\to b}=0$. Operationally, the stability certificate is intended for \emph{one-to-many amortization} rather than isolated single-pair comparisons: computing the optimality margin $m_b$ once on a reference circuit $b$ establishes a scale-invariant safety ball in edge-weight space, allowing dozens of candidate compiler rewrites or iterative variational angle updates (such as multi-layer QAOA or adaptive circuit-cutting regularizers~\cite{cutreg2025}) to be certified in $O(|E|\log|E|)$ time via the weighted median without re-invoking the NP-hard partitioning MIP. On dense interaction graphs such as Grover, the $\ell_1$ relaxation can be further tightened without leaving convex optimization: because every feasible partition $P\in\mathcal{F}$ cuts at most $C_{\max}(n,K)=\binom{n}{2}-\sum_{k=1}^K\binom{|F_k|}{2}$ edges, the difference $z(P_a)-z(P_b)\in\{-1,0,1\}^{|E|}$ has at most $C_{\max}$ entries equal to $+1$ and at most $C_{\max}$ equal to $-1$, so replacing $\|w^{(b)}-\beta w^{(a)}\|_1$ by the sum of the $C_{\max}$ largest entries of $(w^{(b)}-\beta w^{(a)})_+$ and the $C_{\max}$ largest entries of $(\beta w^{(a)}-w^{(b)})_+$, where $x_+=\max(x,0)$, yields a tighter convex-in-$\beta$ upper bound (strictly tighter whenever more than $C_{\max}$ edges share the same sign) evaluable in $O(|E|\log|E|)$ time for any fixed $\beta>0$.
+
+\subsection{Capacitated \texorpdfstring{$K$}{K}-way MIP and two-stage evaluation}
 \label{sec:set-eval}
 
-Fragment labels are symmetric: permuting label names leaves the physical partition and the cut-indicator vector $z(P)$ unchanged. Symmetry breaking can remove these duplicate labelings, but it does not remove distinct optimal partitions with different cut vectors. All representation-regret experiments use one symmetric near-balanced capacity policy,
-\begin{equation}
-  L_k=\left\lfloor\frac{n}{K}\right\rfloor,\qquad
-  U_k=\left\lceil\frac{n}{K}\right\rceil
-  \quad (k=1,\ldots,K),
-  \label{eq:e12-capacity-policy}
-\end{equation}
-for both exhaustive enumeration and SCIP. Thus $K=2$ is exactly balanced for the even sizes studied, while $K=3$ admits only the near-balanced load permutations implied by Eq.~\eqref{eq:e12-capacity-policy}. We evaluate~\eqref{eq:regret} with two optimization stages. Stage~1 obtains $J_a^*$ and $J_b^*$. Stage~2 minimizes $J_b(P)$ subject to $J_a(P)\le J_a^*+\tau_{\mathrm{opt}}$; exchanging $a$ and $b$ gives the reverse direction.
-
-For finite optimality margins, exact set identification requires
-\begin{equation}
-  0 < \tau_{\mathrm{opt}} < \min\{m_a,\,m_b\}.
-  \label{eq:tau-hierarchy}
-\end{equation}
-The numerical implementation also chooses $\tau_{\mathrm{opt}}$ above the solver feasibility scale and any residual Stage-1 objective gap. We use exhaustive enumeration for $n\le10$ and a lexicographic SCIP solve for $n\in\{12,14,16\}$. The reported representation conclusions are unchanged for $\tau_{\mathrm{opt}}\in\{10^{-7},10^{-8},10^{-9}\}$; solver settings and tolerance checks are given in Sec.~\ref{sec:protocol} and the archived data.
-
-% ===================================================================
-% IV. OPTIMIZATION AND BOUNDS
-% ===================================================================
-\section{Capacitated formulation and resource bounds}
-\label{sec:opt}
-
-\subsection{Capacitated \texorpdfstring{$K$}{K}-way partition problem}
-
-Let $K\geq2$ be the declared fragment count. Binary assignment $a_{ik}=1$ denotes that qubit $i$ belongs to fragment $k$, with capacities $L_k\leq\sum_i a_{ik}\leq U_k$. For each aggregated interaction edge $e=(i,j)$, locality variable $y_{ek}=1$ denotes that both endpoints occupy fragment $k$, while $z_e=1$ denotes a crossed interaction. The exact independent-QPD MIP is
+For fixed representation weights $w_e\ge0$, fragment count $K\ge2$, and capacity bounds $L_k\le|F_k|\le U_k$, minimizing~\eqref{eq:graph-objective} is an exact capacitated weighted graph-partitioning problem~\cite{deza1997,lawler1966,kaibel2008}. Introducing binary qubit-fragment assignments $a_{ik}\in\{0,1\}$, edge-locality variables $y_{ek}\in\{0,1\}$, and cut indicators $z_e\in\{0,1\}$, the mixed-integer program (MIP) is
 \begin{equation}
 \begin{aligned}
 \min\quad & \sum_{e\in E} w_e z_e\\
-\text{s.t.}\quad & \sum_{k=1}^{K} a_{ik}=1 && \forall i,\\
-& L_k\leq\sum_i a_{ik}\leq U_k && \forall k,\\
-& y_{ek}\leq a_{ik},\quad y_{ek}\leq a_{jk} && \forall e=(i,j),k,\\
-& y_{ek}\geq a_{ik}+a_{jk}-1 && \forall e=(i,j),k,\\
-& z_e+\sum_{k=1}^{K}y_{ek}=1 && \forall e,\\
-& a_{ik},y_{ek},z_e\in\{0,1\}.&
+\text{s.t.}\quad & \sum_{k=1}^{K} a_{ik}=1 && \forall i\in V,\\
+& L_k\leq\sum_{i\in V} a_{ik}\leq U_k && \forall k\in\{1,\ldots,K\},\\
+& y_{ek}\leq a_{ik},\quad y_{ek}\leq a_{jk},\quad y_{ek}\geq a_{ik}+a_{jk}-1 && \forall e=(i,j)\in E,\; k,\\
+& z_e+\sum_{k=1}^{K}y_{ek}=1 && \forall e\in E,\\
+& a_{ik},y_{ek},z_e\in\{0,1\}.
 \end{aligned}
 \label{eq:kway}
 \end{equation}
-The three inequalities are the exact binary AND hull. Since each endpoint has exactly one assignment, exactly one $y_{ek}$ is one iff both endpoints share a fragment; otherwise all locality variables are zero and $z_e=1$. Thus~\eqref{eq:kway} exactly optimizes~\eqref{eq:graph-objective} for arbitrary feasible capacities.
+Each qubit receives exactly one assignment, so exactly one $y_{ek}=1$ if both endpoints occupy fragment $k$, and $z_e=1$ otherwise. In exact arithmetic, any valid global lower and upper bounds $\LB\le\OPT\le\UB$ on~\eqref{eq:kway} translate directly into a multiplicative overhead guarantee $\Gamma(P_{\mathrm{inc}})/\Gamma^*=\exp(\UB-\OPT)\le\exp(\UB-\LB)$ for the incumbent $P_{\mathrm{inc}}$.
 
-\begin{proposition}[Objective equivalence for capacitated $K$-way partitioning]\label{prop:kway-equiv}
-For any $K\geq2$ and feasible capacities, the objective of~\eqref{eq:kway} equals the independent gate-level log overhead~\eqref{eq:objective}.
-\end{proposition}
-\begin{proof}
-The assignment/locality constraints set $z_e=1$ exactly when the endpoints of aggregate edge $e$ are in different fragments. Equation~\eqref{eq:weight} sums the log overhead of every gate occurrence in $G_e$. Regrouping~\eqref{eq:objective} by edge yields $\sum_e w_ez_e$.
-\end{proof}
-
-This equivalence formalizes the reduction from independent $K$-way gate cutting to Capacitated Weighted Graph Partitioning (CWGP) in the logarithmic domain. In graph-theoretic terms, each representation choice induces a distinct edge-weighted interaction graph $G=(V, E, w^{(r)})$ on the shared vertex set $V$, providing a concrete setting where the underlying optimization instance is governed by representation-dependent graph weightings. Problem~\eqref{eq:kway} is NP-hard because exact-balanced weighted bisection is its $K=2$ special case.
-
-\subsection{Fixed-capacity cardinality identity}
-
-If fragment sizes are fixed exactly as $|F_k|=n_k$, every feasible partition crosses
-\begin{align}
-  \sum_{i<j}\mathbb{I}(f(i)\neq f(j))
-  &= \binom{n}{2}-\sum_{k=1}^{K}\binom{n_k}{2} \notag\\
-  &= \frac12\left(n^2-\sum_{k=1}^{K}n_k^2\right).
-  \label{eq:kway-cardinality}
-\end{align}
-complete-graph pairs. This is a structural identity, not a constraint for lower/upper-only capacities. Exact-balanced bisection is the special case $K=2$, $n_1=n_2=n/2$, yielding $n^2/4$. This identity, and the polyhedral strengthenings it enables, underlie the $K=2$ reference implementation and the negative polyhedral ablation reported in Appendix~\ref{app:poly}.
-
-\subsection{Gap-to-overhead resource bounds}
-
-\begin{proposition}[Gap-to-overhead translation, exact arithmetic]\label{prop:gap}
-For any $K\geq2$, feasible capacity bounds, and optimization backend, if $\LB\leq\OPT\leq\UB$, where $\UB=J(P_{\mathrm{inc}})$ for a feasible incumbent of~\eqref{eq:kway}, then
+All representation-regret benchmarks share one symmetric near-balanced capacity constraint,
 \begin{equation}
-  \frac{\Gamma(P_{\mathrm{inc}})}{\Gamma^*}
-  = \exp(\UB-\OPT) \leq \exp(\UB-\LB).
-  \label{eq:gap-translation}
+  L_k = \left\lfloor \frac{n}{K} \right\rfloor, \qquad
+  U_k = \left\lceil \frac{n}{K} \right\rceil \quad (k=1,\ldots,K).
+  \label{eq:e12-capacity-policy}
 \end{equation}
+Under identical per-fragment capacity bounds~\eqref{eq:e12-capacity-policy}, fixing $a_{0,1}=1$ alone breaks all label symmetry only for $K=2$, leaving $(K-1)!$ residual permutations of fragments $2,\ldots,K$ when $K\ge3$ (without affecting the optimal cut vectors $z_e$). To break all $K!$ fragment-label symmetries completely for arbitrary $K\ge2$, we enforce the linear partitioning-orbitope constraints~\cite{kaibel2008}
+\begin{equation}
+  a_{0,1}=1,\quad a_{0,k}=0,\quad
+  a_{i,k}\le\sum_{j=0}^{i-1} a_{j,k-1}
+  \quad (2\le k\le K,\; 1\le i<n),
+  \label{eq:orbitope}
+\end{equation}
+which canonically order fragments by their smallest-index qubit while preserving every distinct feasible cut vector. For $n\le10$ we evaluate both $\Delta^{\min}$ and $\Delta^{\max}$ in~\eqref{eq:regret} by exhaustive enumeration over $\mathcal{F}$. For $n\in\{12,14,16\}$ we run two-stage lexicographic SCIP solves (with~\eqref{eq:orbitope}): Stage~1 computes $J_a^*$ and $J_b^*$; Stage~2 minimizes (for $\Delta^{\min}$) or maximizes (for $\Delta^{\max}$) $J_b(P)$ subject to $J_a(P)\le J_a^*+\tau_{\mathrm{opt}}$, and symmetrically in reverse (with vectorized exhaustive enumeration additionally confirming exact $\Delta^{\max}$ across $K=2$, $n\le14$, and all $n=16,K=3$ QFT/QPE spaces). Exact optimal-set identification requires $0<\tau_{\mathrm{opt}}<\min\{m_a,m_b\}$ above the solver feasibility tolerance (\texttt{numerics/feastol}$=10^{-10}$). On benchmark instances with $J^*\lesssim 10^3$, all conclusions are invariant across $\tau_{\mathrm{opt}}\in\{10^{-7},10^{-8},10^{-9}\}$; for large-magnitude objectives ($J^*\sim 10^5$ on Grover), we additionally verify stability under a scale-adapted relative tolerance $\tau_{\mathrm{opt}}=\max(10^{-8},10^{-11}|J^*|)$ (Appendix~\ref{app:grover}).
+
+% ===================================================================
+% 4. TWO-QUBIT BLOCK NORMALIZATION AND ITS INCOMPLETENESS HIERARCHY
+% ===================================================================
+\section{Two-qubit block normalization and its incompleteness hierarchy}
+\label{sec:block-normalization}
+
+Primitive-gate representation sensitivity arises most directly when a single two-qubit operation is expanded into multiple gates on the same wire pair (as in Fig.~\ref{fig:architecture}(d)). Two-qubit block consolidation reverses this expansion by coarsening the circuit DAG into maximal contiguous subcircuits acting on a single unordered wire pair $\{i,j\}$ and composing each block into one two-qubit unitary $U_B$ before scoring cuts. Block consolidation composes sequential operations on one pair of wires and should be distinguished from joint multi-gate QPD decompositions across a fragment boundary~\cite{schmitt2025,ufrecht2024} and from scalable gate-group cutting on a fixed circuit~\cite{frohler2026}.
+
+Given a block collection $\mathcal{B}_C$ extracted from circuit representation $C$, let $s(B)=\{i,j\}$ ($i<j$) be the unordered wire pair of block $B$, let $U_B$ be its unitary in canonical wire order $(i,j)$, and fix a phase- and local-unitary-invariant cost rule $r(U)\ge1$ (meaning $r((u_1\otimes u_2)U(v_1\otimes v_2))=r(U)$ for all $u_1,u_2,v_1,v_2\in U(2)$, as satisfied by the optimal single-gate Weyl QPD overhead~\cite{harrowlowe2025,schmitt2025}). The induced block objective is
+\begin{equation}
+  J_{\mathrm{block}}(P;C)=\sum_{B\in\mathcal{B}_C}\log r(U_B)\,\mathbb{I}\!\left(s(B)\text{ crosses }P\right).
+  \label{eq:block-objective}
+\end{equation}
+For optimal single-gate QPD costs in an operational class closed under composition, writing $\gamma^*(U)=\inf\sum_i|a_i|$ and $\rho^*(U)=\gamma^*(U)^2$, composing feasible decompositions gives the submultiplicativity bound $\rho^*(U_m\cdots U_1)\le\prod_j\rho^*(U_j)$~\cite{harrowlowe2025,schmitt2025}. This motivates consolidation; our empirical study verifies nonincrease on every enumerated partition and cross-checks library costs against the optimal single-gate Weyl formula.
+
+\begin{proposition}[Invariance under maximal two-qubit block-DAG coarsening]
+\label{prop:block-correspondence}
+Suppose two semantically equivalent circuits $a$ and $b$ share the feasible partition space $\mathcal{F}$ and differ only by single-qubit operations (including pushing single-qubit gates across boundaries of adjacent blocks without reordering non-commuting two-qubit gates across overlapping wires) and intra-block two-qubit resynthesis (e.g., KAK basis translation) within each maximal contiguous two-qubit block of a shared skeleton whose blocks are strictly entangling ($U_B\notin U(2)\otimes U(2)$, or equivalently after iteratively removing local blocks $U_B\in U(2)\otimes U(2)$ and re-coarsening to a fixed point). Then their nontrivial extracted blocks ($r(U_B)>1$) admit a bijection preserving unordered wire pairs $s(B)=\{i,j\}$ such that corresponding block unitaries agree up to local unitaries in $U(2)\otimes U(2)$. Under any local-unitary-invariant cost rule $r$, their block objectives~\eqref{eq:block-objective} coincide on every $P\in\mathcal{F}$, placing $(a,b)$ in Regime~I ($\mathcal{A}_a=\mathcal{A}_b$ and $\Delta^{\min}=\Delta^{\max}=0$).
 \end{proposition}
 \begin{proof}
-Equation~\eqref{eq:objective} gives $\Gamma(P)=\exp(J(P))$. Since $\OPT\geq\LB$, exponentiation yields~\eqref{eq:gap-translation}.
+Every rewrite is confined to strictly entangling maximal contiguous two-qubit subcircuits on the same unordered wire pair together with single-qubit boundary unitaries, and any local block $U_B\in U(2)\otimes U(2)$ that would otherwise separate adjacent blocks on another pair has been removed, so the maximal two-qubit block DAG skeleton is preserved identically between $a$ and $b$. Absorbing boundary single-qubit gates into adjacent two-qubit blocks modifies each block unitary $U_B$ only by left- and right-multiplication by elements of $U(2)\otimes U(2)$, matching every nontrivial block $B\in\mathcal{B}_a$ with a unique block $B'\in\mathcal{B}_b$ on the same wire pair $s(B)=s(B')$ and with $r(U_B)=r(U_{B'})$. Summing~\eqref{eq:block-objective} yields $J_{\mathrm{block}}(P;a)=J_{\mathrm{block}}(P;b)$ for every $P\in\mathcal{F}$.
 \end{proof}
 
-This result depends on the specified independent-QPD objective and on valid global bounds, not on how a backend obtains them. Proposition~\ref{prop:safe-boundary} (Appendix~\ref{app:backend}) establishes the required bound premise for the $K=2$ reference search in exact arithmetic; mature MIP solvers supply the same premise through their own dual bounds.
+Proposition~\ref{prop:block-correspondence} characterizes precisely what two-qubit local normalization achieves: it canonicalizes all basis translations and intra-block KAK rewrites confined to a fixed entangling block DAG. By contrast, any partition-oblivious monotonic local normalizer bounded in block arity $k$ is incomplete against $(k+1)$-qubit decompositions:
 
-\subsection{Numerical interpretation}
-\label{sec:num-semantics}
+\begin{theorem}[Incompleteness hierarchy of partition-oblivious $k$-qubit local normalizers]
+\label{thm:hierarchy}
+Fix any integer $k\ge2$. Consider any partition-oblivious monotonic $k$-qubit block-consolidation and commutation normalizer $\mathcal{N}_k$, defined as any pipeline composed of commutation-preserving block reorderings together with monotonic merging and intra-block resynthesis of contiguous subcircuits supported on at most $k$ wires into atomic entangling blocks (without unmerging an entangling block into smaller primitives to interleave with external gates), paired with any faithful independent block QPD cost model $r_P(G)\ge1$ that assigns $\log r_P(\mathrm{CX})=\ln9$ across severed edges and satisfies continuity at the identity ($\lim_{\beta\to0}r_P(\mathrm{C}^{k-1}\mathrm{P}(\beta))=1$ on every partition $P$). Then there exist semantically equivalent circuits $A$ and $B$ ($U_A=U_B$) on $n=2\lceil(k+1)/2\rceil$ qubits with balanced width-$2$ fragments ($L_f=U_f=2$, $K=n/2$) such that:
+\begin{enumerate}
+  \item Both $A$ and $B$ are irreducible fixed points of $\mathcal{N}_k$ up to commuting block order (leaving their block multisets and objective $J(P)$ identically invariant on every $P\in\mathcal{F}$); and
+  \item Their post-normalization optimal sets are strictly disjoint ($\mathcal{A}_A\cap\mathcal{A}_B=\varnothing$, Regime~III), with bidirectional transfer ratios approaching $R_{A\to B},R_{B\to A}\to 81$ as $\alpha\to0^+$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Consider the symmetric $(k+1)$-qubit multi-controlled phase gate $\mathrm{C}^k\mathrm{P}(\alpha)=\mathrm{diag}(1,\ldots,1,e^{i\alpha})$ on $S=\{0,\ldots,k\}$ with $\alpha\in(0,\pi)$. For any ordered permutation $\pi=(\pi_0,\ldots,\pi_k)$ of $S$, write the five-gate recursive Barenco--Sleator--Weinfurter decomposition~\cite{sleator1995,barenco1995} (left-to-right execution order):
+\begin{equation}
+\begin{aligned}
+  \mathrm{C}^k\mathrm{P}(\alpha)_{\pi_0,\ldots,\pi_k}
+  &= \mathrm{C}^{k-1}\mathrm{P}(\alpha/2)_{S\setminus\{\pi_0\}}\cdot
+     \mathrm{CX}_{\pi_0,\pi_1}\cdot
+     \mathrm{C}^{k-1}\mathrm{P}(-\alpha/2)_{S\setminus\{\pi_0\}}\\
+  &\quad\cdot\mathrm{CX}_{\pi_0,\pi_1}\cdot
+     \mathrm{C}^{k-1}\mathrm{P}(\alpha/2)_{S\setminus\{\pi_1\}}.
+\end{aligned}
+  \label{eq:ckp-hierarchy}
+\end{equation}
+On any computational basis state $|x_{\pi_0},\ldots,x_{\pi_k}\rangle$, let $y=\prod_{j=2}^k x_{\pi_j}\in\{0,1\}$. If $y=0$, all three $\mathrm{C}^{k-1}\mathrm{P}$ gates act as identity and $\mathrm{CX}_{\pi_0,\pi_1}^2=I$; if $y=1$, the accumulated phase is $\frac{\alpha}{2}x_{\pi_1}-\frac{\alpha}{2}(x_{\pi_0}\oplus x_{\pi_1})+\frac{\alpha}{2}x_{\pi_0}=\alpha x_{\pi_0}x_{\pi_1}$ for all $(x_{\pi_0},x_{\pi_1})\in\{0,1\}^2$ while $\mathrm{CX}^2$ restores $x_{\pi_1}$. Hence~\eqref{eq:ckp-hierarchy} equals $\mathrm{C}^k\mathrm{P}(\alpha)$ for every permutation $\pi$.
 
-Proposition~\ref{prop:gap} is an exact statement about valid lower and upper bounds. Experimental MIP quantities are computed in floating-point arithmetic and are interpreted at the stated solver tolerances. The representation experiments use \texttt{numerics/feastol}$=10^{-10}$, while the broader scaling experiments use their reported SCIP settings and objective-gap criteria. Appendix~\ref{app:verified} provides a separate small CX-only decimal interval-enclosure check. Full numerical settings are archived with the released data.
+Let $A$ use $\pi^{(A)}=(0,1,2,\ldots,k)$ (placing both $\mathrm{CX}$ gates on $(0,1)$) and $B$ use $\pi^{(B)}=(1,2,0,3,\ldots,k)$ (placing both $\mathrm{CX}$ gates on $(1,2)$). In the four-gate alternating prefix $(G_1,G_2,G_3,G_4)$, every adjacent pair fails to commute because on $|1\rangle_{\pi_0}|0\rangle_{\pi_1}|1\cdots1\rangle_{\pi_2\dots\pi_k}$ the two orderings differ by the phase factor $e^{i\alpha/2}\neq1$, and the union of supports $(S\setminus\{\pi_0\})\cup\{\pi_0,\pi_1\}=S$ has size $k+1>k$. Thus no commutation pass can reorder $(G_1,G_2,G_3,G_4)$ and no monotonic $k$-qubit block collector can merge any contiguous subset of them. The fifth gate $G_5=\mathrm{C}^{k-1}\mathrm{P}(\alpha/2)_{S\setminus\{\pi_1\}}$ commutes with $G_1,\ldots,G_4$ and may slide across them, yet its $k$-wire support $S\setminus\{\pi_1\}$ is distinct from both $S\setminus\{\pi_0\}$ and $\{\pi_0,\pi_1\}$, so merging $G_5$ with any other block also requires at least $k+1$ wires. Hence both $A$ and $B$ are irreducible fixed points of $\mathcal{N}_k$ up to the commuting placement of $G_5$, leaving every block multiset and every objective $J(P)$ invariant.
+
+Take $n=2\lceil(k+1)/2\rceil$ qubits with balanced width-$2$ fragments ($L_f=U_f=2$, $K=n/2$; wire $k+1$ is an idle ancilla whenever $k$ is even, including $n=4$ at $k=2$). By continuity at the identity, choose $\alpha>0$ small enough that the combined log-overhead of the three $\mathrm{C}^{k-1}\mathrm{P}(\pm\alpha/2)$ blocks satisfies $\epsilon(\alpha):=\max_{P\in\mathcal{F}}\sum_{j\in\{1,3,5\}}\log r_P(G_j)<\ln 9$ (so $2\ln9-\epsilon(\alpha)>0$). In representation~$A$, any partition $P\in\mathcal{F}$ keeping $\{0,1\}$ inside one size-$2$ fragment pays at most $\epsilon(\alpha)<2\ln9$, whereas any partition separating $0$ and $1$ pays at least $2\ln9$. Therefore every $P\in\mathcal{A}_A$ places $\{0,1\}$ together as a complete size-$2$ fragment, forcing wire~$2$ into a different fragment and hence cutting both $\mathrm{CX}_{1,2}$ gates in $B$. Symmetrically, every $P\in\mathcal{A}_B$ places $\{1,2\}$ together as a complete size-$2$ fragment, forcing $0$ and $1$ apart. Thus $\mathcal{A}_A\cap\mathcal{A}_B=\varnothing$, and both directional transfer regrets satisfy $\Delta_{A\to B},\Delta_{B\to A}\ge 2\ln9-\epsilon(\alpha)\to 2\ln9$ ($R\to 81$) as $\alpha\to0^+$. (In Sect.~\ref{sec:block-limits} we append $R_{ZZ}(\phi)_{2,3}$ at $k=2$ simply to eliminate the idle ancilla wire while preserving disjoint executable optima.)
+\end{proof}
+
+\noindent\textbf{Symmetry remark on non-monotonic superoptimizers.} Allowing non-monotonic unmerging (for instance, expanding $G_3=\mathrm{CP}(-\alpha/2)_{1,2}$ into $\mathrm{CX}_{2,1}$ primitives and commuting $\mathrm{CX}_{0,1}$ past $\mathrm{CX}_{2,1}$, as reachable in equality-saturation superoptimizers such as Quartz~\cite{quartz2022}) can rewrite $A\leftrightarrow B$ through intermediate $\mathrm{CX}$-count inflation. Even then, no \emph{partition-oblivious} canonicalizer can eliminate representation-induced cut overhead: because $\mathrm{C}^k\mathrm{P}(\alpha)$ is invariant under all $(k+1)!$ wire permutations, any canonical form chosen without knowledge of the surrounding cut boundary must commit the heavy $\mathrm{CX}$ pair to one fixed wire pair, which remains suboptimal whenever external circuit clusters force that pair across the cut (as realized in Table~\ref{tab:scalable-modular}).
 
 % ===================================================================
-% V. RESULTS
+% 5. EMPIRICAL RESULTS
 % ===================================================================
-\section{Numerical results}
+\section{Empirical results}
 \label{sec:results}
 
-\subsection{Computational protocol}
+\subsection{Computational protocol and semantic verification}
 \label{sec:protocol}
 
-Experiments use Python~3.11.9, Qiskit~2.5.1, Qiskit Addon Cutting~0.10.0, Qiskit Aer~0.17.2, SciPy~1.17.1~\cite{scipy}, KaHIP~3.25~\cite{kahip}, MQT~Bench~2.2.2~\cite{mqtbench}, MQT~QCEC~3.10.0~\cite{burgholzer2021qcec}, PySCIPOpt~6.2.1, and SCIP~10.0.2~\cite{scip}. Runs were performed on Windows~11 with an Intel Core i5-14400 and 31.69~GB RAM, with numerical libraries pinned to one thread. Raw records, seeds, solver settings, software versions, and SHA-256 manifests are included in the revision-specific release package described in the Data availability statement; the cited Zenodo v1.0.0 record corresponds to the prior manuscript version. Reported proportions summarize this benchmark design and are not population estimates.
+Experiments use Python~3.11.9, Qiskit~2.5.1, Qiskit Addon Cutting~0.10.0~\cite{qiskitcutting}, Qiskit Aer~0.17.2, MQT~Bench~2.2.2~\cite{mqtbench}, MQT~QCEC~3.10.0~\cite{burgholzer2021qcec}, PySCIPOpt~6.2.1, and SCIP~10.0.2~\cite{scip}, executed single-threaded on Windows~11 (Intel Core i5-14400, 31.69~GB RAM).
 
-Generative AI tools Claude (Anthropic, Opus~4.8 model family) and ChatGPT (OpenAI, GPT-5.6~Sol model family) assisted with implementation and debugging of experiment and analysis code. The authors directed the tasks, executed the resulting code, and checked the relevant outputs against exhaustive enumeration, solver-consistency tests, and numerical regression tests. Scientific claims, derivations, and conclusions remain the responsibility of the authors.
+The main 96-instance benchmark suite spans eight MQT~Bench circuit families (QAOA, QFT, exact QPE, Grover, BV, DJ, GHZ, and VQE) across 12 $(n,K)$ configurations per family: six exhaustive configurations $(n,K)\in\{(4,2),(6,2),(6,3),(8,2),(8,3),(10,2)\}$ (48 instances) and six two-stage SCIP configurations $(n,K)\in\{12,14,16\}\times\{2,3\}$ (48 instances). Each circuit pair is derived from one deterministic source circuit with symbolic parameters bound to $\pi/4$ before representation generation, preserving the logical wire set $V$ with \texttt{coupling\_map=None} (no routing or ancillas). The CX-normalized representation compiles to $\{\texttt{rz},\texttt{sx},\texttt{x},\texttt{cx}\}$ (\texttt{optimization\_level=1}, \texttt{seed\_transpiler=0}), while the native-QPD representation recursively expands unsupported composite operations while retaining supported native two-qubit gates. Because \texttt{optimization\_level=1} applies adjacent CX simplification on the CX branch whereas raw recursive decomposition does not, baseline comparisons on deeply expanded Grover circuits reflect both representation change and this compiler asymmetry; we isolate the symmetric post-consolidation regime in Table~\ref{tab:block-results} and report a symmetric baseline cancellation control in Appendix~\ref{app:grover}. Every pair carries a parameter-sensitive SHA-256 source hash and passes one of three independent semantic verification tiers covering all 96/96 pairs: (i)~dense Qiskit \texttt{Operator} equivalence up to global phase (38 pairs: all eight families at $(4,2),(6,2),(6,3)$, plus all seven non-Grover families at $(8,2),(8,3)$); (ii)~MQT~QCEC~3.10.0 formal equivalence checking up to global phase (18 pairs: QAOA, QFT, and exact QPE across $\{12,14,16\}\times\{2,3\}$, including the principal $n=14$ QPE instance); and (iii)~deterministic Haar-random statevector action checks up to global phase (40 pairs: Grover at $(8,2),(8,3)$, all eight families at $(10,2)$, the four control/algorithmic families BV, DJ, GHZ, and VQE across $\{12,14,16\}\times\{2,3\}$, and all six deepest Grover pairs at $\{12,14,16\}\times\{2,3\}$ verified via Qiskit Aer statevector simulation with phase-aligned $\ell_2$ discrepancy $\le3.83\times10^{-12}$, analyzed further in Appendix~\ref{app:grover}).
 
-\subsection{Representation construction and semantic checks}
-\label{sec:rep-construction}
-
-Each pair is generated from the same logical source circuit and retains the same logical wire set $V$ without ancillas. Any symbolic source parameters are bound to the fixed value $\pi/4$ before either representation is constructed; the study therefore evaluates fixed benchmark instances rather than a parameter sweep. The CX-normalized representation is produced with Qiskit's basis $\{\texttt{rz},\texttt{sx},\texttt{x},\texttt{cx}\}$, optimization level~1, and transpiler seed~0. The native-QPD representation recursively expands unsupported composite operations while retaining supported native two-qubit gates. Both constructions use \texttt{coupling\_map=None}, so no routing transformation is introduced.
-
-The source fingerprint is parameter-sensitive: it hashes the ordered instruction names, wire indices, numeric parameters, circuit dimensions, and global phase. Semantic checks are then performed independently of that provenance record where computationally practical. Small pairs are compared as Qiskit \texttt{Operator} matrices up to global phase. For the medium QAOA, QFT, and exact-QPE pairs at $n\in\{12,14,16\}$, MQT~QCEC~3.10.0 verifies equivalence up to global phase using its equivalence-checking pipeline~\cite{burgholzer2021qcec}; this includes the $n=14$ QPE main witness. The $n=10$ Grover exact-placement witness is checked by applying both circuits to deterministic Haar-random statevectors and comparing the outputs up to global phase; this fixed-seed check is probabilistic rather than a formal proof. For the deepest medium Grover pairs, the release records instead retain construction provenance: the two representations originate from the same parameter-sensitive source fingerprint and wire order, routing and dynamic operations are absent, the native representation recursively expands operation definitions, and the CX representation uses Qiskit's semantics-preserving basis translation. The result records state the verification method used for every pair.
-
-\subsection{Representation-induced placement reversals}
+\subsection{Three-regime taxonomy, scale-invariant certification, and virtual-SWAP ablation}
 \label{sec:results-reversals}
 
-Table~\ref{tab:e12_regret} summarizes 96 paired representation records. Three exact-QPE records have disjoint optimal-placement sets and independent semantic checks. The clearest witness occurs at $n=14$, $K=2$, where $\Delta_{\mathrm{native}\to\mathrm{CX}}=6.5917$ and $R=729$. Although this record is also solved by the medium-tier SCIP pipeline, an independent exhaustive enumeration of all 1,716 balanced bipartitions gives the same objectives and regrets, with one optimum in each representation and no overlap between the argmin sets. The $n=14$, $K=3$ QPE change is also reproduced by exhaustive enumeration of 126,126 near-balanced partitions, and the remaining QPE change is already in the exact $n=6$, $K=2$ tier. Thus all three QPE changes have exhaustive support. Five additional highly expanded Grover records have positive set-level regret at the stated solver tolerances under the recorded construction provenance; because those representations are much larger and the deepest pairs are not independently equivalence-checked, we treat them as supporting stress cases in Appendix~\ref{app:grover} rather than as the primary evidence. The SCIP conclusions are unchanged across the tested $\tau_{\mathrm{opt}}$ values.
+Table~\ref{tab:e12_regret} classifies all 96 paired benchmark instances into the three regimes of Sect.~\ref{sec:set-regret}: 71 instances fall in Regime~I (strict equivalence, $\Delta^{\min}=\Delta^{\max}=0$), 17 fall in Regime~II (representation-induced degeneracy inflation, $\Delta^{\min}=0<\Delta^{\max}$: 10 QFT, 6 exact QPE, and Grover $(6,2)$), and 8 fall in Regime~III (disjoint optimal sets: 3 exact QPE and 5 Grover). The three Regime~III exact-QPE instances are $(n,K)=(6,2)$, $(14,2)$, and $(14,3)$, all confirmed by exhaustive enumeration (1,716 balanced bipartitions at $(14,2)$ and 126,126 near-balanced partitions at $(14,3)$). Five deeply expanded Grover instances also lie in Regime~III and are analyzed separately in Appendix~\ref{app:grover}. Note that QAOA yields 12/12 Regime~I in Table~\ref{tab:e12_regret} solely because MQT~Bench's uniform $\pi/4$ parameter binding places it in the uniform-rescaling case of Corollary~\ref{cor:scaling}; non-uniform weighted QAOA without \texttt{SWAP} gates does exhibit executable Regime~III reversals (Sect.~\ref{sec:weighted-qaoa}).
 
-For the fixed-$\pi/4$ QAOA benchmark instances, the CX-normalized interaction weights are a uniform positive rescaling of the native $RZZ$ weights, so Corollary~\ref{cor:scaling} predicts the observed $R=1$ for every tested size. Among exhaustive records satisfying $\kappa<1$, all 25 also satisfy $R=1$ as required by Proposition~\ref{prop:stability}. The extreme Grover cases are reported separately in Appendix~\ref{app:grover} because their representation expansion produces overhead scales far outside executable regimes.
-
-\begin{table*}[tp]
-\centering
-\caption{Cross-representation placement regret across 96 paired records ($\Delta$ in natural-log overhead units). Records with $n\le10$ are exhaustive; larger records use the two-stage SCIP evaluation of Sec.~\ref{sec:set-eval}. Independent exhaustive audits additionally cover both $n=14$ QPE records and all six QFT records at $n\in\{12,14,16\}$, $K\in\{2,3\}$. Row-level SCIP conclusions are unchanged across the tested $\tau_{\mathrm{opt}}$ values. Extreme Grover magnitudes are deferred to Appendix~\ref{app:grover}.}
-\label{tab:e12_regret}
-\tabfitstar{%
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{table}[t]
+\caption{Three-regime placement-regret classification across 96 paired benchmark instances ($\Delta$ in natural-log overhead units; corresponding multiplicative factors $R^{\max}=\exp(\Delta^{\max})$ reach $2.48\times10^8$ on QFT $(16,3)$ and $2.96\times10^7$ on QPE $(16,3)$). Regimes I/II/III denote strict equivalence ($\Delta^{\min}=\Delta^{\max}=0$), degeneracy inflation ($\Delta^{\min}=0<\Delta^{\max}$), and disjoint optima ($\Delta^{\min}>0$). On every non-Grover family, $\Delta^{\max}_{\mathrm{nat}\to\mathrm{CX}}=\Delta^{\min}_{\mathrm{nat}\to\mathrm{CX}}$ identically because $\mathcal{A}_{\mathrm{native}}\subsetneq\mathcal{A}_{\mathrm{CX}}$ across all 16 QFT and exact-QPE Regime~II instances. Instances with $n\le10$ are exhaustive; larger instances use two-stage SCIP with orbitope symmetry breaking~\eqref{eq:orbitope}, plus exhaustive verification covering both $n=14$ QPE instances and all six medium QFT instances. Extreme Grover magnitudes are reported in Appendix~\ref{app:grover}.}\label{tab:e12_regret}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-\textbf{Family} & \textbf{Records} & \textbf{Set-level changes} & \textbf{Max $\Delta_{\mathrm{CX}\to\mathrm{native}}$} & \textbf{Max $\Delta_{\mathrm{native}\to\mathrm{CX}}$}\\
+\textbf{Family} & \textbf{Inst.} & \textbf{I/II/III} & $\max\Delta^{\min}_{\mathrm{CX}\to\mathrm{nat}}$ & $\max\Delta^{\min}_{\mathrm{nat}\to\mathrm{CX}}$ & $\max\Delta^{\max}_{\mathrm{CX}\to\mathrm{nat}}$\\
 \midrule
-% BEGIN GENERATED E12 ROWS
-QAOA                          & 12 & 0 & 0.0 & 0.0\\
-QFT                           & 12 & 0 & 0.0 & 0.0\\
-QPE-exact                     & 12 & 3 (25\%) & 3.31 & 6.59 ($\log_{10}\!R\!=\!2.86$)\\
-Grover                        & 12 & 5 (42\%) & Appendix~\ref{app:grover} & Appendix~\ref{app:grover}\\
-BV                            & 12 & 0 & 0.0 & 0.0\\
-Controls (VQE, GHZ, DJ)       & 36 & 0 & 0.0 & 0.0\\
-% END GENERATED E12 ROWS
-\bottomrule
+QAOA                    & 12 & 12/0/0  & 0.0 & 0.0 & 0.0\\
+QFT                     & 12 &  2/10/0 & 0.0 & 0.0 & 19.33\\
+QPE-exact               & 12 &  3/6/3  & 3.31 & 6.59 & 17.20\\
+Grover                  & 12 &  6/1/5  & App.~\ref{app:grover} & App.~\ref{app:grover} & App.~\ref{app:grover}\\
+BV                      & 12 & 12/0/0  & 0.0 & 0.0 & 0.0\\
+Controls (VQE, GHZ, DJ) & 36 & 36/0/0  & 0.0 & 0.0 & 0.0\\
+\botrule
+\end{tabular*}}
+\end{table}
+
+\textbf{SCIP solver performance and orbitope symmetry breaking.} Across all 96 Stage-1 SCIP solves on the 48 medium instances ($n\in\{12,14,16\}$, $K\in\{2,3\}$) with partitioning-orbitope constraints~\eqref{eq:orbitope}, median runtime is $0.19\text{ s}$ (median $3$ branch-and-bound nodes; max $14.96\text{ s}$ on completely degenerate uniform-weight $K=3$ QFT/QPE CX graphs), and Stage-2 minimization achieves median $0.23\text{ s}$ (median $3$ nodes; max $14.66\text{ s}$). Directly comparing~\eqref{eq:orbitope} against $a_{0,1}=1$ alone across nine $K=3$ native QFT, QPE, and QAOA instances ($n\in\{12,14,16\}$) reproduces every objective identically while cutting branch-and-bound nodes by up to $3.1\times$ on QFT $n=16$ ($96\to31$ nodes) and $1.5\times$ on QPE $n=16$ ($221\to147$ nodes).
+
+\textbf{Principal QPE case and virtual-SWAP ablation.} For exact QPE at $n=14,K=2$, both optima are unique: $P_{\mathrm{CX}}$ places $\{0,1,2,6,10,11,12\}$ in fragment~1, whereas $P_{\mathrm{native}}$ exchanges wires~3 and~6 to place $\{0,1,2,3,10,11,12\}$ in fragment~1. Table~\ref{tab:qpe-cross-cost} gives the cross-evaluation matrix. The CX circuit contains 194 two-qubit gates versus 94 controlled-phase and \texttt{SWAP} gates in the native circuit. Under CX weights, $P_{\mathrm{CX}}$ and $P_{\mathrm{native}}$ cut 92 and 95 CX gates respectively, giving $R_{\mathrm{native}\to\mathrm{CX}}=9^3=729$ ($\Delta=6.5917$); the reverse penalty is $R_{\mathrm{CX}\to\mathrm{native}}\approx4.0293$. Exhaustive optimality margins are $4.394449$ (CX) and $0.032662$ (native). Absolute overheads are already non-executable ($\Gamma_{\mathrm{CX}}^*\approx6.17\times10^{87}$ and $\Gamma_{\mathrm{native}}^*\approx1.75\times10^{12}$).
+
+\begin{table}[t]
+\caption{QPE $n=14$, $K=2$: natural-log independent-QPD costs across evaluation representations (exhaustive enumeration of all 1,716 balanced bipartitions; both optima are unique).}\label{tab:qpe-cross-cost}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Placement} & $\boldsymbol{J_{\rm CX}}$ & $\boldsymbol{J_{\rm native}}$\\
+\midrule
+$P_{\rm CX}$ & 202.144661 & 29.583609\\
+$P_{\rm native}$ & 208.736335 & 28.190012\\
+\botrule
 \end{tabular*}
-}
-\end{table*}
+\end{table}
 
-\subsection{Elimination of false-positive QFT reversals}
-\label{sec:results-qft}
+In quantum compilation, the bit-reversal \texttt{SWAP} network of QFT/QPE (two \texttt{SWAP} gates at $n=6$ and six at $n=14$ in MQT~Bench) is routinely absorbed into classical wire relabeling rather than cut as physical two-qubit gates (each costing $\rho_{\mathrm{SWAP}}=49$ natively versus $9^3=729$ as three CX gates). Absorbing those \texttt{SWAP} gates via wire permutation moves all three raw QPE reversals out of Regime~III ($R^{\min}=1$), yet leaves them within Regime~II degeneracy inflation: because CX expansion flattens small controlled-phase angles, the CX optimal sets expand to 6, 210, and 41,580 placements for $(6,2)$, $(14,2)$, and $(14,3)$, containing only 1, 1, and 2 native optima respectively ($\mathcal{A}_{\mathrm{native}}\subsetneq\mathcal{A}_{\mathrm{CX}}$). Thus, while $\Delta^{\max}_{\mathrm{native}\to\mathrm{CX}}=0$, a solver optimizing the CX graph alone faces worst-case transfer penalties of $\Delta^{\max}_{\mathrm{CX}\to\mathrm{native}}=2.631$ ($R^{\max}\approx13.9$) at $(6,2)$, $17.625$ ($R^{\max}\approx4.51\times10^7$) at $(14,2)$, and $23.158$ ($R^{\max}\approx1.14\times10^{10}$) at $(14,3)$. By contrast, two-qubit block consolidation (Sect.~\ref{sec:block-results}) collapses all three instances into Regime~I ($\Delta^{\max}=0$).
 
-On the reference SCIP run, comparing one returned solution from each representation produced six apparent QFT placement changes, with a largest cross-evaluated ratio of $27{,}741$. The two-stage calculation gives $\Delta=0$ and $R=1$ in all six cases. We independently exhaustively enumerated the same six feasible spaces at $n\in\{12,14,16\}$ and $K\in\{2,3\}$, including $1{,}009{,}008$ near-balanced partitions for $n=16,K=3$; every case has a nonempty intersection between the CX and native argmin sets. Thus the apparent changes are produced by the particular degenerate optimum returned by each single solve, rather than by disjoint optimal-placement sets.
+\textbf{Degeneracy inflation on QFT.} Comparing a single SCIP-returned optimum per representation produced six apparent QFT reversals across $n\in\{12,14,16\}$, $K\in\{2,3\}$, with a maximum single-solution transfer ratio of $27{,}741$ at $(12,2)$. Set-level evaluation confirms $\Delta^{\min}=0$ ($R^{\min}=1$) across all six spaces (exhaustively confirmed up to $1{,}009{,}008$ partitions at $n=16,K=3$), proving the optima are never disjoint. Computing $\Delta^{\max}$, however, shows why single-solution transfer incurs large losses: in 10 of 12 QFT instances, $\mathcal{A}_{\mathrm{native}}\subsetneq\mathcal{A}_{\mathrm{CX}}$ with $\Delta^{\max}_{\mathrm{native}\to\mathrm{CX}}=0$ while $\Delta^{\max}_{\mathrm{CX}\to\mathrm{native}}$ grows from $10.231$ ($R^{\max}=27{,}741$) at $(12,2)$ to $19.329$ ($R^{\max}\approx2.48\times10^8$) at $(16,3)$. CX expansion erases small-angle phase weights, turning a sharp native optimum into a large uniform-weight CX plateau where a representation-blind solver typically incurs heavy transfer overhead.
+
+\textbf{Scale-invariant stability certification.} Evaluating Proposition~\ref{prop:scale-bounds} across all 48 exhaustive instances ($n\le10$) demonstrates the practical gain of removing scaling distortion: the unscaled criterion $\|w^{(b)}-w^{(a)}\|_1<\max(m_a,m_b)$ certifies stability on 25 of 48 instances (failing even on uniform-$\pi/4$ QAOA, where e.g.\ $n=4,K=2$ has unscaled ratios $1.0$ and $2.0$ despite exact rescaling), whereas $\min(\kappa^{\mathrm{scale}}_{a\to b},\kappa^{\mathrm{scale}}_{b\to a})<1$ certifies 33 of 48 instances (including all uniform-$\pi/4$ QAOA instances with $\kappa^{\mathrm{scale}}=0$), with zero false certifications and guaranteed zero worst-case transfer regret ($\Delta^{\max}=0$) in every certified direction. On the largest Grover instance $(16,3)$, the scale-invariant regret bound $\eta$ tightens the raw perturbation $\|w^{(b)}-w^{(a)}\|_1=371{,}287.2$ to $\eta_{\mathrm{CX}\to\mathrm{native}}=135{,}757.1$ and $\eta_{\mathrm{native}\to\mathrm{CX}}=75{,}505.3$.
+
+\subsection{Non-uniform weighted QAOA: executable SWAP-free primitive reversals}
+\label{sec:weighted-qaoa}
+
+Uniform-$\pi/4$ QAOA in Table~\ref{tab:e12_regret} satisfies Corollary~\ref{cor:scaling} only because identical $R_{ZZ}$ rotation angles rescale uniformly under CX expansion. General weighted-MaxCut or multi-layer ($p\ge2$) QAOA assigns distinct rotation angles $\theta_{ij}$, breaking uniform scaling because $\log\rho_{RZZ(\theta)}=2\log(1+2|\sin\theta|)$ varies nonlinearly with $\theta$ while CX expansion maps every entangling $R_{ZZ}(\theta)$ ($\theta\notin\pi\mathbb{Z}$) to $2\log9$.
+
+To test this regime without any \texttt{SWAP} gates, we first evaluate a deterministic six-qubit $p=1$ weighted-MaxCut QAOA circuit consisting of two $\pi/16$-weighted triangles $\{0,1,2\}$ and $\{3,4,5\}$ coupled by two heavy $\pi/4$ bridges $(0,3)$ and $(1,4)$ (verified via exact unitary matrices). Under CX normalization, every edge has weight $2\log9$, so the unique balanced optimum $\{0,1,2\}|\{3,4,5\}$ cuts the two heavy bridges ($\Gamma_{\mathrm{CX}}^*=9^4=6{,}561$). Under native QPD weights, cutting four light $\pi/16$ edges is cheaper than cutting two $\pi/4$ bridges, yielding two disjoint optima with executable overhead $\Gamma_{\mathrm{native}}^*\approx13.95$ ($R_{\mathrm{native}\to\mathrm{CX}}=6{,}561$, $R_{\mathrm{CX}\to\mathrm{native}}\approx2.435$). Across a 30-instance seeded sweep of non-uniform weighted QAOA circuits ($n\in\{6,8,10\}$, $p\in\{1,2\}$, five seeds per cell; each interaction graph is a ring $C_n$ augmented by up to $\lfloor n/2\rfloor$ uniformly sampled distinct chord edges with base angles drawn uniformly from $\{\pi/16,\pi/8,\pi/4\}$ and layer scales $[1.0]$ for $p=1$ or $[0.5,1.0]$ for $p=2$), 3 of 30 instances (all $p=2$) incur strict Regime~III primitive-gate reversals with $R_{\mathrm{native}\to\mathrm{CX}}=6{,}561$ and $R_{\mathrm{CX}\to\mathrm{native}}\approx1.091$ ($\Delta_{\mathrm{CX}\to\mathrm{native}}\approx0.0870$). Applying two-qubit block consolidation eliminates every conflict across the $p=1$ instance and all 30 swept instances, restoring Regime~I objective equality on every enumerated partition within $10^{-8}$ ($R^{\max}\to1$).
+
+\subsection{Two-qubit block consolidation and Weyl-cost verification}
+\label{sec:block-results}
+
+We apply Qiskit~2.5.1 \texttt{Collect2qBlocks} followed by \texttt{ConsolidateBlocks} with \texttt{force\_\allowbreak consolidate=True} separately to both representations and score each consolidated two-qubit block directly via \texttt{QPDBasis.\allowbreak from\_\allowbreak instruction}. Across an exploratory suite of 53 configurations (QPE, QFT, and QAOA at $n\in\{4,6,8,10,14\}$ with $K=2$, plus $K=3$ at $n=6,14$; Grover at $n\in\{6,10\}$ with $K=2$; 15 four-qubit analytic instances with $\theta=t\pi/32$, $t=1,\ldots,15$, $\phi=\pi/16$; and 15 six-qubit parameterized phase-estimation circuits with phase $t/32$), all feasible near-balanced partitions are enumerated.
+
+To rule out scoring artifacts inside Qiskit's QPD library, we independently computed the optimal single-gate two-qubit QPD extent $\gamma^*_{\mathrm{LO}}(U)=\gamma^*_{\mathrm{LOCC}}(U)=2(\sum_i|u_i|)^2-1$~\cite{schmitt2025} via Weyl decomposition (\texttt{TwoQubitWeylDecomposition}, where $\{u_i\}$ are the operator-Schmidt coefficients of $U$) on all 50,049 evaluated two-qubit instruction occurrences across all 53 configurations and all four circuit variants (raw and consolidated CX and native). Compared against \texttt{QPDBasis.kappa}, there are zero mismatches at tolerance $10^{-8}$ and a maximum absolute discrepancy of $3.55\times10^{-15}$.
+
+\begin{table}[t]
+\caption{Native-to-CX best-case regret before ($\Delta_{\rm raw}$) and after ($\Delta_{\rm grouped}$) two-qubit block consolidation (natural-log units). The last column reports $(J^*_{\rm CX,raw}-J^*_{\rm CX,grouped})/\ln10$, the modeled CX log-overhead reduction.}\label{tab:block-results}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Case $(n,K)$} & $\boldsymbol{\Delta_{\rm raw}}$ & $\boldsymbol{\Delta_{\rm grouped}}$ & \textbf{$\log_{10}$ reduction}\\
+\midrule
+QPE $(6,2)$ & 4.39445 & 0 & 9.96\\
+QPE $(14,2)$ & 6.59167 & 0 & 75.55\\
+QPE $(14,3)$ & 4.39445 & 0 & 101.70\\
+QFT $(14,2)$ & 0 & 0 & 87.30\\
+Grover $(10,2)$ & 1494.11 & 889.05 & 212.79\\
+\botrule
+\end{tabular*}
+\end{table}
+
+Before consolidation, 12 of the 53 configurations have disjoint optimal sets; afterwards, only Grover $(10,2)$ remains disjoint. In 51 of 53 configurations, post-consolidation objectives agree within $10^{-8}$ on every enumerated partition (consistent with Proposition~\ref{prop:block-correspondence}), and no partition increases in cost after consolidation. As Table~\ref{tab:block-results} shows, QPE $(14,2)$ collapses from 194 CX gates to 94 two-qubit blocks and recovers $P_{\mathrm{native}}$ ($J^*=28.190012$ identically across all 1,716 partitions, $R:729\to1$); the other two QPE reversals vanish identically. By contrast, Grover retains post-consolidation objective discrepancies: at $n=6$, both representations share the same 15 positive-weight edges yet 13 edge weights differ ($J^*=453.645262$ vs.\ $452.720633$, shared optimum); at $n=10$, the CX and native graphs have 35 and 32 positive-weight edges (symmetric difference three) with 29 common-edge weights differing, leaving disjoint grouped optima ($J^*=6980.604178$ vs.\ $9702.084955$; $\Delta_{\mathrm{CX}\to\mathrm{native}}=1300.442439$ and $\Delta_{\mathrm{native}\to\mathrm{CX}}=889.05$).
+
+\subsection{Limits of local normalization: commuting rewrites and multi-qubit counterexamples}
+\label{sec:block-limits}
+
+We probe the boundaries of local normalization through three increasingly strong stress tests.
+
+\textbf{Controlled local two-qubit resynthesis.} Across 30 seeded four-qubit circuits composed of eight Haar-random two-qubit unitaries compiled to CX, CZ, and RXX bases at optimization levels~1 and~3 (180 pairs), 177 pairs pass Qiskit's strict dense \texttt{Operator.equiv} check after accounting for wire layouts. The three excluded seed-8 level-3 pairs deviate by only a small numerical KAK resynthesis error (phase-aligned max entrywise difference $3.40\times10^{-7}$, Frobenius norm $2.40\times10^{-6}$); retaining all three yields post-consolidation objective agreement within $2.04\times10^{-6}$ and identical unique optima ($R=1$), giving zero disjoint optimal sets across all 180 pairs. All 177 strictly verified pairs achieve post-consolidation objective equality within $10^{-8}$ and zero change upon repeated consolidation. Repeated consolidation on QPE ($n=6,14$), QFT ($n=6$), Grover ($n=6$), and CX Grover ($n=10$) likewise reaches an exact fixed point after one pass.
+
+\textbf{Commuting rewrites across compiler passes.} Fix $y=\pi/4$, $z=\pi/16$, and $\theta\in(0,\pi/2)$, and list gates in execution order:
+\begin{align}
+  A:\quad & R_{ZZ}^{01}(\theta),\; R_{ZZ}^{12}(y),\; R_{ZZ}^{01}(-\theta),\; R_{ZZ}^{23}(z),\notag\\
+  B:\quad & R_{ZZ}^{01}(\theta),\; R_{ZZ}^{01}(-\theta),\; R_{ZZ}^{12}(y),\; R_{ZZ}^{23}(z).
+  \label{eq:commuting-witness}
+\end{align}
+All four gates mutually commute, so $U_A=U_B$ exactly (verified via exact unitary matrices). Writing $x=\log\rho_{RZZ(\theta)}$, $c=\log(3+2\sqrt{2})\approx1.762747$, and $d=\log\rho_{RZZ(\pi/16)}\approx0.658867$, order-sensitive \texttt{Collect2qBlocks} cancels the adjacent inverse pair in $B$ (balanced costs $[c,\,c+d,\,d]$) but cannot merge the separated pair in $A$ across $R_{ZZ}^{12}(y)$ (costs $[c,\,2x+c+d,\,2x+d]$). Across $\theta=t\pi/32$ ($t=1,\ldots,15$), 14 of 15 angles ($t\ge2$) yield disjoint fixed-point optima; at $\theta=\pi/4$, executable overheads $\Gamma_A^*\approx5.83$ and $\Gamma_B^*\approx1.93$ incur $R_{B\to A}\approx11.26$ ($\Delta\approx2.4216$) and $R_{A\to B}\approx3.02$ ($\Delta\approx1.1039$), with Weyl agreement within $8.88\times10^{-16}$. Testing four compiler pipelines distinguishes between pass classes: not only \texttt{ConsolidateBlocks} alone, but also \texttt{Commutative\allowbreak Cancellation} followed by \texttt{ConsolidateBlocks} and \texttt{transpile} (\texttt{optimization\_\allowbreak level=3}) followed by \texttt{ConsolidateBlocks} leave all 14 of 15 angles disjoint (because Qiskit's default \texttt{Commutative\allowbreak Cancellation} does not cancel parametric $R_{ZZ}$ gates). Only inserting \texttt{Commutative\allowbreak Inverse\allowbreak Cancellation} before consolidation resolves all 15 of 15 angles ($R\to1$, exact objective equality).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ccp_counterexample.pdf}
+  \caption{Executable four-qubit Sleator--Weinfurter multi-qubit counterexample $U=\mathrm{CCP}(\pi/4)_{0,1,2}\cdot R_{ZZ}(\pi/16)_{2,3}$. Panels (a)--(c) and (d)--(f) show two wire-role permutations of the five-gate $\mathrm{CCP}(\pi/4)$ identity (blue phase boxes denote $\mathrm{CP}(\pm\pi/8)$ gates), their consolidated interaction graphs, and their disjoint unique balanced optima ($P_A^*=\{0,1\}|\{2,3\}$ with $\Gamma_A^*\approx7.22$ vs.\ $P_B^*=\{0,3\}|\{1,2\}$ with $\Gamma_B^*\approx13.95$). Panel (g) plots the sampling overhead $\Gamma(P)$ on a logarithmic scale across all three balanced bipartitions (asterisks mark representation optima), showing the $R_{A\to B}\approx21.69$ and $R_{B\to A}\approx41.91$ transfer penalties that persist identically across all eight tested consolidation, commutation, and \texttt{optimization\_level=3} pipelines.}
+  \label{fig:ccp-witness}
+\end{figure}
+
+\textbf{Executable multi-qubit counterexamples surviving all two-qubit and commutation passes.} To establish representation conflicts that cannot be removed by any tested two-qubit consolidation or commutation pass while remaining at executable sampling overheads, we exploit the permutation symmetry of the three-qubit doubly controlled phase gate $\mathrm{CCP}(\alpha)=I_8+(e^{i\alpha}-1)|111\rangle\langle111|=\mathrm{diag}(1,1,1,1,1,1,1,e^{i\alpha})$ on wires $\{0,1,2\}$, coupled to wire~3 by $R_{ZZ}(\pi/16)_{2,3}$. The Sleator--Weinfurter identity~\cite{sleator1995,barenco1995} decomposes $\mathrm{CCP}(\alpha)$ on any permutation $(a,b,c)$ of $(0,1,2)$ as
+\begin{equation}
+  \mathrm{CCP}(\alpha)_{a,b,c}
+  = \mathrm{CP}(\alpha/2)_{b,c}\,\mathrm{CX}_{a,b}\,\mathrm{CP}(-\alpha/2)_{b,c}\,\mathrm{CX}_{a,b}\,\mathrm{CP}(\alpha/2)_{a,c}.
+  \label{eq:ccp-witness}
+\end{equation}
+Representation~$A$ chooses $(a,b,c)=(0,1,2)$ (placing the two $\mathrm{CX}$ gates on edge $(0,1)$), whereas representation~$B$ chooses $(a,b,c)=(1,2,0)$ (shifting the two $\mathrm{CX}$ gates to edge $(1,2)$); exact unitary comparison confirms $U_A=U_B$ (Fig.~\ref{fig:ccp-witness}). Since $\mathrm{CX}_{a,b}$ acts as $X$ on target wire $b$ while $\mathrm{CP}(\pm\alpha/2)_{b,c}$ acts diagonally in $Z$ on wire $b$, consecutive interactions on overlapping pairs do not commute and cannot be merged by two-qubit collection or commutation cancellation.
+
+To confirm that the same conflict occurs on a standard reversible-logic building block without custom small rotation angles, we also evaluate a four-qubit Toffoli carry-fanout circuit, $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$ (written in left-to-right circuit execution order). Because the inner $\mathrm{CCZ}=\mathrm{CCP}(\pi)$ core is symmetric across all three wires, representations~$A$ and~$B$ are defined explicitly in the same left-to-right order by conjugating Eq.~\eqref{eq:ccp-witness} at $\alpha=\pi$ with single-qubit Hadamards on target wire~2, yielding $H_2\,\mathrm{CCP}(\pi)_{a,b,c}\,H_2\cdot\mathrm{CX}_{2,3}$ with $(a,b,c)=(0,1,2)$ for Rep.\ $A$ and $(a,b,c)=(1,2,0)$ for Rep.\ $B$ (both verified via exact unitary matrices against Qiskit's built-in \texttt{ccx}+\texttt{cx}). By contrast, Qiskit's default six-CX Toffoli expansion compiled at \texttt{optimization\_level=3} and consolidated yields an even higher balanced optimum ($\Gamma^*\approx4{,}248.92$).
+
+\begin{table}[t]
+\caption{Four-qubit multi-qubit fixed-point counterexamples across all eight tested pipelines: raw, \texttt{ConsolidateBlocks} ($\times3$), \texttt{CommutativeCancellation + ConsolidateBlocks}, \texttt{CommutativeInverseCancellation + ConsolidateBlocks}, and \texttt{transpile(opt\_level=3) + ConsolidateBlocks} over unrestricted, CX, CZ, and RXX bases (Weyl discrepancy $\le1.78\times10^{-15}$). Top rows: $\mathrm{CCP}(\alpha)_{0,1,2}\cdot R_{ZZ}(\pi/16)_{2,3}$. Bottom row: moderate-overhead Toffoli carry-fanout $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$.}\label{tab:ccp-witness}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Circuit} & $\boldsymbol{\Gamma_A^*}$ & $\boldsymbol{\Gamma_B^*}$ & $\boldsymbol{R_{A\to B}}$ & $\boldsymbol{R_{B\to A}}$ & \textbf{Disjoint}\\
+\midrule
+$\mathrm{CCP}(\pi/4)\cdot R_{ZZ}(\pi/16)$ & $7.22$ & $13.95$ & $21.69$ & $41.91$ & 8/8\\
+$\mathrm{CCP}(\pi/2)\cdot R_{ZZ}(\pi/16)$ & $30.27$ & $58.50$ & $13.45$ & $16.12$ & 8/8\\
+$\mathrm{CCZ}\cdot R_{ZZ}(\pi/16)$ & $197.99$ & $382.65$ & $7.19$ & $4.61$ & 8/8\\
+\midrule
+$\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$ (Toffoli carry-fanout) & $197.99$ & $1{,}781.95$ & $1.54$ & $21.46$ & 8/8\\
+\botrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:ccp-witness} reports all four multi-qubit counterexamples (note that rows~3 and~4 share the identical optimal value $\Gamma_A^*=(3+2\sqrt{2})^3=99+70\sqrt{2}\approx197.9949$ on $P_A^*=\{0,1\}|\{2,3\}$ because edge $(2,3)$ is uncut). Every instance is an exact six-block fixed point across all eight compiler pipelines, including \texttt{CommutativeInverseCancellation} and \texttt{optimization\_level=3} targeting unrestricted, CX, CZ, and RXX gate sets, with Weyl-cost agreement within $1.78\times10^{-15}$. At $\alpha=\pi/4$, both optimal overheads are directly executable ($\Gamma_A^*\approx7.22$ on $P_A^*=\{0,1\}|\{2,3\}$ and $\Gamma_B^*\approx13.95$ on $P_B^*=\{0,3\}|\{1,2\}$), yet transferring either optimum into the other representation raises overhead to $\Gamma\approx302.53$ ($R_{A\to B}\approx21.69$, $R_{B\to A}\approx41.91$). The standard reversible-logic Toffoli carry-fanout circuit $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$ exhibits the same persistent conflict across all eight pipelines at moderate overhead ($\Gamma_A^*\approx197.99$ vs.\ $\Gamma_B^*\approx1{,}781.95$, $R_{B\to A}\approx21.46$).
+
+This limitation is structural rather than specific to Qiskit's pass list, realizing the $k=2$ case of Theorem~\ref{thm:hierarchy}. Practical cut-finding pipelines ingest lowered one- and two-qubit gate lists after multi-controlled gates have been expanded, and standard two-qubit QPD libraries cannot score arbitrary $k\ge3$-qubit unitaries without resynthesizing them into two-qubit gates. Viewed through the channel-cost framework of Refs.~\cite{schmitt2025,harrowlowe2025}, both representations implement the same bipartite channel across every partition ($U_A=U_B$), so the placement conflict originates from a strict submultiplicativity gap when independent per-gate cutting separates five interleaved non-commuting two-qubit gates. Quantitatively, cutting a $\mathrm{CCZ}$ (or locally Hadamard-conjugated $\mathrm{CCX}$) gate directly prior to lowering via ZX-calculus achieves $\kappa_{\mathrm{CCZ}}=4.5$ ($\Gamma_{\mathrm{ZX}}(\mathrm{CCZ})=20.25$, and $\Gamma_{\mathrm{ZX}}(\mathrm{MCZ})=36$ for arbitrary control count) in Ufrecht et al.~\cite{ufrecht2023}, and improves further to $1$-norm $\gamma=3$ ($\Gamma=9.00$ across arbitrary qubit count and partition without classical communication) in Schumann et al.~\cite{schumann2025zx}, a $22\times$--$198\times$ reduction relative to lowered $\Gamma_A^*\approx197.99$ and $\Gamma_B^*\approx1{,}781.95$ in Table~\ref{tab:ccp-witness} that also removes wire-permutation asymmetry. At small continuous phase angles such as $\mathrm{CCP}(\pi/4)$, on the other hand, boundary-compatible Sleator--Weinfurter Rep.~$A$ severs only three small-angle $\mathrm{CP}(\pm\pi/8)$ gates and attains $\Gamma_A^*\approx7.22<9.00$ (cheaper than both a single $\Gamma=9$ $\mathrm{CX}$/$\mathrm{MCZ}$ cut and a $\Gamma=16$ LO wire cut), showing that small-angle circuits benefit from partition-compatible two-qubit decomposition rather than fixed $\pi$-phase $\mathrm{MCZ}$ cutting. Because $\mathrm{CCZ}$ and $\mathrm{CCX}$ form the multi-controlled core of Grover oracles and diffusers, this mechanism explains at the gate level why Grover benchmarks retain post-consolidation discrepancies in Table~\ref{tab:block-results}, and shows why eliminating multi-qubit representation sensitivity requires either cutting multi-controlled gates directly before lowering~\cite{ufrecht2023,schumann2025zx} or selecting multi-qubit decompositions jointly with the target cut boundary~\cite{tamura2026}.
+
+\textbf{Scalable modular two-cluster circuits ($n\in\{12,16,20,24\}$).} To verify that persistent multi-qubit conflicts at executable overheads are not limited to four-qubit circuits, we evaluate two-cluster modular circuits of size $n\in\{12,16,20,24\}$ under balanced bipartition ($K=2$, $L_k=U_k=n/2$). Writing $h=n/2$, we designate four inter-cluster bridge wires $(b_0,b_1,b_2,b_3)=(h-2,h-1,h,h+1)$, with left cluster $C_L=\{0,\ldots,h-2\}$ (size $h-1$, anchored on $b_0$) and right cluster $C_R=\{h,h+2,\ldots,n-1\}$ (size $h-1$, anchored on $b_2$), leaving $b_1$ and $b_3$ external to both rings so that balanced cuts can exchange $b_1\leftrightarrow b_3$ without severing any intra-cluster edge. After an initial $H^{\otimes n}$ layer, each cluster applies two directed $\mathrm{CX}$-ring layers interleaved with single-qubit rotations ($R_Y(0.31)$ on $C_L$ and $R_Y(0.47)$ on $C_R$); because these rotations prevent intra-ring $\mathrm{CX}$ cancellation, splitting any proper subset of either cluster severs at least two ring edges (four $\mathrm{CX}$ gates, costing $\ge9^4=6{,}561>\Gamma_B^*$). Across the bridge $\{b_0,b_1,b_2,b_3\}$, we attach either the Sleator--Weinfurter $\mathrm{CCP}(\pi/4)_{b_0,b_1,b_2}\cdot R_{ZZ}(\pi/16)_{b_2,b_3}$ or the Toffoli carry-fanout $\mathrm{CCX}_{b_0,b_1,b_2}\cdot\mathrm{CX}_{b_2,b_3}$ decomposition. Exact unitary equivalence holds algebraically for every $n$ from the local bridge identity and is additionally verified via Qiskit Aer Haar-random statevectors on the full post-\texttt{optimization\_level=3} consolidated circuits at $n=12$ and $n=16$ (phase-aligned $\ell_2$ discrepancy $\le1.59\times10^{-16}$). As Table~\ref{tab:scalable-modular} reports, after full-circuit \texttt{transpile(optimization\_level=3)} followed by \texttt{ConsolidateBlocks}, every instance retains the same disjoint executable optima ($\Gamma^*\approx7.22$ vs.\ $13.95$ with $R\approx21.69,41.91$ for $\mathrm{CCP}(\pi/4)$; $\Gamma^*\approx197.99$ vs.\ $1{,}781.95$ with $R_{B\to A}\approx21.46$ for Toffoli carry-fanout), and SCIP with orbitope constraints~\eqref{eq:orbitope} certifies global optimality in $0.006$--$0.073\text{ s}$ (one branch-and-bound node) up to $n=24$.
+
+\begin{table}[t]
+\caption{Scalable modular two-cluster circuits ($n\in\{12,16,20,24\}$, balanced $K=2$) after full-circuit \texttt{transpile(optimization\_level=3)} + \texttt{ConsolidateBlocks}. Every Stage-1 and Stage-2 SCIP solve (with~\eqref{eq:orbitope}) terminates at \texttt{optimal} in $1$ branch-and-bound node; full-circuit Aer Haar-statevector equivalence at $n=12,16$ holds to $\le1.59\times10^{-16}$.}\label{tab:scalable-modular}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Inter-cluster bridge} & $\boldsymbol{n}$ & $\boldsymbol{\Gamma_A^*}$ & $\boldsymbol{\Gamma_B^*}$ & $\boldsymbol{R_{A\to B}}$ & $\boldsymbol{R_{B\to A}}$ & \textbf{SCIP Stage-1 ($A/B$)}\\
+\midrule
+$\mathrm{CCP}(\pi/4)$ bridge & 12 & 7.22 & 13.95 & 21.69 & 41.91 & $0.006\text{ s}\,/\,0.010\text{ s}$\\
+$\mathrm{CCP}(\pi/4)$ bridge & 16 & 7.22 & 13.95 & 21.69 & 41.91 & $0.011\text{ s}\,/\,0.015\text{ s}$\\
+$\mathrm{CCP}(\pi/4)$ bridge & 20 & 7.22 & 13.95 & 21.69 & 41.91 & $0.010\text{ s}\,/\,0.026\text{ s}$\\
+$\mathrm{CCP}(\pi/4)$ bridge & 24 & 7.22 & 13.95 & 21.69 & 41.91 & $0.011\text{ s}\,/\,0.018\text{ s}$\\
+\midrule
+Toffoli carry-fanout bridge & 12 & 197.99 & 1,781.95 & 1.54 & 21.46 & $0.008\text{ s}\,/\,0.024\text{ s}$\\
+Toffoli carry-fanout bridge & 16 & 197.99 & 1,781.95 & 1.54 & 21.46 & $0.013\text{ s}\,/\,0.032\text{ s}$\\
+Toffoli carry-fanout bridge & 20 & 197.99 & 1,781.95 & 1.54 & 21.46 & $0.015\text{ s}\,/\,0.056\text{ s}$\\
+Toffoli carry-fanout bridge & 24 & 197.99 & 1,781.95 & 1.54 & 21.46 & $0.028\text{ s}\,/\,0.073\text{ s}$\\
+\botrule
+\end{tabular*}}
+\end{table}
+
+\subsection{Finite-shot validation: pooled-shot variance, generic states, and hardware noise}
+\label{sec:block-shots}
+
+To test how modeled transfer penalties translate into finite-shot reconstruction error, we first perform ideal-Aer simulations with fixed input state $H^{\otimes4}$ followed by $R_Y(0.37)_0$ and $R_Y(0.61)_2$, evaluating Pauli observables $ZZZZ$ and $XIII$ (Qiskit little-endian order) over 100 trials (seeds 0--99) with 95\% paired-bootstrap confidence intervals (10,000 resamples, seed~2026).
+
+We compare two sampling regimes on the four-qubit example of Fig.~\ref{fig:architecture} ($P_0=\{0,3\}|\{1,2\}$ vs.\ $P_1=\{0,1\}|\{2,3\}$; $\Gamma\approx3.735$ vs.\ $9$ natively and $156.54$ vs.\ $9$ expanded):
+\begin{enumerate}
+  \item \textbf{Full-term enumeration (4,096 total fragment shots):} enumerating all QPD terms (\texttt{num\_samples=np.inf}: 36, 216, and 6 terms yielding 108, 648, and 18 fragment circuits for native $P_0$, expanded $P_0$, and $P_1$), reserving one shot per fragment circuit and distributing the remainder either uniformly or proportionally to $|a_i|$. Here each $K=2$ QPD term produces three fragment circuits rather than two because jointly measuring $ZZZZ$ and $XIII$ splits the fragment holding qubit~3 into two locally non-commuting Pauli measurement bases ($Z$ and $X$), while the complementary fragment shares a single $ZZ$ measurement basis ($2+1=3$).
+  \item \textbf{Unbiased Monte Carlo QPD sampling (4,095 total fragment shots, zero shot floor):} drawing $N_{\mathrm{MC}}=1{,}365$ multinomial QPD samples proportionally to $|a_i|/\gamma$ ($3$ fragment circuits per draw, zero shots allocated to unsampled terms) and reconstructing via Qiskit's \texttt{reconstruct\_expectation\_values}. This directly eliminates the 648-shot minimum-floor distortion of full-term enumeration on expanded $P_0$.
+\end{enumerate}
+We apply the same unbiased Monte Carlo protocol (4,095 total fragment shots, 100 trials) to the executable $\mathrm{CCP}(\pi/4)$ counterexample of Fig.~\ref{fig:ccp-witness}, comparing the transferred placement against the representation-optimal placement in both directions.
+
+\begin{table}[t]
+\caption{Ideal-Aer finite-shot validation on the partial-rotation state $R_Y(0.37)_0 R_Y(0.61)_2|+\rangle^{\otimes4}$ (100 trials, seeds 0--99; 95\% paired-bootstrap CIs, 10,000 resamples, seed 2026). Every row reports $\mathrm{RMSE}_1=\mathrm{RMSE}(P_{\mathrm{transfer}})$, $\mathrm{RMSE}_2=\mathrm{RMSE}(P^*)$, and $\mathrm{Ratio}=\mathrm{RMSE}_1/\mathrm{RMSE}_2$ so values above~1 consistently measure transfer degradation. Top and middle blocks compare full-term (4,096 shots) and unbiased Monte Carlo (4,095 shots, no 1-shot floor) sampling on Fig.~\ref{fig:architecture} (native: $P^*=P_0$, $P_{\mathrm{transfer}}=P_1$; expanded: $P^*=P_1$, $P_{\mathrm{transfer}}=P_0$). Bottom block evaluates unbiased Monte Carlo sampling on $\mathrm{CCP}(\pi/4)$ (Fig.~\ref{fig:ccp-witness}).}\label{tab:finite-shots}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrr@{}}
+\toprule
+\textbf{Circuit / Rep.} & \textbf{Sampling} & \textbf{Obs.} & $\mathbf{RMSE_1}$ & $\mathbf{RMSE_2}$ & \textbf{Ratio} & \textbf{95\% CI}\\
+\midrule
+Native & Full (unif.) & $ZZZZ$ & 0.0185 & 0.1058 & 0.175 & $[0.145,\,0.213]$\\
+Native & Full (unif.) & $XIII$ & 0.0488 & 0.0266 & 1.838 & $[1.548,\,2.167]$\\
+Native & Full (coeff.) & $ZZZZ$ & 0.0185 & 0.0313 & 0.591 & $[0.483,\,0.718]$\\
+Native & Full (coeff.) & $XIII$ & 0.0488 & 0.0277 & 1.762 & $[1.453,\,2.142]$\\
+Expanded & Full (unif.) & $ZZZZ$ & 0.3819 & 0.0185 & 20.624 & $[16.843,\,25.009]$\\
+Expanded & Full (unif.) & $XIII$ & 0.3643 & 0.0488 & 7.461 & $[6.139,\,9.099]$\\
+Expanded & Full (coeff.) & $ZZZZ$ & 0.2099 & 0.0185 & 11.335 & $[9.223,\,13.966]$\\
+Expanded & Full (coeff.) & $XIII$ & 0.2612 & 0.0488 & 5.350 & $[4.325,\,6.572]$\\
+\midrule
+Native & Monte Carlo & $ZZZZ$ & 0.0176 & 0.0279 & 0.632 & $[0.522,\,0.771]$\\
+Native & Monte Carlo & $XIII$ & 0.0555 & 0.0331 & 1.676 & $[1.393,\,2.023]$\\
+Expanded & Monte Carlo & $ZZZZ$ & 0.2127 & 0.0176 & 12.054 & $[9.712,\,14.869]$\\
+Expanded & Monte Carlo & $XIII$ & 0.3062 & 0.0555 & 5.518 & $[4.540,\,6.713]$\\
+\midrule
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Monte Carlo & $ZZZZ$ & 0.2664 & 0.0267 & 9.968 & $[8.207,\,12.250]$\\
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Monte Carlo & $XIII$ & 0.4784 & 0.0582 & 8.217 & $[6.613,\,10.208]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Monte Carlo & $ZZZZ$ & 0.2894 & 0.0498 & 5.809 & $[4.712,\,7.118]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Monte Carlo & $XIII$ & 0.4102 & 0.0784 & 5.233 & $[4.161,\,6.509]$\\
+\botrule
+\end{tabular*}}
+\end{table}
+
+Table~\ref{tab:finite-shots} clarifies both the sampling mechanism and an instructive observable-specific subtlety. For a two-fragment QPD with $M$ terms, sampling probabilities $p_i=|a_i|/\gamma$, multinomial counts $\mathbf{n}\sim\mathrm{Multinomial}(N_{\mathrm{MC}},\mathbf{p})$, and fragment expectations $\mu_{i,1},\mu_{i,2}\in[-1,1]$ ($\mu_i=\mu_{i,1}\mu_{i,2}$), pooling $n_i$ shots per unique subcircuit yields the exact law-of-total-variance identity
+\begin{equation}
+\begin{aligned}
+  \mathrm{Var}(\hat{O})
+  &= \frac{\Gamma\sum_{i=1}^M p_i\mu_i^2-\langle O\rangle^2}{N_{\mathrm{MC}}}
+   + \frac{\Gamma}{N_{\mathrm{MC}}}\sum_{i=1}^M p_i\!\left[\mu_{i,1}^2(1-\mu_{i,2}^2)+\mu_{i,2}^2(1-\mu_{i,1}^2)\right]\\
+  &\quad + \frac{\Gamma}{N_{\mathrm{MC}}^2}\sum_{i=1}^M \bigl[1-(1-p_i)^{N_{\mathrm{MC}}}\bigr](1-\mu_{i,1}^2)(1-\mu_{i,2}^2).
+\end{aligned}
+\label{eq:pooled-var}
+\end{equation}
+On the partial-rotation input state of Table~\ref{tab:finite-shots}, qubit~$3$ stays in $|+\rangle$ ($\langle+|Z_3|+\rangle=0$) and $R_{ZZ}(\pi/16)_{2,3}$ commutes with $Z_2Z_3$, so on $P_1=\{0,1\}|\{2,3\}$ fragment~2 satisfies $\mu_{i,2}\equiv0$ across all $M=6$ QPD terms of $\mathrm{CX}_{1,2}$. Thus the first term of~\eqref{eq:pooled-var} vanishes, only two of six terms contribute $\mu_{i,1}^2=\sin^2(0.37)$ to the second term, and shot pooling over $M=6\ll N_{\mathrm{MC}}=1{,}365$ suppresses the third term as $O(\Gamma M/N_{\mathrm{MC}}^2)$, yielding exact theoretical $\mathrm{RMSE}(P_1)=0.01775$ in close agreement with the empirical $0.0176$ ($\mathrm{Ratio}=0.632$ natively). By contrast, $P_0$ cuts $(2,3)$ and inserts $X_3$ channels with $\langle+|X_3|+\rangle=1$, retaining $O(1/N_{\mathrm{MC}})$ variance.
+
+To remove this $|+\rangle_3$ symmetry singularity and also test realistic NISQ noise, Table~\ref{tab:generic-noise} evaluates the same 100-trial unbiased Monte Carlo protocol on a generic four-qubit rotated state $R_Y(0.37)_0 R_Y(0.53)_1 R_Y(0.61)_2 R_Y(0.79)_3 |+\rangle^{\otimes4}$ (nonvanishing $\langle ZZZZ\rangle$), together with Qiskit Aer depolarizing noise on $\mathrm{CCP}(\pi/4)$. Because every fragment subcircuit is transpiled to the hardware basis $\{\texttt{rz},\texttt{sx},\texttt{x},\texttt{cx}\}$ prior to Aer execution, every compiled two-qubit interaction (including all uncut $\mathrm{CP}$ and $R_{ZZ}$ gates) experiences $p_{2q}=0.01$ depolarizing error and every single-qubit gate experiences $p_{1q}=0.001$. Breaking the $|+\rangle_3$ singularity restores point-estimate $\mathrm{Ratio}>1$ across all twelve rows (native $1.116\times$ on $ZZZZ$ and $1.751\times$ on $XIII$; expanded $8.818\times$ and $4.165\times$), with 95\% CIs strictly above~1 in 11 of 12 rows and $[0.930,1.343]$ on the modest-gap Fig.~\ref{fig:architecture} Native $ZZZZ$ row (where $\Gamma=9$ vs.\ $3.735$ and $M=6$ vs.\ $36$). On $\mathrm{CCP}(\pi/4)$, transferring the suboptimal placement increases total RMSE (bias plus variance) sharply in both directions under both ideal ($5.00\times$--$8.19\times$) and noisy ($5.15\times$--$8.88\times$) execution; note that noisy $\mathrm{RMSE}_2$ on $ZZZZ$ ($0.0403$ and $0.0614$) sits slightly below ideal $\mathrm{RMSE}_2$ ($0.0442$ and $0.0677$) because depolarizing contraction slightly shrinks fragment expectations $|\mu_i|$, reducing the $O(\Gamma/N_{\mathrm{MC}})$ QPD sampling variance in~\eqref{eq:pooled-var} by more than the added bias at $p_{2q}=1\%$.
+
+\begin{table}[t]
+\caption{Unbiased Monte Carlo QPD validation on the generic four-qubit rotated state $R_Y(0.37)_0 R_Y(0.53)_1 R_Y(0.61)_2 R_Y(0.79)_3 |+\rangle^{\otimes4}$ (4,095 fragment shots, 100 trials, seeds 0--99; 95\% paired-bootstrap CIs, seed 2026), including Qiskit Aer depolarizing noise ($p_{2q}=0.01$, $p_{1q}=0.001$) on $\mathrm{CCP}(\pi/4)$. Conventions match Table~\ref{tab:finite-shots}: $\mathrm{Ratio}=\mathrm{RMSE}(P_{\mathrm{transfer}})/\mathrm{RMSE}(P^*)$.}\label{tab:generic-noise}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrr@{}}
+\toprule
+\textbf{Circuit / Rep.} & \textbf{Noise} & \textbf{Obs.} & $\mathbf{RMSE_1}$ & $\mathbf{RMSE_2}$ & \textbf{Ratio} & \textbf{95\% CI}\\
+\midrule
+Fig.~\ref{fig:architecture} Native & Ideal & $ZZZZ$ & 0.0295 & 0.0264 & 1.116 & $[0.930,\,1.343]$\\
+Fig.~\ref{fig:architecture} Native & Ideal & $XIII$ & 0.0663 & 0.0379 & 1.751 & $[1.412,\,2.142]$\\
+Fig.~\ref{fig:architecture} Expanded & Ideal & $ZZZZ$ & 0.2600 & 0.0295 & 8.818 & $[6.876,\,11.215]$\\
+Fig.~\ref{fig:architecture} Expanded & Ideal & $XIII$ & 0.2763 & 0.0663 & 4.165 & $[3.378,\,5.176]$\\
+\midrule
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Ideal & $ZZZZ$ & 0.3509 & 0.0442 & 7.937 & $[6.579,\,9.617]$\\
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Ideal & $XIII$ & 0.4658 & 0.0569 & 8.194 & $[6.577,\,10.185]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Ideal & $ZZZZ$ & 0.3384 & 0.0677 & 4.997 & $[4.140,\,6.058]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Ideal & $XIII$ & 0.4424 & 0.0791 & 5.594 & $[4.419,\,7.070]$\\
+\midrule
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Depol.\ ($1\%$) & $ZZZZ$ & 0.3575 & 0.0403 & 8.880 & $[7.338,\,10.682]$\\
+$\mathrm{CCP}$ $A$ ($B{\to}A$) & Depol.\ ($1\%$) & $XIII$ & 0.4505 & 0.0579 & 7.784 & $[6.119,\,10.035]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Depol.\ ($1\%$) & $ZZZZ$ & 0.3161 & 0.0614 & 5.151 & $[4.163,\,6.403]$\\
+$\mathrm{CCP}$ $B$ ($A{\to}B$) & Depol.\ ($1\%$) & $XIII$ & 0.4470 & 0.0786 & 5.689 & $[4.720,\,6.790]$\\
+\botrule
+\end{tabular*}}
+\end{table}
+
+\subsection{Official cut-finder integration check (with and without wire cuts)}
+\label{sec:find-cuts}
+
+Finally, we test Qiskit Addon Cutting's official \texttt{find\_cuts} routine (seed~0, unlimited \texttt{max\_gamma}, 10,000 allowed backjumps) in both large-scale and exact executable regimes. With gate cuts enabled and wire cuts disabled on QPE $n=14$ (device width~7), the returned incumbent overheads drop from $3.27919\times10^{93}$ (98 cuts) for CX and $2.50683\times10^{17}$ (52 cuts) for native to $3.29262\times10^{12}$ (49 cuts) identically for either consolidated representation (1.74--2.41~s; all four terminate with \texttt{minimum\_reached=False} under the width-constrained formulation). Note that this consolidated incumbent ($3.29262\times10^{12}$) remains above the static balanced optimum $\Gamma^*=\exp(28.190012)\approx1.75\times10^{12}$ of Table~\ref{tab:qpe-cross-cost} because \texttt{find\_cuts} searches a substantially larger time-layered qubit-assignment space and reaches its 10,000-backjump budget before converging, reflecting the smaller search space of the static interaction-graph formulation.
+
+Invoking the same official \texttt{find\_cuts} API (device width~2) on the post-\texttt{optimization\_level=3} consolidated representations of our executable multi-qubit counterexamples achieves certified global optimality (\texttt{minimum\_reached=True}) on every run yet still returns conflicting optimal cut placements, both with wire cuts disabled (\texttt{wire\_lo=False}) and with both gate and LO wire cuts enabled (\texttt{gate\_lo=True}, \texttt{wire\_lo=True}). Because an LO wire cut carries overhead $\rho_{\mathrm{wire,LO}}=16>\Gamma_B^*\approx13.95$ on $\mathrm{CCP}(\pi/4)$, and on Toffoli carry-fanout Rep.~$B$ cutting wire~2 before $\mathrm{CX}_{2,3}$ costs $197.995\times16\approx3{,}167.92>1{,}781.95$ while inserting a wire cut inside the $\mathrm{CCX}$ core still costs at least $16\times(3+2\sqrt{2})^2\times9\approx4{,}891.76>1{,}781.95$, \texttt{find\_cuts} chooses zero wire cuts in all four \texttt{wire\_lo=True} runs and returns the identical disjoint certified optima: $\Gamma^*\approx7.22$ (3 gate cuts, $\{0,1\}|\{2,3\}$) on Rep.\ $A$ versus $\Gamma^*\approx13.95$ (4 gate cuts) on Rep.\ $B$ for $\mathrm{CCP}(\pi/4)\cdot R_{ZZ}(\pi/16)$, and $\Gamma^*\approx197.99$ (3 gate cuts) on Rep.\ $A$ versus $\Gamma^*\approx1{,}781.95$ (4 gate cuts) on Rep.\ $B$ for $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$. Thus both the beneficial effect of two-qubit consolidation and its three-qubit limit appear directly inside Qiskit's official automated cut finder even when mixed gate/wire cutting is enabled.
 
 % ===================================================================
-% VI. RELATED WORK
+% 6. RELATED WORK
 % ===================================================================
 \section{Related work}
 \label{sec:related}
 
-Circuit cutting based on quasiprobability decompositions traces to work on simulating larger circuits with smaller quantum devices and on virtual nonlocal gates~\cite{peng2020,bravyi2016,mitarai2021,mitarai2021overhead}. CutQC couples partition selection with classical recombination~\cite{tang2021}, and Qiskit Addon Cutting provides gate-level QPD experiment generation and reconstruction~\cite{qiskitcutting}. Sampling and reconstruction overhead have subsequently been reduced through improved QPDs, randomized measurements, joint decompositions, classical communication, commuting-group wire cuts, online pruning of reconstruction terms, and overhead-constrained knitting~\cite{piveteau2022,lowe2023,ufrecht2023,ufrecht2024,schmitt2025,piveteau2024,piveteau2025sideinfo,brenner2025,li2024,golden2023,gentinetta2024,carrera2024,shotqc2024,harrowlowe2025}. Hart~\cite{hart2026} further characterizes optimal two-qubit gate-cutting cost through nonlocality descriptors, reinforcing that gate-cutting cost itself is gate dependent.
+Quasiprobability-based circuit cutting originates from simulating large quantum circuits on smaller devices and constructing virtual nonlocal gates~\cite{peng2020,bravyi2016,mitarai2021,mitarai2021overhead}, later implemented in CutQC~\cite{tang2021} and Qiskit Addon Cutting~\cite{qiskitcutting}. Extensive work reduces sampling and reconstruction cost via improved QPDs, randomized measurements, joint multi-gate decompositions, classical communication, commuting-group wire cuts, online term pruning, overhead-constrained knitting, and fast classical reconstruction via Hamiltonian Monte Carlo sampling~\cite{piveteau2022,lowe2023,ufrecht2023,ufrecht2024,schmitt2025,piveteau2024,piveteau2025sideinfo,brenner2025,li2024,golden2023,gentinetta2024,carrera2024,shotqc2024,harrowlowe2025,lian2023hmc}. Commuting groups in Ref.~\cite{li2024} target measurement operators rather than gate-level commutation normalization, while ZX-calculus unifies wire and gate cuts including $ZZ$ rotations~\cite{schumann2025zx}. Harrow and Lowe~\cite{harrowlowe2025} establish the channel-cost properties of local-unitary invariance and submultiplicativity, Schmitt et al.~\cite{schmitt2025} characterize optimal multi-gate QPD costs, and Hart~\cite{hart2026} links optimal two-qubit gate-cutting cost to nonlocality descriptors. In our setting, because equivalent representations implement the same bipartite channel ($U_A=U_B$), the multi-qubit conflicts of Sect.~\ref{sec:block-limits} stem directly from a strict submultiplicativity gap when independent per-gate cutting breaks interleaved non-commuting gates apart.
 
-Automatic cut-placement methods typically optimize the cut choice for a fixed circuit. Brandhofer \emph{et al.}~\cite{brandhofer2024} optimize sampling-aware gate and wire cuts, Nakamura \emph{et al.}~\cite{nakamura2025} study scalable multi-fragment partitioning and sampling bounds, and Idan \emph{et al.}~\cite{idan2026} analyze circuit-cutting complexity and combinatorial optimization. ScaleQC and FitCut address scalable automatic cutting and distributed execution~\cite{scaleqc2022,fitcut2024}; Circuit Folding exploits modular graph structure~\cite{circuitfolding2025}; Fr{\"o}hler \emph{et al.} consider gate, wire, and joint gate-group cuts~\cite{frohler2026}; and Eslaminia and Le Beux jointly optimize cut count and routed-subcircuit depth~\cite{eslaminia2026}. Hardware-aware methods such as MOSAIQC and TW2S incorporate mixed cut types, routing, hardware structure, or noise non-uniformity~\cite{mosaiqc2026,tw2s2026,pal2026noise}. CutReg makes sampling overhead an adaptive regularizer during QML optimization~\cite{cutreg2025}. These studies make clear that cut placement and cutting overhead are already active optimization targets; our contribution is not a new general-purpose placement algorithm.
-
-Decomposition-aware cutting also predates the present study. Lian \emph{et al.}~\cite{lian2023hmc} use virtual two-qubit decomposition to reduce the minimum cut count in QFT circuits, while Tamura \emph{et al.}~\cite{tamura2026} choose multi-qubit decompositions conditioned on a selected partition boundary to lower sampling overhead. These works establish that decomposition can materially affect a cutting strategy; they do not evaluate whether two complete equivalent representations induce different QPD-weighted argmin sets over the same feasible partition maps. Outside circuit cutting, semantics-preserving circuit rewrites have also been used to reduce inter-QPU communication cost in distributed compilation~\cite{mengoni2026}. Our narrower question fixes the logical wire set, fragment count, capacity family, and independent-QPD resource model, treats two semantics-preserving complete gate-level representations as alternative inputs, and compares their full optimal-placement sets so that optimizer tie breaking cannot create a false change. We therefore do not claim the first use of decomposition to improve circuit cutting, nor a new generic graph-partitioning algorithm; the optimization machinery is standard~\cite{deza1997,lawler1966,kaibel2008}.
+Automated cut-placement frameworks typically optimize cuts on a fixed lowered circuit representation. This line spans mixed gate/wire MIPs~\cite{brandhofer2024}, multi-fragment sampling bounds beyond bipartitions~\cite{nakamura2025}, complexity analyses~\cite{idan2026}, scalable distributed and MLIR-based frameworks~\cite{scaleqc2022,fitcut2024,circuitfolding2025,frohler2026,qweaver2026}, depth-aware partitioning~\cite{eslaminia2026}, hardware-, noise-, and entanglement-aware strategies~\cite{mosaiqc2026,tw2s2026,pal2026noise,liu2026sace}, and QML overhead regularization~\cite{cutreg2025}. Our results complement these fixed-circuit optimizers by isolating the upstream preprocessing layer. Recent scalable compilers such as Fr\"ohler et al.~\cite{frohler2026} (which lowers multi-qubit gates before partitioning and bundling gate groups) and QWeaver~\cite{qweaver2026} (which partitions lowered MLIR two-qubit interactions into task graphs) operate downstream of the representation-sensitivity and unweighted-count effects quantified in Sect.~\ref{sec:results} and Appendix~\ref{app:countqpd}, while Kan et al.~\cite{circuitfolding2025} exploit modular structure via circuit folding. In addition, our finite-shot variance analysis in Sect.~\ref{sec:block-shots} complements adaptive shot-allocation and finite-bond refinement frameworks~\cite{shotqc2024,liu2026sace} by showing analytically how observable-specific variance can diverge from static overhead proxies. Closest to our multi-qubit limits are ZX-calculus cutting of multi-controlled gates prior to lowering~\cite{ufrecht2023,schumann2025zx}, boundary-conditioned multi-qubit decomposition~\cite{tamura2026}, distributed gate reordering~\cite{mengoni2026}, and equivalence-based circuit superoptimization such as Quartz~\cite{quartz2022}. Whereas Ref.~\cite{tamura2026} chooses multi-qubit decompositions conditioned on a cut boundary, Ref.~\cite{mengoni2026} reorders commuting gates toward a target QPU partition (complementing our partition-oblivious commuting pass comparison on~\eqref{eq:commuting-witness}), and superoptimizers like Quartz~\cite{quartz2022} explore non-monotonic multi-qubit rewrite graphs beyond bounded local passes, Theorem~\ref{thm:hierarchy} proves that no partition-oblivious monotonic $k$-qubit local pass can canonicalize lowered $(k+1)$-qubit circuits before cut finding (and by symmetry even non-monotonic partition-oblivious canonicalizers cannot avoid suboptimal boundary choices), explaining why direct multi-controlled cutting~\cite{ufrecht2023,schumann2025zx} or partition-coupled decomposition~\cite{tamura2026} is required.
 
 % ===================================================================
-% VII. DISCUSSION AND LIMITATIONS
+% 7. DISCUSSION AND SCOPE
 % ===================================================================
-\section{Discussion and limitations}
+\section{Discussion and scope}
 \label{sec:discussion}
 
-The QPE and QFT results show complementary sides of representation sensitivity: a representation change can move the optimal-placement set, while a comparison based on one returned optimum can also create a false change when the optimum is degenerate. The central object is therefore the argmin set under a fixed feasible partition space and resource model; the set-level cross-evaluation distinguishes a genuine representation-induced change in that set from solver selection among degenerate optima. Proposition~\ref{prop:regret-bound}, Proposition~\ref{prop:stability}, and Corollary~\ref{cor:scaling} give simple perturbation diagnostics that bound or exclude such changes. These inequalities are elementary sensitivity consequences rather than a claim of new generic optimization theory; their purpose here is to make the representation effect testable for the circuit-cutting objective.
+Our findings clarify an operational distinction that is easy to overlook in circuit-cutting benchmarks: independent per-gate QPD cost is a property of the circuit representation and preprocessing pipeline, not an invariant of the logical unitary. Evaluating only single optimizer outputs or only best-case overlap obscures Regime~II degeneracy inflation, where CX expansion flattens small-angle weights so that $\mathcal{A}_{\mathrm{native}}\subsetneq\mathcal{A}_{\mathrm{CX}}$ and a solver operating on the CX graph faces worst-case penalties up to $2.48\times10^8$ on QFT and $1.14\times10^{10}$ on SWAP-virtualized QPE.
 
-Changing the gate list can change absolute QPD cost without changing the minimizing partition. The controls make this distinction explicit: QAOA preserves the argmin set because its interaction weights rescale uniformly, while QFT changes the weight pattern substantially yet retains at least one shared optimum in every tested medium case. The QPE examples therefore identify decision-level representation dependence rather than merely a change in numerical overhead.
+Separating removable primitive-gate effects from structural conflicts leads to three practical guidelines for circuit-cutting workflows:
+\begin{enumerate}
+  \item \textbf{Normalize two-qubit blocks and virtualize terminal/structural SWAPs before partitioning.} Both primitive CX expansion (in QPE, QFT, and weighted non-uniform QAOA) and physical \texttt{SWAP} retention distort optimal placements or inflate optimal-set degeneracy. Whereas SWAP virtualization alone leaves QPE in Regime~II degeneracy inflation, two-qubit block consolidation restores Regime~I equivalence across all tested QPE and weighted-QAOA conflicts while agreeing with the optimal single-gate Weyl cost across all 50,049 checked occurrences.
+  \item \textbf{Do not treat partition-oblivious local compiler passes as representation canonicalizers.} Reaching a fixed point under \texttt{ConsolidateBlocks}, \texttt{CommutativeCancellation}, or \texttt{transpile(optimization\_level=3)} does not guarantee block correspondence (Proposition~\ref{prop:block-correspondence}). By Theorem~\ref{thm:hierarchy}, symmetric $(k+1)$-qubit decompositions defeat any partition-oblivious monotonic $k$-qubit normalizer (and cannot be resolved partition-obliviously even by non-monotonic rewrites); in particular, Sleator--Weinfurter $\mathrm{CCP}(\pi/4)$ and Toffoli carry-fanout circuits (both at $n=4$ and inside modular $n=12$--$24$ circuits) survive all eight tested compiler pipelines and official \texttt{find\_cuts} even with \texttt{wire\_lo=True}, incurring $5.0\times$--$10.0\times$ Monte Carlo RMSE degradation across ideal and noisy execution.
+  \item \textbf{Report representation, preprocessing pass, and QPD cost rule jointly with any cut placement.} Because optimal placements depend on all three choices, transferring a precomputed placement across circuit rewrites requires re-evaluating the induced interaction graph and checking both $\Delta^{\min}$ and $\Delta^{\max}$.
+\end{enumerate}
 
-The study is confined to gate cuts under the independent per-gate QPD model on a fixed logical wire set and fixed capacity constraints. Wire cuts, routing, hardware noise, and general joint decompositions are not part of that primary optimization problem; the restricted joint experiment in Appendix~\ref{app:scope} illustrates that changing the resource model can also change the preferred placement. Numerical MIP results use the stated solver tolerances, while Appendix~\ref{app:verified} provides a separate decimal interval-enclosure sanity check on a small CX-only calculation. The benchmark collections are fixed test sets, so reported frequencies describe those sets rather than a workload distribution.
+The present analysis focuses on gate cuts under the independent per-gate QPD model on fixed logical wires and near-balanced capacities (with mixed gate/wire cutting additionally verified via \texttt{wire\_lo=True} in Sect.~\ref{sec:find-cuts}). Hardware routing, full device calibration noise, and general joint multi-gate decompositions~\cite{schmitt2025,ufrecht2024,brenner2025} alter the underlying resource objective; Appendix~\ref{app:scope} illustrates on a six-qubit instance that switching from independent to restricted parallel-joint QPD costs can itself shift the optimal placement. Similarly, the benchmark frequencies in Sect.~\ref{sec:results} characterize the evaluated MQT~Bench and parameterized circuit suites rather than universal workload prevalences. Designing compilation passes that jointly optimize multi-controlled gate decompositions and cut boundaries~\cite{ufrecht2023,tamura2026} remains a natural direction for future work.
 
 % ===================================================================
-% VIII. CONCLUSION
+% 8. CONCLUSION
 % ===================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-Semantically equivalent gate representations can induce different resource-optimal cut placements under an independent-QPD cost model. The set-level regret in Eq.~\eqref{eq:regret} separates such changes from degeneracy in the optimizer's returned solution: the QPE benchmark gives a genuine $R=729$ change, whereas six apparent QFT changes reduce to $R=1$ under the set-level cross-evaluation. The perturbation and stability results quantify when representation changes can or cannot alter that decision. For a fixed representation, the same QPD objective is exactly a capacitated weighted graph-partitioning problem in the log domain, with global optimization gaps translating directly into multiplicative modeled-overhead bounds. Circuit representation should therefore be treated as part of the resource model when evaluating or optimizing cut placement.
+Semantically equivalent circuit representations can induce both optimal-set degeneracy inflation and disjoint optimal cut placements under independent-QPD costs. Pairing best-case and worst-case set-level regret~\eqref{eq:regret} yields a three-regime taxonomy (strict equivalence, degeneracy inflation, and disjoint optima), while Proposition~\ref{prop:scale-bounds} provides tight scale-invariant stability certificates and orbitope constraints~\eqref{eq:orbitope} eliminate residual $K!$ MIP symmetries. Empirically, primitive-gate reversals in QPE ($R=729$) and weighted non-uniform QAOA ($R=6{,}561$), as well as Regime~II degeneracy inflation on QFT and SWAP-virtualized QPE, are removed by two-qubit block consolidation (Proposition~\ref{prop:block-correspondence}). Yet local normalization is structurally incomplete: Theorem~\ref{thm:hierarchy} establishes an incompleteness hierarchy for partition-oblivious monotonic $k$-qubit normalizers, and executable $\mathrm{CCP}(\pi/4)$ and Toffoli carry-fanout counterexamples (at $n=4$ and in modular $n=12$--$24$ circuits) retain disjoint optima across eight compiler pipelines and certified \texttt{find\_cuts} runs with wire cuts enabled, producing $5.0\times$--$10.0\times$ finite-shot RMSE degradation under both ideal and noisy Monte Carlo QPD sampling.
 
 % ===================================================================
-% BACK MATTER
+% BACK MATTER & DECLARATIONS
 % ===================================================================
-\begin{acknowledgments}
-The authors thank the maintainers of the open-source tools used in this work (Qiskit, Qiskit Addon Cutting, MQT~Bench, KaHIP, and SCIP) for enabling reproducible experimentation. Generative AI tools Claude (Anthropic, Opus~4.8 model family) and ChatGPT (OpenAI, GPT-5.6~Sol model family) were used for language editing, structural revision, and preparation of schematic figure layouts. The authors retain responsibility for the scientific content and final manuscript.
-\end{acknowledgments}
+\backmatter
 
-\section*{Author contributions}
-Phung Trong Hung: conceptualization, methodology, software, formal analysis, investigation, visualization, and writing---original draft. Huong Bui: supervision and writing---review and editing. Both authors reviewed and approved the final manuscript and take responsibility for its content.
+\bmhead{Acknowledgements}
+The authors thank the maintainers of Qiskit, Qiskit Addon Cutting, MQT~Bench, MQT~QCEC, and SCIP for providing open-source tools that enabled reproducible experimentation.
 
-\section*{Data availability}
-Software, canonical representation data, exhaustive audits, regression tests, and the integrity manifest supporting this revision are archived in CertiCut v2.0.0 at Zenodo~\cite{certicut_zenodo}. The release manifest records the source revision and SHA-256 hashes of the manuscript-critical files.
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} No external funding was received for conducting this study.
+\item \textbf{Competing interests:} The authors have no relevant financial or non-financial interests to disclose.
+\item \textbf{Ethics approval and consent to participate:} Not applicable.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} All benchmark datasets, exhaustive enumeration outputs, block-consolidation summaries, Weyl-cost checks, normalization-limit evaluations, scale-invariant bound tables, virtual-SWAP and weighted-QAOA results, finite-shot Monte Carlo and noise outputs, modular $n=12$--$24$ benchmarks, and SHA-256 release manifests are publicly available at \url{https://github.com/hungpt-uef/CertiCut} (under \texttt{results/}) and archived via the CertiCut Zenodo release series~\cite{certicut_zenodo}.
+\item \textbf{Materials availability:} Not applicable.
+\item {\raggedright\textbf{Code availability:} All source code, automated tests ({\small\texttt{tests/}}), and benchmark reproduction scripts under {\small\texttt{scripts/}} (\mbox{\small\texttt{run\_benchmarks.py}}, \mbox{\small\texttt{run\_grover\_statevector\_check.py}}, \mbox{\small\texttt{run\_block\_consolidation\_benchmark.py}}, \mbox{\small\texttt{run\_weyl\_cost\_check.py}}, \mbox{\small\texttt{run\_normalization\_limits\_benchmark.py}}, \mbox{\small\texttt{run\_scale\_swap\_qaoa\_benchmark.py}}, \mbox{\small\texttt{run\_finite\_shot\_and\_find\_cuts.py}}, and \mbox{\small\texttt{run\_taxonomy\_and\_scaling\_benchmark.py}}) are publicly available at \url{https://github.com/hungpt-uef/CertiCut} and archived on Zenodo~\cite{certicut_zenodo}.\par}
+\item \textbf{Author contributions:} Phung Trong Hung: conceptualization, methodology, software, formal analysis, investigation, visualization, and writing (original draft). Huong Bui: supervision and writing (review and editing). Both authors reviewed and approved the final manuscript and take responsibility for its content.
+\item \textbf{Use of generative AI and AI-assisted technologies:} During manuscript preparation, generative AI tools (Claude, ChatGPT, and Gemini) were used solely for English-language editing and debugging of Python analysis scripts. All mathematical formulations, proofs, experimental designs, code execution, and verification of results were carried out and validated by the authors, who take full responsibility for the content of the manuscript.
+\end{itemize}
 
 % ===================================================================
 % APPENDICES
 % ===================================================================
-\appendix
-
-\section{Optimization backends and reference implementation}
-\label{app:backend}
-
-This appendix records the optimization backends behind the results of Sec.~\ref{sec:results}. The scientific claims of the paper do not depend on which backend supplies the valid bounds required by Proposition~\ref{prop:gap}; we retain a specialized reference search only as an independent algorithmic reference and, on the evaluated corpus, an off-the-shelf MIP solver outperforms it.
-
-\subsection{Validation oracles and relaxations}
-
-We use a compact MIP and brute-force enumeration as independent validation oracles. For one pair $(i,j)$, the convex hull of $x_{ij}=|z_i-z_j|$ is described by
-\begin{equation}
-\begin{aligned}
-  x_{ij} &\geq z_i-z_j, & x_{ij} &\geq z_j-z_i,\\
-  x_{ij} &\leq z_i+z_j, & x_{ij} &\leq 2-z_i-z_j.
-\end{aligned}
-  \label{eq:xor}
-\end{equation}
-The implementation uses an equivalent one-hot assignment model whose MIP retains only the two lower inequalities in~\eqref{eq:xor} and declares $x_{ij}$ binary; for positive-weight interacting pairs, minimization sets $x_{ij}$ to its exact XOR value. SciPy/HiGHS solves this MIP, while exhaustive enumeration through 16 qubits supplies a second oracle. Neither oracle contributes bounds to the anytime results. The basic reference LP (A0) uses one-hot assignment variables and cut variables only for interacting pairs, retains exact balance and the two lower XOR inequalities from~\eqref{eq:xor}, and relaxes all variables to $[0,1]$; because the weights are nonnegative, this is a valid but weak lower relaxation.
-
-\subsection{Exact balanced \texorpdfstring{$K=2$}{K=2} reference problem}
-
-The specialized reference implementation uses the $K=2$ exact-balanced special case. All legacy reference circuits have even $n$; the reference requires $n/2$ qubits per fragment and fixes $z_0=0$ to remove label symmetry:
-\begin{equation}
-  \min_{z \in \{0,1\}^n} \sum_{i<j} w_{ij}\,|z_i - z_j|
-  \quad \text{s.t.} \quad \textstyle\sum_i z_i = n/2,\; z_0 = 0.
-  \label{eq:balanced}
-\end{equation}
-Every feasible bisection cuts exactly $(n/2)^2$ pairs in the complete-pair representation, $\sum_{i<j}x_{ij}=n^2/4$, the special case of~\eqref{eq:kway-cardinality} used by the strengthened relaxation of Appendix~\ref{app:poly}.
-
-\subsection{Reference branch and bound and its safe boundary}
-
-The reference optimizer maintains open nodes in nondecreasing order of their LP bounds, expands the best-bound node, fathoms integral nodes after updating the incumbent whenever it improves $\UB$, and otherwise branches on the most fractional unfixed label. Child LPs reuse the root cut pool of Appendix~\ref{app:poly}; any child whose lower bound is at least $\UB$ is pruned. After all LP solves associated with an expansion complete, the algorithm reaches a safe boundary and computes
-\begin{equation}
-  \LB = \min\!\left(\UB,\; \min_{N \in \mathcal{N}_{\mathrm{open}}} \LB_N\right),
-  \label{eq:global-lb}
-\end{equation}
-with $\min_{N\in\emptyset}\LB_N=+\infty$, so that $\LB=\UB$ when the frontier is empty. The additive log-domain gap and multiplicative overhead factor are $\gap=\UB-\LB$ and $F=\exp(\gap)$.
-
-\begin{proposition}[Reference safe-boundary validity, exact arithmetic]\label{prop:safe-boundary}
-In exact arithmetic, every reference-search safe stopping boundary satisfies $\LB\leq\OPT\leq\UB$.
-\end{proposition}
-\begin{proof}
-Feasibility of the incumbent gives $\OPT\leq\UB$. Every unexplored feasible solution belongs to a frontier subtree whose LP value lower-bounds all integral completions in that subtree. Equation~\eqref{eq:global-lb} therefore gives $\LB\leq\OPT$.
-\end{proof}
-
-Experimental deadlines are soft: the reference optimizer stops only at a safe boundary, and we report the actual boundary time. Together with Proposition~\ref{prop:gap}, Proposition~\ref{prop:safe-boundary} supplies the exact-arithmetic premise for the anytime resource bound $\Gamma_{\mathrm{inc}}/\Gamma^*\le\exp(\UB-\LB)$; in practice every reported bound uses floating-point HiGHS or SCIP output and is a solver-tolerance quantity (Sec.~\ref{sec:num-semantics}). Figure~\ref{alg:certicut} states the full anytime search. Two greedy incumbents seed the search: H0 assigns vertices by descending weighted-degree greedy insertion with first-improving single swaps, while H2 adds a spectral (Fiedler) initialization and best-improving Kernighan--Lin swaps; neither establishes a lower bound.
-
-\begin{figure*}[t]
-\centering
-\fbox{\begin{minipage}{0.92\textwidth}
-\footnotesize
-Algorithm: Reference best-bound search\medskip\\
-\textbf{Input:} QPD-weighted interaction graph $G$, capacity $q_{\max} = n/2$, soft deadline $T$.\smallskip\\
-\textbf{Step 1.} Compute initial feasible partition and upper bound: $(P_{\mathrm{inc}}, \UB) \leftarrow \textsc{H2}(G)$.\smallskip\\
-\textbf{Step 2.} Solve and strengthen root LP via separation: $(\LB_0, \mathcal{C}) \leftarrow \textsc{B2S\text{-}Root}(G)$. Fix cut pool~$\mathcal{C}$.\smallskip\\
-\textbf{Step 3.} Initialize search frontier $\mathcal{N}_{\mathrm{open}}$ with the root node.\smallskip\\
-\textbf{Step 4.} While $\mathcal{N}_{\mathrm{open}} \neq \emptyset$ and elapsed time $< T$:
-\begin{itemize}\setlength{\itemsep}{0pt}
-  \item Select the open node $N^*$ of least lower bound $\LB_{N^*}$.
-  \item If $N^*$ is integral, update the incumbent when it improves $\UB$, then fathom $N^*$.
-  \item Otherwise, branch on the most fractional unfixed qubit; solve child LPs using $\mathcal{C}$; prune children with $\LB_N\geq\UB$.
-\end{itemize}\smallskip
-\textbf{Step 5.} At each safe boundary, compute the global lower bound~\eqref{eq:global-lb} and emit a bound report.\smallskip\\
-\textbf{Output:} Best partition $P_{\mathrm{inc}}$ and bound report $(\LB, \UB, F = \exp(\UB - \LB))$.
-\end{minipage}}
-\caption{Reference best-bound search for exact-balanced $K\!=\!2$ partitioning.}
-\label{alg:certicut}
-\end{figure*}
-
-\subsection{Mature MIP is the strongest evaluated backend}
-
-Three SCIP variants differ in formulation strengthening: G0 is the sparse basic model (cut variables only for interacting edges and the two lower XOR inequalities, no cardinality); G1 augments G0 with complete-pair cut variables, the full XOR hull, and the cardinality identity $\sum x_{ij}=(n/2)^2$; and G2 further adds the full triangle/metric inequalities~\eqref{eq:tri1}--\eqref{eq:tri4}. Table~\ref{tab:e7-backends} reports all 200 heterogeneous-QPD instances at each independent checkpoint. SCIP~G0 is the strongest practical backend among the evaluated methods, reaching solver-tolerance closure on 199/200 instances at 2~s and all 200 by 10~s; the specialized reference implementation closes 160/200, 184/200, and 199/200 at 2, 10, and 60~s. At 60~s the reference matches the G0 incumbent on 199/200 records, its single open case being a dense-shuffled $n=40$ instance with $F=6.1262$. Statically adding cardinality or full triangles to SCIP does not improve its end-to-end performance on this corpus. These results do not support a specialized-solver performance advantage; they show that the log-domain model-factor semantics can be instantiated by either the reference implementation or a mature MIP solver. All methods run single-threaded and, at each independent wall-clock checkpoint, emit common $\UB$, $\LB$, and $F=\exp(\UB-\LB)$ fields, which are solver-tolerance quantities.
-
-\begin{table}[tbp]
-\centering
-\caption{Heterogeneous-QPD backend comparison. Entries report counts with $F\leq1.01$, the reporting threshold; on this corpus this set coincides with the runs meeting the declared solver-tolerance objective-gap closure criterion ($10^{-9}$). All factors and closures are solver-tolerance quantities.}
-\label{tab:e7-backends}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-\textbf{Method} & \textbf{2 s} & \textbf{10 s} & \textbf{60 s} & \textbf{60 s UB match G0}\\
-\midrule
-Reference & 160/200 & 184/200 & 199/200 & 199/200\\
-\textbf{SCIP G0} & \textbf{199/200} & \textbf{200/200} & \textbf{200/200} & reference\\
-SCIP G1 & 111/200 & 186/200 & 196/200 & 198/200\\
-SCIP G2 & 108/200 & 158/200 & 183/200 & 189/200\\
-\bottomrule
-\end{tabular*}
-}
-\end{table}
-
-\section{Polyhedral formulations and negative ablations}
-\label{app:poly}
-
-This appendix records the $K=2$ polyhedral strengthenings and the negative ablations that motivated the sparse production formulation of Sec.~\ref{sec:opt}. They are supporting context, not additional research claims.
-
-\subsection{Balanced-cut cardinality and metric inequalities}
-
-The B2S reference lifts A0 to the complete pair space, imposes the full XOR hull~\eqref{eq:xor}, and adds two families of valid constraints. Balanced-cut cardinality: the identity $\sum_{i<j}x_{ij}=n^2/4$ from~\eqref{eq:balanced} fixes the total cut mass. Metric inequalities: for each triple $(i,j,k)$, the cut polytope satisfies~\cite{deza1997}
-\begin{align}
-  x_{ij} - x_{ik} - x_{jk} &\leq 0, \label{eq:tri1}\\
-  x_{ik} - x_{ij} - x_{jk} &\leq 0, \label{eq:tri2}\\
-  x_{jk} - x_{ij} - x_{ik} &\leq 0, \label{eq:tri3}\\
-  x_{ij} + x_{ik} + x_{jk} &\leq 2. \label{eq:tri4}
-\end{align}
-Inequalities~\eqref{eq:tri1}--\eqref{eq:tri3} are valid facets of the multiway-cut polytope for arbitrary $K$, whereas~\eqref{eq:tri4} is specific to the $K=2$ cut polytope and is imposed only in the $K=2$ formulations: for $K\ge3$, three qubits may occupy three distinct fragments, making $x_{ij}+x_{ik}+x_{jk}=3$ feasible. B2S solves the root LP, separates violated inequalities until none remain or the separation budget is exhausted, and reuses the resulting pool throughout the tree with no node-level separation. Let CP0 denote the complete-pair LP relaxation carrying the full pairwise XOR hull~\eqref{eq:xor} but neither the balanced-cardinality identity nor the metric inequalities~\eqref{eq:tri1}--\eqref{eq:tri4}.
-
-\begin{proposition}[Objective-bound redundancy without cardinality]\label{prop:redundancy}
-For nonnegative weights, adding~\eqref{eq:tri1}--\eqref{eq:tri4} to the complete-pair baseline CP0 does not change its optimal value. This is an objective statement, not a claim that the metric inequalities leave the CP0 polyhedron unchanged.
-\end{proposition}
-\begin{proof}
-Take an optimal CP0 solution and retain its label vector $z$. Set $x_{ij}=|z_i-z_j|$ for every pair. This extension satisfies the pairwise XOR hull and all metric inequalities because absolute distance on the line is a metric and, for $z_i\in[0,1]$, $|z_i-z_j|+|z_i-z_k|+|z_j-z_k|\leq2$. For fixed $z$, these are the smallest feasible pair values; nonnegative weights therefore ensure that the objective does not increase, so the metric-augmented optimum is no larger than the CP0 optimum. The reverse inequality follows because constraints were added.
-\end{proof}
-
-\begin{proposition}[Relaxation validity]\label{prop:relax-valid}
-The B2S LP optimum is a valid lower bound on the $K=2$ reference $\OPT$.
-\end{proposition}
-\begin{proof}
-For binary labels, $x_{ij}=|z_i-z_j|$ satisfies~\eqref{eq:xor}. A balanced partition cuts $|F_0||F_1|=n^2/4$ complete-graph pairs, and each label triple satisfies~\eqref{eq:tri1}--\eqref{eq:tri4}. Hence every feasible integral bisection remains feasible in the relaxation, whose minimum cannot exceed $\OPT$.
-\end{proof}
-
-\begin{proposition}[Trivial sparse root relaxation]\label{prop:trivial-root}
-For exact capacities $L_k=U_k=n_k$, the LP relaxation of the sparse edge-only formulation~\eqref{eq:kway} has objective zero.
-\end{proposition}
-\begin{proof}
-Set $a_{ik}=n_k/n$ and $y_{ek}=n_k/n$ for every qubit $i$, edge $e$, and fragment $k$, then set $z_e=0$. Assignment and capacity equalities hold since $\sum_kn_k=n$. The upper AND inequalities hold at equality; the lower inequality holds because $n_k/n\geq2n_k/n-1$. Finally $z_e+\sum_ky_{ek}=1$. Thus this is LP feasible with zero nonnegative objective.
-\end{proof}
-
-\subsection{Negative ablations}
-
-Motivated by Proposition~\ref{prop:trivial-root}, we tested an all-pair extension of~\eqref{eq:kway} that imposes~\eqref{eq:kway-cardinality} with auxiliary nonedge variables and complete-metric triangles. This is a negative ablation, not a proposed production formulation: for $K>2$, materializing all pair variables and triangle constraints expands the representation to $\Theta(n^2)$ pairs and $\Theta(n^3)$ triples, increasing LP construction, memory traffic, and reoptimization cost at every node, while adding only the multiway-cut-valid triangles~\eqref{eq:tri1}--\eqref{eq:tri3}. On a 36-record $n\in\{20,32\}$ ablation at 5~s, the base formulation closes 31 records, symmetry-only closes 29, and the cardinality or cardinality-plus-metric variants close 6 each. Production runs therefore use SCIP's sparse assignment/locality formulation with only the valid equal-capacity anchor.
-
-Table~\ref{tab:synergy} decomposes the root relaxation on 24 matched complete-pair instances: cardinality (C) and metric (T) inequalities become jointly effective only when combined (12/24 roots closed under CT versus 0/24 under CP0, C, or T alone), consistent with Proposition~\ref{prop:redundancy}. Table~\ref{tab:ablation} confirms B2S reference-search closure under a 100-node budget; it does not establish a production advantage over SCIP. Table~\ref{tab:n40} breaks down the largest legacy CNOT-only reference size ($n=40$) by graph family.
-
-\begin{table}[tbp]
-\centering
-\caption{Root LP gap and time across cut-pool combinations ($n=24$, legacy CNOT instances). The full formulation (CP0 + C + T) closes the gap on 12/24 instances at root.}
-\label{tab:synergy}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
-\toprule
-\textbf{Formulation} & \textbf{Closed} & \textbf{Med. gap} & \textbf{Max gap} & \textbf{Mean time}\\
-\midrule
-A0 & 0/24 & 26.2935 & 52.4468 & 0.0215 s\\
-CP0 & 0/24 & 26.2935 & 52.4468 & 0.2882 s\\
-CP0 + C & 0/24 & 26.2935 & 52.4468 & 0.3429 s\\
-CP0 + T & 0/24 & 26.2935 & 52.4468 & 0.2832 s\\
-CP0 + C + T & 12/24 & 0.2848 & 3.8761 & 2.3222 s\\
-\bottomrule
-\end{tabular*}
-}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{Controlled ablation on 90 synthetic balanced instances under a 100-node budget. ``Closed'' means solver-tolerance gap at most $10^{-9}$. ``Node-lim.'' is a non-exclusive count.}
-\label{tab:ablation}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
-\toprule
-\textbf{Config.} & \textbf{Closed} & \textbf{Node-lim.} & \textbf{Nodes} & \textbf{Root/Tree (s)}\\
-\midrule
-A0 + H0   & 41/90 & 56 & 100 & 0.000 / 2.059\\
-A0 + H2            & 41/90 & 52 & 100 & 0.000 / 2.072\\
-B2S + H0       & 90/90 &  0 &   1 & 0.260 / 0.060\\
-B2S + H2       & 90/90 &  0 &   1 & 0.256 / 0.063\\
-\bottomrule
-\end{tabular*}
-}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{Family-level performance breakdown at $n = 40$ for the legacy CNOT-only reference. Each family contains ten seeded instances.}
-\label{tab:n40}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
-\toprule
-\textbf{Family} & \textbf{Closed} & \textbf{Med. time (s)} & \textbf{p90 time (s)}\\
-\midrule
-Community        & 10/10 &  0.809 &  1.186\\
-Nearest-neighbor & 10/10 &  1.646 &  1.764\\
-QAOA ring        & 10/10 &  5.367 &  6.173\\
-Noisy-community  &  9/10 &  2.419 & 18.188\\
-Random           & 10/10 & 18.344 & 41.224\\
-Dense            & 10/10 & 24.070 & 52.669\\
-Weighted-random  &  8/10 & 37.215 & 60.067\\
-\bottomrule
-\end{tabular*}
-}
-\end{table}
 \FloatBarrier
+\begin{appendices}
+\renewcommand{\theHequation}{app.\thesection.\arabic{equation}}
+\renewcommand{\theHfigure}{app.\thesection.\arabic{figure}}
+\renewcommand{\theHtable}{app.\thesection.\arabic{table}}
 
-\section{Gate-dependent costs versus cut count}
+\section{Gate-dependent QPD costs versus unweighted cut count}
 \label{app:countqpd}
 
-\subsection{Controlled and algorithm-derived examples}
-\label{sec:results-count}
-
-Unweighted cut count can rank feasible plans incorrectly. Two iSWAP cuts have modeled overhead $49^2=2{,}401$, whereas three CNOT cuts cost $9^3=729$; the three-cut plan is cheaper. Likewise, two CS cuts cost $(3+2\sqrt{2})^2\approx33.97$, compared with $81$ for two CNOT cuts. Equation~\eqref{eq:weight} preserves these gate-dependent distinctions.
-
-We test this distinction under controlled heterogeneity on 120 deterministic circuits (five families, $n\in\{12,14,16\}$) using validated Qiskit costs for CX, CZ, iSWAP, and three nonzero $RZZ$ angles, with no unit-overhead operation. To avoid tie-breaking artifacts, we compare $\min_{P:\,c(P)=c^*}J(P)$, the best QPD objective among all minimum-cut partitions, with $\min_PJ(P)$; both values are obtained by exhaustive enumeration. This stronger regret is strict in $16/120$ cases ($13.3\%$), with conditional factor median $5.30$, 90th percentile $27.47$, and maximum $181.11$ . Every strict reversal requires more cuts under a QPD-optimal plan (median count increase one, maximum three). Across the 16 reversals, QPD-optimal plans cut 28 fewer iSWAP gates while accepting 47 additional lower-overhead gates.
-
-We then test whether this mechanism occurs without constructed gate palettes. The algorithm-derived study uses six MQT~Bench families~\cite{mqtbench}, six even sizes, the eligibility criterion, and the decision rule before inspecting outcomes; it selectively expands only operations with arity above two, preserves numeric one- and two-qubit semantic operations, never transpiles to a target basis, and queries every retained two-qubit occurrence via \texttt{QPDBasis.from\_instruction}. The count objective $c(P)$ and QPD objective $J(P)$ define the set-level regret
+Unweighted cut count can misrank feasible placements on a fixed representation: cutting two $\mathrm{iSWAP}$ gates costs $49^2=2{,}401$, whereas cutting three $\mathrm{CX}$ gates costs $9^3=729$; similarly, two $\mathrm{CS}$ cuts cost $(3+2\sqrt{2})^2\approx33.97$ versus $81$ for two $\mathrm{CX}$ cuts. To quantify this divergence without tie-breaking artifacts, we compare the best QPD objective among minimum-cut partitions against the unconstrained QPD optimum:
 \begin{equation}
-  \Delta_{\mathrm{E6}} =
-  \min_{P:\,c(P)=c^*} J(P) - \min_P J(P),
+  \Delta_{\mathrm{cnt}} = \min_{P:\,c(P)=c^*} J(P) - \min_P J(P),
   \qquad c^* = \min_P c(P),
-  \label{eq:e6-regret}
+  \label{eq:count-regret}
 \end{equation}
-and a strict reversal requires $\Delta_{\mathrm{E6}}>10^{-10}$. Fixing qubit zero removes complementary-label symmetry, leaving $\binom{n-1}{n/2-1}$ balanced partitions, all of which are exhaustively evaluated (from 10 at $n=6$ through $6{,}435$ at $n=16$). All 36 circuits are eligible: none has an unsupported or unit-overhead two-qubit operation, and each has at least two positive QPD-cost classes. Exhaustive optimal-set enumeration finds six strict reversals: four among six Draper QFT adders and two among six exact-QPE circuits (Table~\ref{tab:e6-summary}). HHL, inexact QPE, QFT, and entangled QFT supply 24 negative results despite heterogeneous costs. Thus heterogeneity is necessary for the observed mechanism but is not sufficient to change the optimum.
+evaluated exhaustively over balanced bipartitions ($\Delta_{\mathrm{cnt}}>10^{-10}$).
 
-\begin{table}[tbp]
-\centering
-\caption{Algorithm-derived MQT~Bench audit. ``Max factor'' is descriptive over six fixed sizes per family, not a population estimate.}
-\label{tab:e6-summary}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+On 120 controlled heterogeneous circuits ($n\in\{12,14,16\}$, mixing $\mathrm{CX}$, $\mathrm{CZ}$, $\mathrm{iSWAP}$, and three $R_{ZZ}$ angles), $\Delta_{\mathrm{cnt}}$ is strictly positive in 16/120 cases (13.3\%; conditional overhead-factor median $5.30$, maximum $181.11$), with every reversal trading more total cuts for fewer high-cost $\mathrm{iSWAP}$ cuts. On 36 algorithm-derived MQT~Bench circuits across six families ($n\in\{6,8,10,12,14,16\}$, expanding only operations of arity $>2$ without basis transpilation), exhaustive enumeration finds six strict reversals: four among six Draper QFT adders and two among six exact-QPE circuits (Table~\ref{tab:count-summary}).
+
+\begin{table}[htb]
+\caption{Algorithm-derived MQT~Bench count-versus-QPD comparison across six even sizes ($n\in\{6,8,10,12,14,16\}$, balanced bipartition).}\label{tab:count-summary}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 \textbf{Family} & \textbf{Eligible} & \textbf{Reversals} & \textbf{Max factor}\\
 \midrule
 Draper QFT adder & 6/6 & 4/6 & $1.04\times10^6$\\
-HHL & 6/6 & 0/6 & $1$\\
 Exact QPE & 6/6 & 2/6 & $4.03$\\
-Inexact QPE & 6/6 & 0/6 & $1$\\
-QFT & 6/6 & 0/6 & $1$\\
-Entangled QFT & 6/6 & 0/6 & $1$\\
-\bottomrule
+HHL, Inexact QPE, QFT, Entangled QFT & 24/24 & 0/24 & $1$\\
+\botrule
 \end{tabular*}
-}
 \end{table}
 
-The largest observed witness is the Draper QFT adder at $n=16$: the best count-optimal plan has 36 cuts and $J=37.968133$, whereas the QPD-optimal plan has 42 cuts and $J=24.111328$, yielding a factor $1.042\times10^6$. The QPD plan avoids expensive $CP(\pi/2)$ and $CP(\pi)$ crossings by accepting more small-angle controlled phases (Table~\ref{tab:e6-draper}). Direct occurrence-level sums and independently aggregated pair weights agree within $10^{-10}$ for both plans in every reversal record. Figure~\ref{fig:draper-topology} makes the same Draper $n=16$ witness geometric: node colors encode the two fragments, while edge darkness encodes independent-QPD log weight; the count-optimal map severs fewer interactions but retains several high-$\rho$ controlled phases across the cut, whereas the QPD-optimal map accepts six additional crossings yet eliminates most expensive phase crossings. This is existence evidence on algorithm-derived benchmark circuits, not a prevalence estimate over workloads or a hardware-routing result.
-
-\begin{figure}[tbp]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig_draper_n16_topology.pdf}
-  \caption{Draper QFT-adder interaction topology at $n=16$ under exact balanced bipartition. Left: count-optimal placement ($c^*=36$, $J\approx37.97$). Right: independent-QPD-optimal placement ($c=42$, $J\approx24.11$). Darker cut edges carry larger $\log\rho$; the QPD plan trades cut count for avoidance of high-overhead controlled phases.}
+  \includegraphics[width=\textwidth]{fig_draper_n16_topology.pdf}
+  \caption{Draper QFT-adder bipartite cut topology at $n=16$ under exact balanced bipartition (Fragment~0 on left arc, Fragment~1 on right arc, uncut intra-fragment interactions curved in light gray). (a)~Count-optimal placement ($c^*=36$, $J\approx37.97$). (b)~Independent-QPD-optimal placement ($c=42$, $J\approx24.11$, factor $1.04\times10^6$ lower $\Gamma$). Red, blue, and gray chords across the cut indicate $|\theta|\ge\pi/2$, $|\theta|=\pi/4$, and $|\theta|\le\pi/8$ controlled-phase crossings; the QPD plan accepts six extra small-angle crossings to eliminate heavy $|\theta|\ge\pi/4$ cuts.}
   \label{fig:draper-topology}
 \end{figure}
 
-\begin{table}[tbp]
-\centering
-\caption{Grouped nonzero-delta gate-class accounting for the Draper $n=16$ witness. The groups sum to $+6$ cuts and $J_{\rm QPD}^*-J_{\rm count}^*=-13.856805$; full per-angle accounting is in the reproducibility artifact.}
-\label{tab:e6-draper}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+The largest divergence occurs on the Draper QFT adder at $n=16$ (Fig.~\ref{fig:draper-topology} and Table~\ref{tab:draper-accounting}): the best count-optimal placement cuts 36 gates at $J=37.968133$, whereas the QPD-optimal placement cuts 42 gates at $J=24.111328$ (overhead factor $1.042\times10^6$), achieving a net reduction in expensive $|\theta|\ge\pi/4$ crossings ($-2$ across $\pm\pi/4$, $-4$ at $\pi/2$, and $-4$ at $\pi$) by accepting 16 additional small-angle controlled phases ($|\theta|\le\pi/8$).
+
+\begin{table}[t]
+\caption{Nonzero-delta controlled-phase accounting for the Draper $n=16$ adder ($+6$ cuts, $J_{\rm QPD}^*-J_{\rm count}^*=-13.856805$).}\label{tab:draper-accounting}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-\textbf{CP angle class} & \textbf{Count} & \textbf{QPD} & $\boldsymbol{\Delta c}$\\
+\textbf{CP angle class} & \textbf{Count-opt.} & \textbf{QPD-opt.} & $\boldsymbol{\Delta c}$\\
 \midrule
-$-\pi/64$ through $-\pi/4$ & 5 & 13 & $+8$\\
+$-\pi/64$ through $-\pi/8$ & 4 & 11 & $+7$\\
+$-\pi/4$ & 1 & 2 & $+1$\\
 $\pi/64$ through $\pi/16$ & 6 & 15 & $+9$\\
 $\pi/4$ & 5 & 2 & $-3$\\
 $\pi/2$ & 6 & 2 & $-4$\\
 $\pi$ & 6 & 2 & $-4$\\
 \midrule
 Total & 28 & 34 & $+6$\\
-\bottomrule
+\botrule
 \end{tabular*}
-}
 \end{table}
 
-\section{Extreme Grover representation cases}
+\FloatBarrier
+\section{Extreme Grover cases and relative-tolerance verification}
 \label{app:grover}
 
-Five Grover records have positive set-level regret at the stated solver tolerances under the two representations. These cases also exhibit very large representation expansion and correspondingly large modeled log-overheads, so they are not used as operational examples in the main text. The exact $n=10$, $K=2$ case has $\Delta_{\mathrm{CX}\to\mathrm{native}}=448.23$ and $\Delta_{\mathrm{native}\to\mathrm{CX}}=1494.11$; multiplicative factors are therefore reported in the log domain when direct exponentiation exceeds floating-point range. The largest case, at $n=16$ and $K=3$, has $\Delta_{\mathrm{CX}\to\mathrm{native}}=9984.19$ ($\log_{10}R=4336.1$), with $234{,}300$ and $395{,}044$ two-qubit gate occurrences in the CX-normalized and native representations, respectively. The corresponding optimum log-objectives are $J_a^*=240244.5$ and $J_b^*=394375.4$, while $\|\delta\|_1=371287.2$. The regret is therefore about $2.7\%$ of the total interaction-weight perturbation. We report $\log_{10}R=\Delta/\ln 10$ directly for these cases to avoid numerical overflow. The $n=16$, $K=2$ Grover record is also present and has $R=1$ under the set-level comparison.
+Five benchmark Grover instances exhibit positive set-level regret at large, non-executable overhead scales. All six medium-tier Grover pairs ($n\in\{12,14,16\}$, $K\in\{2,3\}$) pass independent Qiskit Aer Haar-random statevector verification (two deterministic random states per size) with phase-aligned $\ell_2$ discrepancy $\le9.77\times10^{-13}$ at $n=12$, $\le3.03\times10^{-12}$ at $n=14$, and $\le3.83\times10^{-12}$ at $n=16$. The exhaustive $n=10,K=2$ instance has $\Delta_{\mathrm{CX}\to\mathrm{native}}=448.23$ and $\Delta_{\mathrm{native}\to\mathrm{CX}}=1494.11$. The largest instance, at $n=16,K=3$, contains $234{,}300$ CX-normalized and $395{,}044$ native two-qubit occurrences with $J_{\mathrm{CX}}^*=240{,}244.5$, $J_{\mathrm{native}}^*=394{,}375.4$, and $\Delta_{\mathrm{CX}\to\mathrm{native}}=9984.19$ ($\log_{10}R=4336.1$), while $n=16,K=2$ retains a shared optimum ($R=1$). Here the native branch carries more raw two-qubit gates than the CX branch because \texttt{optimization\_level=1} performs CX-basis simplifications across multi-controlled Toffoli chains that raw recursive decomposition omits; applying symmetric adjacent \texttt{InverseCancellation([CXGate()])} and single-qubit optimization to native Grover leaves $(6,2)$ (440 vs.\ 456 two-qubit gates) and $(10,2)$ (13,022 vs.\ 8,874 gates) unchanged, whereas applying the identical two-qubit \texttt{ConsolidateBlocks} pass to both branches (Table~\ref{tab:block-results}) still leaves $(10,2)$ in Regime~III ($\Delta=1300.44$ and $889.05$).
 
-\section{Additional optimization scaling results}
-\label{app:scaling}
+Because an absolute Stage-2 optimality tolerance $\tau_{\mathrm{opt}}=10^{-9}$ corresponds to relative accuracy $\sim4\times10^{-15}$ at $J^*\approx2.4\times10^5$, we re-verified all six medium-tier Grover instances ($n\in\{12,14,16\}$, $K\in\{2,3\}$) using the scale-adapted relative tolerance $\tau_{\mathrm{opt}}=\max(10^{-8},10^{-11}|J^*|)$ (reaching $\tau=2.40\times10^{-6}$ and $3.94\times10^{-6}$ at $n=16,K=3$). Every Stage-2 SCIP solve terminated with \texttt{optimal} status and reproduced all twelve directional log-regrets within $10^{-5}$ (including $9984.1885$ and $1248.0236$ at $(16,3)$ and $0.0$ at $(14,2)$ and $(16,2)$).
 
-\subsection{Capacitated \texorpdfstring{$K$}{K}-way heterogeneous scaling}
-\label{app:scaling-detail}
-
-\begin{table*}[t]
-\centering
-\caption{Capacitated $K$-way heterogeneous-QPD scaling, three fixed seeds per cell and a 10-s SCIP limit. ``Closed'' means solver-tolerance closure. Open records retain finite factors, including $10^{43.48}$ at random-matching $n=60,K=4$; this fixed matrix is not a workload-prevalence estimate.}
-\label{tab:e9-kway}
-\tabfitstar{%
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
-\toprule
-\textbf{Family} & \textbf{Closed} & \textbf{All-seed closure frontier} & \textbf{Boundary}\\
-\midrule
-Random matching & 24/48 & $K=2,n=60;\,K=4,n=20$ & $K\geq3,n\geq40$\\
-Community matching & 37/48 & $K=3,n=60;\,K=4,n=40$ & $K=5,n\geq32$\\
-Weighted repeat & 40/48 & $K=3,n=60;\,K=4,n=40$ & $K\geq4,n=60$\\
-\midrule
-Total & 101/144 & $n=60,K=3$ & family/seed dependent\\
-\bottomrule
-\end{tabular*}
-}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Matched-objective baseline results. Regret statistics use 101 solver-tolerance-closed records only. A method matches on a record when $|\log_{10}R|\le10^{-10}$. KaHIP time includes an unbounded native call and is not budget matched ($\dagger$).}
-\label{tab:e9-heuristic}
-\tabfitstar{%
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-\textbf{Method} & \textbf{Feasible} & \textbf{Match / closed} & \textbf{Med. $\Delta J$} & \textbf{Med. $\log_{10}R$} & \textbf{p90 $\log_{10}R$} & \textbf{Med. time}\\
-\midrule
-Greedy swap & 144/144 & 23/101 & 3.33 & 1.45 & 10.52 & 0.100 s\\
-Count-KL & 144/144 & 23/101 & 3.59 & 1.56 & 5.01 & 0.100 s\\
-KL-QPD & 144/144 & 68/101 & 0.00 & 0.00 & 2.94 & 0.100 s\\
-KaHIP+repair & 144/144 & 51/101 & 0.00 & 0.00 & 1.47 & 5.89 s$^\dagger$\\
-\bottomrule
-\end{tabular*}
-}
-\end{table*}
-
-We evaluate the core formulation~\eqref{eq:kway} beyond bisection on a heterogeneous-QPD benchmark of 144 runs (three fixed seeds per family--size--$K$ cell, $n\le60$, $K\le5$, 10-s SCIP limit). Table~\ref{tab:e9-kway} and Fig.~\ref{fig:e9-scaling}(a) summarize all runs, including open cases. SCIP reaches solver-tolerance closure on $101/144$ runs. The boundary is strongly graph- and seed-dependent: community matching and weighted repeat close all three seeds through $(K,n)=(3,60)$ and $(4,40)$, whereas random matching is the hard family---all three $K=2,n=60$ runs close, but every $K\geq3,n\geq40$ run remains open.
-
-Open cases can have very weak multiplicative bounds at the 10-s deadline. For random matching, the median open factor is $10^{15.47}$ at $n=32,K=5$ and $10^{43.48}$ at $n=60,K=4$. We use these runs only to characterize the computational boundary of this supporting benchmark. A 24-cell seed-0 sensitivity rerun at \texttt{numerics/feastol}$=10^{-9}$ preserves every closed/open classification from the original \texttt{feastol}$=10^{-6}$ runs and reproduces the jointly closed objectives at the recorded precision. Figure~\ref{fig:e9-scaling}(b) shows the corresponding fragment-width/overhead tradeoff: larger $K$ reduces maximum fragment width while generally introducing more independent-QPD boundaries.
-
-We further confirm that cut count is a poor proxy for sampling overhead at the placement level using matched-objective heuristics that solve the same fixed independent gate-QPD, exact-capacity $K$-way problem: greedy swap, a count-weighted pairwise Kernighan--Lin (KL) adaptation, QPD-weighted KL, and KaHIP-QPD with exact-capacity repair~\cite{kernighanlin1970,kahip}. One canonical evaluator recomputes $J$, fragment sizes, and cut occurrences for every method, and also re-evaluates each reported SCIP incumbent after decoding it to a discrete partition. On the 101 solver-tolerance-closed records (Table~\ref{tab:e9-heuristic}), KL-QPD matches the SCIP objective on 68 records with median $\log_{10}R=0$ and p90 $2.94$, whereas count-weighted KL matches only 23 with median $\log_{10}R=1.56$; the two differ only in objective semantics within one heuristic family, isolating the effect of optimizing overhead rather than count. All 144 partitions from every matched method satisfy exact capacities. We also apply the same native independent-QPD model to 36 algorithm-derived MQT~Bench circuits: SCIP closes 15 within 10~s, KL-QPD matches all 15 solver-tolerance-closed objectives, and the six Draper-adder records form the largest structured positive subset. Three VQE candidates are retained as explicit ingestion failures because their native two-qubit operations lack a Qiskit QPD basis. Thus the heuristic finding is not solely a synthetic-graph artifact.
-
-\begin{figure*}[t]
-  \centering
-  \begin{minipage}[t]{0.48\textwidth}
-    \centering
-    \textbf{(a)}\\[-1mm]
-    \includegraphics[width=\linewidth]{fig_e9_closure_heatmap.pdf}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.48\textwidth}
-    \centering
-    \textbf{(b)}\\[-1mm]
-    \includegraphics[width=\linewidth]{fig_e9_width_overhead_pareto.pdf}
-  \end{minipage}
-  \caption{Supporting $K$-way scaling views. (a) Solver-tolerance closure counts under a 10-s SCIP limit; each heatmap cell reports closed runs out of three fixed seeds. (b) Width--overhead tradeoff restricted to cells closed for all three seeds; marker and fill conventions distinguish $K$ and graph family. These plots summarize the supporting scaling study and are not used in the representation-sensitivity claims.}
-  \label{fig:e9-scaling}
-\end{figure*}
-
-\section{Resource-model sensitivity and finite-shot tests}
+\section{Resource-model sensitivity and statevector accounting check}
 \label{app:scope}
 
-\subsection{Sensitivity to the quasiprobability resource model}
-\label{sec:results-joint}
+Changing the QPD resource model itself can alter optimal placements. Under a restricted library of pairwise-disjoint same-layer gate groups, a controlled six-qubit instance makes the independent-QPD-optimal placement $1.90496\times$ more expensive than the restricted-joint optimum when both are scored under the parallel-joint cost~\cite{schmitt2025,ufrecht2024}.
 
-We also test dependence on the resource model itself. Under a restricted library of pairwise-disjoint same-layer gate groups, a controlled six-qubit instance makes the independent-QPD-optimal placement $1.90496\times$ more expensive than the restricted-joint optimum when both are evaluated with the restricted parallel-joint cost. This establishes an existence example in which changing the decomposition model changes the preferred placement. General joint-QPD-aware partitioning, wire cuts, and hybrid gate/wire models remain outside the primary model studied here~\cite{schmitt2025,ufrecht2024,brenner2025}.
+Independently, Table~\ref{tab:operational} reports a shot-free statevector reconstruction check confirming that graph-predicted overheads $\Gamma$ and Qiskit-reconstructed observables match exact uncut values to machine precision.
 
-\subsection{Finite-shot scope}
-\label{sec:results-shot}
-
-A final study uses equal ideal-Aer shot budgets on three $n=12$ instances. The $719.66\times$ modeled reversal reduces RMSE for both tested observables, the $3.27\times$ case gives mixed RMSE changes, and the no-reversal control is identical under shared seeds. These runs provide a limited operational check rather than a calibration of finite-shot RMSE from the independent-QPD objective; the archived records include the witness identities and bootstrap intervals.
-
-\section{Decimal interval-enclosure and reconstruction checks}
-\label{app:verified}
-
-As a numerical cross-check separate from the SCIP runs, we evaluate small CX-only log-overheads with 80-digit directed decimal rounding. With $\rho=9$ represented exactly, the resulting intervals enclose a higher-precision Decimal evaluation of the same expression. This check exercises the log-overhead reporting path; it does not verify the floating-point SCIP lower bounds.
-
-Independently, a shot-free statevector reconstruction check (Table~\ref{tab:operational}) confirms that predicted and Qiskit-derived overheads agree at machine precision, validating the cost accounting used throughout.
-
-\begin{table}[tbp]
-\centering
-\caption{Statevector reconstruction check. Predicted and Qiskit-derived overheads agree; ``Abs. error'' compares reconstructed and uncut observables.}
-\label{tab:operational}
-\tabfit{%
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{table}[h]
+\caption{Shot-free statevector reconstruction check verifying QPD overhead accounting and exact expectation recovery.}\label{tab:operational}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
-\textbf{Circuit} & \textbf{Cuts} & \textbf{Pred. $\Gamma$} & \textbf{Exec. $\Gamma$} & \textbf{Abs. error}\\
+\textbf{Circuit} & \textbf{Cuts} & \textbf{Pred.\ $\Gamma$} & \textbf{Exec.\ $\Gamma$} & \textbf{Abs.\ error}\\
 \midrule
 QAOA $n\!=\!6$, native $RZZ$ & 2 & 33.9706 & 33.9706 & $1.39\!\times\!10^{-17}$\\
 VQE $n\!=\!6$, CX             & 1 & 9       & 9       & $5.55\!\times\!10^{-17}$\\
-\bottomrule
+\botrule
 \end{tabular*}
-}
 \end{table}
 
+\FloatBarrier
+\end{appendices}
 
 % ===================================================================
 % REFERENCES
 % ===================================================================
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
 \bibliography{references}
 
 \end{document}

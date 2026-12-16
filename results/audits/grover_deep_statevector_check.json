@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "family": "grover",
+      "n": 12,
+      "source_fingerprint": "83c038533b7a32e7e46733fb69049b7ce740e908dc9ba5fd034c93b7cf99aeb9",
+      "two_qubit_count_cx": 29190,
+      "two_qubit_count_native": 45850,
+      "method": "aer_haar_statevector",
+      "state_checks": [
+        {
+          "seed": 202612,
+          "abs_overlap": 0.9999999999997609,
+          "one_minus_abs_overlap": 2.391420395042587e-13,
+          "phase_aligned_l2_error": 9.706104448417709e-13,
+          "sim_seconds": 4.541
+        },
+        {
+          "seed": 202662,
+          "abs_overlap": 0.9999999999997528,
+          "one_minus_abs_overlap": 2.4724666758402236e-13,
+          "phase_aligned_l2_error": 9.76869363916807e-13,
+          "sim_seconds": 4.643
+        }
+      ],
+      "max_phase_aligned_l2_error": 9.76869363916807e-13,
+      "passed": true
+    },
+    {
+      "family": "grover",
+      "n": 14,
+      "source_fingerprint": "281db84e2e2f19f8ac6eb92a920825293d7500e912d4aec493875af77f3dfc97",
+      "two_qubit_count_cx": 85910,
+      "two_qubit_count_native": 140722,
+      "method": "aer_haar_statevector",
+      "state_checks": [
+        {
+          "seed": 202614,
+          "abs_overlap": 0.99999999999921,
+          "one_minus_abs_overlap": 7.900347043232614e-13,
+          "phase_aligned_l2_error": 3.0285752516627204e-12,
+          "sim_seconds": 36.051
+        },
+        {
+          "seed": 202664,
+          "abs_overlap": 0.9999999999992157,
+          "one_minus_abs_overlap": 7.842615445952106e-13,
+          "phase_aligned_l2_error": 3.023659703898938e-12,
+          "sim_seconds": 35.992
+        }
+      ],
+      "max_phase_aligned_l2_error": 3.0285752516627204e-12,
+      "passed": true
+    },
+    {
+      "family": "grover",
+      "n": 16,
+      "source_fingerprint": "6235af5ad27f4253f4546c31ffe9256cc7dc87108eec9ebdb4207430a437d158",
+      "two_qubit_count_cx": 234300,
+      "two_qubit_count_native": 395044,
+      "method": "aer_haar_statevector",
+      "state_checks": [
+        {
+          "seed": 202616,
+          "abs_overlap": 0.9999999999991125,
+          "one_minus_abs_overlap": 8.875122858853501e-13,
+          "phase_aligned_l2_error": 3.820971008178715e-12,
+          "sim_seconds": 72.252
+        },
+        {
+          "seed": 202666,
+          "abs_overlap": 0.9999999999991146,
+          "one_minus_abs_overlap": 8.854028621385623e-13,
+          "phase_aligned_l2_error": 3.826795683682318e-12,
+          "sim_seconds": 72.423
+        }
+      ],
+      "max_phase_aligned_l2_error": 3.826795683682318e-12,
+      "passed": true
+    }
+  ]
+}

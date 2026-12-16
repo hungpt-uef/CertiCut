@@ -1,0 +1,4221 @@
+{
+  "protocol": "conservative global diagonal regions; J reductions refer only to detected diagonal factors; joint model bipartite with unconstrained ancillas",
+  "records": [
+    {
+      "name": "qaoa_4_native_qpd",
+      "n": 4,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 4,
+      "merged_rotations": 4,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.1972245773362196,
+        "J_b": 1.3862943611198906,
+        "argmin_a": [
+          0,
+          2
+        ],
+        "argmin_b": [
+          0,
+          2
+        ],
+        "overlap": 2,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 81.00000000000003,
+      "minimum_joint_overhead": 49.0,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "qaoa_4_native_qpd_consolidated",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_4_cx_normalized",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_4_cx_normalized_consolidated",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_6_native_qpd",
+      "n": 6,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 14,
+      "merged_rotations": 14,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.1972245773362196,
+        "J_b": 1.3862943611198906,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 81.00000000000003,
+      "minimum_joint_overhead": 49.0,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "qaoa_6_native_qpd_consolidated",
+      "n": 6,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 3,
+      "merged_rotations": 3,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_6_cx_normalized",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_6_cx_normalized_consolidated",
+      "n": 6,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 3,
+      "merged_rotations": 3,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_8_native_qpd",
+      "n": 8,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 28,
+      "merged_rotations": 28,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 13.183347464017315,
+        "J_b": 8.317766166719343,
+        "argmin_a": [
+          2,
+          10,
+          12,
+          14,
+          33
+        ],
+        "argmin_b": [
+          2,
+          10,
+          12,
+          14,
+          33
+        ],
+        "overlap": 5,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 282429536480.9991,
+      "minimum_joint_overhead": 67092480.999999896,
+      "joint_optimum_ancillas_per_side": [
+        12
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "qaoa_8_native_qpd_consolidated",
+      "n": 8,
+      "diagonal_regions": 8,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_8_cx_normalized",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qaoa_8_cx_normalized_consolidated",
+      "n": 8,
+      "diagonal_regions": 8,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_4_native_qpd",
+      "n": 4,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_4_native_qpd_consolidated",
+      "n": 4,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 3,
+      "merged_rotations": 3,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_4_cx_normalized",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_4_cx_normalized_consolidated",
+      "n": 4,
+      "diagonal_regions": 2,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 3,
+      "merged_rotations": 3,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_6_native_qpd",
+      "n": 6,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 15,
+      "merged_rotations": 15,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_6_native_qpd_consolidated",
+      "n": 6,
+      "diagonal_regions": 4,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_6_cx_normalized",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_6_cx_normalized_consolidated",
+      "n": 6,
+      "diagonal_regions": 4,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_8_native_qpd",
+      "n": 8,
+      "diagonal_regions": 7,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 28,
+      "merged_rotations": 28,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_8_native_qpd_consolidated",
+      "n": 8,
+      "diagonal_regions": 6,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 21,
+      "merged_rotations": 21,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_8_cx_normalized",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qft_8_cx_normalized_consolidated",
+      "n": 8,
+      "diagonal_regions": 6,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 21,
+      "merged_rotations": 21,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_4_native_qpd",
+      "n": 4,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 4,
+      "merged_rotations": 4,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_4_native_qpd_consolidated",
+      "n": 4,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 1,
+      "merged_rotations": 1,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_4_cx_normalized",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_4_cx_normalized_consolidated",
+      "n": 4,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 1,
+      "merged_rotations": 1,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_6_native_qpd",
+      "n": 6,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 14,
+      "merged_rotations": 14,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_6_native_qpd_consolidated",
+      "n": 6,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_6_cx_normalized",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_6_cx_normalized_consolidated",
+      "n": 6,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_8_native_qpd",
+      "n": 8,
+      "diagonal_regions": 7,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 28,
+      "merged_rotations": 28,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_8_native_qpd_consolidated",
+      "n": 8,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 15,
+      "merged_rotations": 15,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_8_cx_normalized",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "qpeexact_8_cx_normalized_consolidated",
+      "n": 8,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 15,
+      "merged_rotations": 15,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_2_native",
+      "n": 4,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 1,
+      "raw_rotations": 12,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.17710972285278181,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6986572301505929,
+        "J_b": 0.3715295083638089,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.044324176566818,
+      "minimum_joint_overhead": 3.6096248064198577,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_4_2_cx",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_2_cx_consolidated",
+      "n": 4,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_4_native",
+      "n": 4,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 3,
+      "raw_rotations": 24,
+      "merged_rotations": 15,
+      "max_diagonal_J_reduction": 0.5313291685583419,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3677961731590556,
+        "J_b": 0.7339536093944472,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.418874044690897,
+      "minimum_joint_overhead": 10.0273670240292,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_4_4_cx",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_4_cx_consolidated",
+      "n": 4,
+      "diagonal_regions": 11,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_8_native",
+      "n": 4,
+      "diagonal_regions": 9,
+      "repeated_pair_regions": 7,
+      "raw_rotations": 48,
+      "merged_rotations": 27,
+      "max_diagonal_J_reduction": 1.2397680599694674,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.7060740591759807,
+        "J_b": 1.458801811455724,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 224.11249113196172,
+      "minimum_joint_overhead": 57.78442188771575,
+      "joint_optimum_ancillas_per_side": [
+        9
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_4_8_cx",
+      "n": 4,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_4_8_cx_consolidated",
+      "n": 4,
+      "diagonal_regions": 23,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 24,
+      "merged_rotations": 24,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_2_native",
+      "n": 6,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 1,
+      "raw_rotations": 20,
+      "merged_rotations": 15,
+      "max_diagonal_J_reduction": 0.29518287142130184,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6986572301505929,
+        "J_b": 0.3715295083638089,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.044324176566818,
+      "minimum_joint_overhead": 3.6096248064198577,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_6_2_cx",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_2_cx_consolidated",
+      "n": 6,
+      "diagonal_regions": 8,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_4_native",
+      "n": 6,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 3,
+      "raw_rotations": 40,
+      "merged_rotations": 25,
+      "max_diagonal_J_reduction": 0.885548614263902,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3677961731590556,
+        "J_b": 0.7339536093944472,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.418874044690897,
+      "minimum_joint_overhead": 10.0273670240292,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_6_4_cx",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_4_cx_consolidated",
+      "n": 6,
+      "diagonal_regions": 18,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 20,
+      "merged_rotations": 20,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_8_native",
+      "n": 6,
+      "diagonal_regions": 9,
+      "repeated_pair_regions": 7,
+      "raw_rotations": 80,
+      "merged_rotations": 45,
+      "max_diagonal_J_reduction": 2.0662800999491573,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.7060740591759807,
+        "J_b": 1.458801811455724,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 224.11249113196172,
+      "minimum_joint_overhead": 57.78442188771575,
+      "joint_optimum_ancillas_per_side": [
+        9
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_6_8_cx",
+      "n": 6,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_6_8_cx_consolidated",
+      "n": 6,
+      "diagonal_regions": 38,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 40,
+      "merged_rotations": 40,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_2_native",
+      "n": 8,
+      "diagonal_regions": 3,
+      "repeated_pair_regions": 1,
+      "raw_rotations": 28,
+      "merged_rotations": 21,
+      "max_diagonal_J_reduction": 0.41325601998982187,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6986572301505929,
+        "J_b": 0.3715295083638089,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.044324176566818,
+      "minimum_joint_overhead": 3.6096248064198577,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_8_2_cx",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_2_cx_consolidated",
+      "n": 8,
+      "diagonal_regions": 12,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 14,
+      "merged_rotations": 14,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_4_native",
+      "n": 8,
+      "diagonal_regions": 5,
+      "repeated_pair_regions": 3,
+      "raw_rotations": 56,
+      "merged_rotations": 35,
+      "max_diagonal_J_reduction": 1.239768059969471,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3677961731590556,
+        "J_b": 0.7339536093944472,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.418874044690897,
+      "minimum_joint_overhead": 10.0273670240292,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_8_4_cx",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_4_cx_consolidated",
+      "n": 8,
+      "diagonal_regions": 25,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 28,
+      "merged_rotations": 28,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_8_native",
+      "n": 8,
+      "diagonal_regions": 9,
+      "repeated_pair_regions": 7,
+      "raw_rotations": 112,
+      "merged_rotations": 63,
+      "max_diagonal_J_reduction": 2.8927921399288508,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.7060740591759807,
+        "J_b": 1.458801811455724,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 224.11249113196172,
+      "minimum_joint_overhead": 57.78442188771575,
+      "joint_optimum_ancillas_per_side": [
+        9
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "tfim_strang_8_8_cx",
+      "n": 8,
+      "diagonal_regions": 0,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 0,
+      "merged_rotations": 0,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "tfim_strang_8_8_cx_consolidated",
+      "n": 8,
+      "diagonal_regions": 53,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 56,
+      "merged_rotations": 56,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": false
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_0",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.2210412412539247,
+        "J_b": 0.6735445878099935,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 11.496958044491176,
+      "minimum_joint_overhead": 8.54014796321396,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_1",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5668294078868246,
+        "J_b": 0.8672211310847301,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 22.95782451271114,
+      "minimum_joint_overhead": 14.141919045004208,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_2",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8431198085558546,
+        "J_b": 0.45320263941040795,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.399139651668243,
+      "minimum_joint_overhead": 4.6082605722757615,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_3",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.992242681454192,
+        "J_b": 0.5347507686759992,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.275302281444604,
+      "minimum_joint_overhead": 5.827615634489473,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_4",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3629166668145034,
+        "J_b": 0.7604237879415158,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.26913290848396,
+      "minimum_joint_overhead": 10.747678230028704,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_5",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.1392750190414458,
+        "J_b": 0.6274608498918199,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 9.762514867489385,
+      "minimum_joint_overhead": 7.538858515235789,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_6",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.792750737841167,
+        "J_b": 0.4399843411309604,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.881738838105522,
+      "minimum_joint_overhead": 4.432565194445028,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_7",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9026880055237647,
+        "J_b": 0.47958404234696395,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 6.0822580148137995,
+      "minimum_joint_overhead": 4.976489372766811,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_8",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6183963818592233,
+        "J_b": 0.8788107179948076,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 25.45196025286181,
+      "minimum_joint_overhead": 14.562377592075421,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_9",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.879357972676881,
+        "J_b": 0.4834225281311463,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.80497869687277,
+      "minimum_joint_overhead": 5.032080278447716,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_10",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6339399367843557,
+        "J_b": 0.9008390034589402,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 26.25561506940765,
+      "minimum_joint_overhead": 15.392558975542343,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_11",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.7089758224155408,
+        "J_b": 0.37496999417973065,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.128654821470135,
+      "minimum_joint_overhead": 3.6477008748733817,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_12",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8932788149190807,
+        "J_b": 0.4749263432856383,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.968870000485348,
+      "minimum_joint_overhead": 4.909732067240808,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_13",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0395406869002748,
+        "J_b": 0.572061788790361,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.997119175787025,
+      "minimum_joint_overhead": 6.47108740671818,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_14",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8925225611241686,
+        "J_b": 0.49581235434293036,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.959848863295963,
+      "minimum_joint_overhead": 5.215116207688313,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_15",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.443649990110968,
+        "J_b": 0.8006125519180466,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 17.944792837339133,
+      "minimum_joint_overhead": 11.928798065653321,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_16",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6873327079108698,
+        "J_b": 0.9356366046406668,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 29.214507433857523,
+      "minimum_joint_overhead": 16.79090831109829,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_17",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6348098260726065,
+        "J_b": 0.33617994729440703,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.5594984572540254,
+      "minimum_joint_overhead": 3.2370548237257997,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_18",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9949372570160147,
+        "J_b": 0.5500402694689838,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.314615823069633,
+      "minimum_joint_overhead": 6.0843406783185126,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_19",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5887797874297998,
+        "J_b": 0.3122388116008995,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.246441829387413,
+      "minimum_joint_overhead": 3.0031571934761536,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_20",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.190973112370697,
+        "J_b": 0.6437372500336916,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 10.825952109850821,
+      "minimum_joint_overhead": 7.880167063494419,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_21",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5631820428116707,
+        "J_b": 0.29767444985266545,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.084421395467204,
+      "minimum_joint_overhead": 2.867761322980589,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_22",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3553657572702074,
+        "J_b": 0.7326220538706356,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.040273670611413,
+      "minimum_joint_overhead": 9.992284142954496,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_23",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5369126070263309,
+        "J_b": 0.28862086616213845,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 2.9265528071306934,
+      "minimum_joint_overhead": 2.7861328021714056,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_24",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.331607030924546,
+        "J_b": 0.7240191342546395,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 14.342312176944333,
+      "minimum_joint_overhead": 9.76821103204033,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_25",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0980045704954726,
+        "J_b": 0.5947760577071484,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 8.989067717984824,
+      "minimum_joint_overhead": 6.8919373116502785,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_26",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6052857613636005,
+        "J_b": 0.8783510724498739,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 24.7932520831938,
+      "minimum_joint_overhead": 14.545491230922492,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_27",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9317996593376877,
+        "J_b": 0.48978159748797134,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 6.44689950718364,
+      "minimum_joint_overhead": 5.125331565146842,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_28",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9413324893987793,
+        "J_b": 0.5164448032081045,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 6.570993106248107,
+      "minimum_joint_overhead": 5.532452760980169,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_29",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6649397394628154,
+        "J_b": 0.35138108856681105,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.7805877196168214,
+      "minimum_joint_overhead": 3.3931759110567214,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_30",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8467188138252213,
+        "J_b": 0.4596918876990156,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.438142920349678,
+      "minimum_joint_overhead": 4.696634369198632,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_31",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.4294804094376086,
+        "J_b": 0.7775623303728653,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 17.4433906724414,
+      "minimum_joint_overhead": 11.23806323364514,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_32",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6060560467964531,
+        "J_b": 0.31927262827768227,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.3605750111122235,
+      "minimum_joint_overhead": 3.0703901887756984,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_33",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.7472876428376307,
+        "J_b": 0.9525086663259921,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 32.93629646510969,
+      "minimum_joint_overhead": 17.50927843384725,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_34",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0059602287366773,
+        "J_b": 0.5656462478070974,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.477664102652197,
+      "minimum_joint_overhead": 6.356300079713309,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_35",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.2078850269627233,
+        "J_b": 0.6653977227175705,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 11.198390402665211,
+      "minimum_joint_overhead": 8.355152618321359,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_36",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6966223980548782,
+        "J_b": 0.37203049929146964,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.027898581285663,
+      "minimum_joint_overhead": 3.6151487464055214,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_37",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.220448546707738,
+        "J_b": 0.6545030176864988,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 11.48333775009884,
+      "minimum_joint_overhead": 8.113222974067215,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_38",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.261565690514558,
+        "J_b": 0.6750097619245725,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 12.467576333636666,
+      "minimum_joint_overhead": 8.573794777684475,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_39",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5739082336417316,
+        "J_b": 0.8602579457040498,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 23.28516511100721,
+      "minimum_joint_overhead": 13.894559513288002,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_40",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.17706079771591948,
+        "J_b": 0.09075920057527456,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 1.4249284407353027,
+      "minimum_joint_overhead": 1.416125213183766,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_41",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3362282546161794,
+        "J_b": 0.7279997062931238,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 14.475484714683995,
+      "minimum_joint_overhead": 9.871334348539843,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_42",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.6131930969604032,
+        "J_b": 0.34394299388297894,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.4088881892416865,
+      "minimum_joint_overhead": 3.3160280795721584,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_43",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0791358218372313,
+        "J_b": 0.5742157792032575,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 8.656163786662383,
+      "minimum_joint_overhead": 6.510023762433013,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_44",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5382343245543466,
+        "J_b": 0.8408530938053093,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 21.681701351361337,
+      "minimum_joint_overhead": 13.225498128915739,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_45",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.7714408518261853,
+        "J_b": 0.42487164107878916,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.678051624308862,
+      "minimum_joint_overhead": 4.238608816944755,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_46",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3552896169425945,
+        "J_b": 0.7356716109674547,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.037983502260674,
+      "minimum_joint_overhead": 10.072791835503274,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_47",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.3282434504802741,
+        "J_b": 0.17199713047928644,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 1.928007142814022,
+      "minimum_joint_overhead": 1.891584460036122,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_48",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8661704294037753,
+        "J_b": 0.47177722318530124,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.653873349195927,
+      "minimum_joint_overhead": 4.865026629536856,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_49",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.383494687421988,
+        "J_b": 0.7635094482474816,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.910660795706155,
+      "minimum_joint_overhead": 10.834545944932911,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_50",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3307072654785876,
+        "J_b": 0.7289801603199545,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 14.316525951633576,
+      "minimum_joint_overhead": 9.896881062501567,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_51",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.1222432038900694,
+        "J_b": 0.6174596324933529,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 9.435568277347269,
+      "minimum_joint_overhead": 7.335557038936458,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_52",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.7511326697013871,
+        "J_b": 0.96233240174688,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 33.19055473137266,
+      "minimum_joint_overhead": 17.940224483103616,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_53",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0256002602312428,
+        "J_b": 0.5690756119035901,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.777232230517528,
+      "minimum_joint_overhead": 6.417439075650321,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_54",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.2081761299613583,
+        "J_b": 0.6631989353058961,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 11.204912071010407,
+      "minimum_joint_overhead": 8.30582624308451,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_55",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.517677401046953,
+        "J_b": 0.8270156610433712,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 20.808359439405194,
+      "minimum_joint_overhead": 12.766113222072887,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_56",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.4253721281910494,
+        "J_b": 0.7754217102750629,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 17.300653171725855,
+      "minimum_joint_overhead": 11.175751713538604,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_57",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.80065171942627,
+        "J_b": 0.9713771280074006,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 36.64596910723554,
+      "minimum_joint_overhead": 18.345455287127802,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_58",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.90628946871833,
+        "J_b": 0.47431828020484446,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 6.126226231390972,
+      "minimum_joint_overhead": 4.901072986932653,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_59",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.7870180286791113,
+        "J_b": 0.9786386620032612,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 35.660229826702924,
+      "minimum_joint_overhead": 18.676770812900095,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_60",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5985226694255152,
+        "J_b": 0.8831789377744693,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 24.46015186263185,
+      "minimum_joint_overhead": 14.7237354915459,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_61",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.795836993862612,
+        "J_b": 0.4346713744224611,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.911964618403869,
+      "minimum_joint_overhead": 4.363548564219747,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_62",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.4199959428252638,
+        "J_b": 0.78348127150372,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 17.11562665440629,
+      "minimum_joint_overhead": 11.411962242404575,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_63",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5901458869113771,
+        "J_b": 0.8487770675387801,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 24.053770788946444,
+      "minimum_joint_overhead": 13.495151380293231,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_64",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.7842737540283333,
+        "J_b": 0.42459610052134983,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.799671643917067,
+      "minimum_joint_overhead": 4.235139628601609,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_65",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3846083024452251,
+        "J_b": 0.7361884379043665,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.946136989647023,
+      "minimum_joint_overhead": 10.08649238597095,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_66",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9585265107196898,
+        "J_b": 0.5061775295117636,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 6.800886840774632,
+      "minimum_joint_overhead": 5.372547473519147,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_67",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.843619815564892,
+        "J_b": 0.4456918559339732,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.404541567551086,
+      "minimum_joint_overhead": 4.507725190353657,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_68",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.667899559928598,
+        "J_b": 0.3541012278653063,
+        "argmin_a": [
+          0
+        ],
+        "argmin_b": [
+          0
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.8030338122851224,
+      "minimum_joint_overhead": 3.4217557388910596,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_69",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 6,
+      "merged_rotations": 6,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8875440686370796,
+        "J_b": 0.4903467271387072,
+        "argmin_a": [
+          8
+        ],
+        "argmin_b": [
+          8
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.900801193933038,
+      "minimum_joint_overhead": 5.133689099513453,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_70",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 13,
+      "merged_rotations": 13,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6780219045162243,
+        "J_b": 0.9169095968619346,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 28.675520341758936,
+      "minimum_joint_overhead": 16.02477184174354,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_71",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5011210014890306,
+        "J_b": 0.26141496413189524,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 2.724383061349122,
+      "minimum_joint_overhead": 2.5521116550307066,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_72",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.1848479687753164,
+        "J_b": 1.2058948313711724,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 0,
+        "delta_min_a_to_b": 0.006791781729854174,
+        "delta_max_a_to_b": 0.006791781729854174,
+        "delta_first_a_to_b": 0.006791781729854174,
+        "delta_min_b_to_a": 0.015794262625367317,
+        "delta_max_b_to_a": 0.015794262625367317,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 79.01960115288159,
+      "minimum_joint_overhead": 32.25663508202916,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_73",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3449966587559858,
+        "J_b": 0.7352186440901158,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 14.73157747652352,
+      "minimum_joint_overhead": 10.060797621624765,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_74",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.7781033212655115,
+        "J_b": 0.4164499365328054,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.740803530445962,
+      "minimum_joint_overhead": 4.133642602531414,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_75",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 3,
+      "merged_rotations": 3,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.0,
+        "J_b": 0.0,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 1.0,
+      "minimum_joint_overhead": 1.0,
+      "joint_optimum_ancillas_per_side": [
+        0
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_76",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.45468248122422716,
+        "J_b": 0.23749988193630783,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 2.482745396109664,
+      "minimum_joint_overhead": 2.359755882850117,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_77",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.9891053865745845,
+        "J_b": 0.5256320041069854,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.229795661242152,
+      "minimum_joint_overhead": 5.678951733501465,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_78",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.9078662267539235,
+        "J_b": 1.049556823222095,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 45.41000492235287,
+      "minimum_joint_overhead": 22.21020020643377,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_79",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.1282543729221493,
+        "J_b": 0.6229757653791735,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 9.549690502423575,
+      "minimum_joint_overhead": 7.447091848154382,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_80",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6811179661918967,
+        "J_b": 0.9249906703370074,
+        "argmin_a": [
+          4
+        ],
+        "argmin_b": [
+          4
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 28.853633581347186,
+      "minimum_joint_overhead": 16.3514244859055,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_81",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.8611566205194856,
+        "J_b": 0.462543317380222,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 5.59746177787154,
+      "minimum_joint_overhead": 4.735915343098631,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_82",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.2961079265815627,
+        "J_b": 1.260895934878681,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 98.7129213393548,
+      "minimum_joint_overhead": 36.68922241621191,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_83",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.8097648766997758,
+        "J_b": 0.9706539259908575,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 37.3200140853323,
+      "minimum_joint_overhead": 18.312751587726137,
+      "joint_optimum_ancillas_per_side": [
+        7
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_84",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5819031977446987,
+        "J_b": 0.3134462175273372,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.2020985620063342,
+      "minimum_joint_overhead": 3.0146118392032992,
+      "joint_optimum_ancillas_per_side": [
+        2
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_85",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.1056093326725256,
+        "J_b": 0.5930496855155744,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 9.126832172535734,
+      "minimum_joint_overhead": 6.859144346773184,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_86",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 7,
+      "merged_rotations": 7,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.7798110290237951,
+        "J_b": 0.41986075019013214,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 4.757023026777781,
+      "minimum_joint_overhead": 4.1758892870604605,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_87",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3705634639683844,
+        "J_b": 0.7490601369318965,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 15.50444765017313,
+      "minimum_joint_overhead": 10.433045495303777,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_88",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0657109827914226,
+        "J_b": 0.5789880094164321,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 8.426840973835997,
+      "minimum_joint_overhead": 6.5970061987377075,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_89",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.6644202667483314,
+        "J_b": 0.9111877954410684,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 27.90596690424726,
+      "minimum_joint_overhead": 15.79705014400843,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_90",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.0637458130026656,
+        "J_b": 1.1385939017121613,
+        "argmin_a": [
+          1
+        ],
+        "argmin_b": [
+          1
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 62.02215289626022,
+      "minimum_joint_overhead": 27.507400697034992,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_91",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.4003815647404116,
+        "J_b": 1.3278634726966723,
+        "argmin_a": [
+          3
+        ],
+        "argmin_b": [
+          3
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 121.60318109137722,
+      "minimum_joint_overhead": 42.84942759268557,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_92",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 8,
+      "merged_rotations": 8,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.4088804941344975,
+        "J_b": 0.2176572138844353,
+        "argmin_a": [
+          6
+        ],
+        "argmin_b": [
+          6
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 2.265421848720589,
+      "minimum_joint_overhead": 2.209152233302334,
+      "joint_optimum_ancillas_per_side": [
+        3
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_93",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 9,
+      "merged_rotations": 9,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.5003969760951261,
+        "J_b": 0.8156520511375995,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 20.10149021145628,
+      "minimum_joint_overhead": 12.399543137214526,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_94",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 12,
+      "merged_rotations": 12,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 2.267152082912872,
+        "J_b": 1.2504423829461457,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 93.15866976012008,
+      "minimum_joint_overhead": 35.80556007318096,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_95",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.3157950868510144,
+        "J_b": 0.7177949638044712,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 13.895849156448499,
+      "minimum_joint_overhead": 9.608860497352175,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_96",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.7981640121300113,
+        "J_b": 0.9896111644917975,
+        "argmin_a": [
+          5
+        ],
+        "argmin_b": [
+          5
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 36.46409304737482,
+      "minimum_joint_overhead": 19.187697900609127,
+      "joint_optimum_ancillas_per_side": [
+        6
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_97",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.0193740334930885,
+        "J_b": 0.5428180747710998,
+        "argmin_a": [
+          9
+        ],
+        "argmin_b": [
+          9
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 7.680987095697584,
+      "minimum_joint_overhead": 5.961894183464104,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_98",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 10,
+      "merged_rotations": 10,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 0.5869722265921833,
+        "J_b": 0.3096398981651744,
+        "argmin_a": [
+          7
+        ],
+        "argmin_b": [
+          7
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 3.2347267356660443,
+      "minimum_joint_overhead": 2.978621945615174,
+      "joint_optimum_ancillas_per_side": [
+        4
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    },
+    {
+      "name": "synthetic_weighted_zz_seed_99",
+      "n": 6,
+      "diagonal_regions": 1,
+      "repeated_pair_regions": 0,
+      "raw_rotations": 11,
+      "merged_rotations": 11,
+      "max_diagonal_J_reduction": 0.0,
+      "full_rotation_model_eligible": true,
+      "placement": {
+        "J_a": 1.9805681300788243,
+        "J_b": 1.0968858408178097,
+        "argmin_a": [
+          2
+        ],
+        "argmin_b": [
+          2
+        ],
+        "overlap": 1,
+        "delta_min_a_to_b": 0.0,
+        "delta_max_a_to_b": 0.0,
+        "delta_first_a_to_b": 0.0,
+        "delta_min_b_to_a": 0.0,
+        "delta_max_b_to_a": 0.0,
+        "edge_objectives_equal": false
+      },
+      "minimum_independent_overhead": 52.51696499487097,
+      "minimum_joint_overhead": 24.896609613543614,
+      "joint_optimum_ancillas_per_side": [
+        5
+      ],
+      "capacity_model": "balanced logical wires only; ancillas reported, not constrained"
+    }
+  ]
+}

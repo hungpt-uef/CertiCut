@@ -1,0 +1,32 @@
+{
+  "title": "CertiCut: Representation-Sensitive Circuit Cutting — Block Normalization and Its Limits (Software and Reproducibility Archive)",
+  "description": "Open-source software, exact MIP/exhaustive optimization code, verification suites, and archived benchmark datasets accompanying the manuscript 'Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits'. Includes all eight reproducible benchmark runners under scripts/ (96-instance three-regime taxonomy with Kaibel-Pfetsch orbitope symmetry breaking, 96/96 independent mathematical semantic verification including Aer deep-Grover checks, two-qubit block consolidation across 53 configurations, 50,049-occurrence Weyl-cost cross-checks, commuting and multi-qubit CCP/Toffoli normalization-limit counterexamples, virtual-SWAP and weighted-QAOA sweeps, scalable modular n=12..24 benchmarks, official Qiskit find_cuts wire_lo=True checks, and ideal/noisy finite-shot Monte Carlo QPD validations), 183 automated pytest checks, and SHA-256 release manifests.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Phung, Trong Hung",
+      "affiliation": "Faculty of Information Technology, Ho Chi Minh City University of Economics and Finance (UEF); Faculty of Information Technology, Ho Chi Minh City University of Technology (HUTECH)"
+    },
+    {
+      "name": "Bui, Huong",
+      "affiliation": "Faculty of Information Technology, Ho Chi Minh City University of Technology (HUTECH)"
+    }
+  ],
+  "keywords": [
+    "quantum circuit cutting",
+    "quasiprobability decomposition",
+    "quantum compilation",
+    "block normalization",
+    "graph partitioning",
+    "mixed-integer programming",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hungpt-uef/CertiCut",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

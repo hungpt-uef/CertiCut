@@ -77,8 +77,12 @@ paper/figures/*.txt
 /certicut_*_submission_ready.pdf
 /certicut_*_double_blind_ready.pdf
 
-# Smoke-test result snapshots
+# Smoke-test result snapshots & temporary scrape caches
 results/upgrade_2026/e16_baseline_smoke*/
+*.tmp
+# Raw 53-config score-vector dump (~143 MB, exceeds GitHub's 100 MB limit);
+# regenerate via scripts/spike_block_regrouping.py; compact summary is tracked.
+results/upgrade_2026/block_regrouping_spike.json
 
 # Local-only research scripts. Explicit release runners below are public.
 scripts/*
@@ -86,9 +90,23 @@ scripts/*
 !scripts/generate_e12_summary.py
 !scripts/reproduce_e12.py
 !scripts/generate_release_manifest.py
+!scripts/generate_block_regrouping_summary.py
 !scripts/audit_qft_single_solution_ties.py
 !scripts/audit_qft_exact_sets.py
 !scripts/audit_qpe14_exact.py
+!scripts/check_paper_qpe_witness.py
+!scripts/run_canonical_benchmarks.py
+!scripts/run_block_consolidation_audit.py
+!scripts/run_weyl_oracle_audit.py
+!scripts/run_normalization_limits_audit.py
+!scripts/run_scale_swap_qaoa_audit.py
+!scripts/run_finite_shot_and_find_cuts_audit.py
+!scripts/spike_block_regrouping.py
+!scripts/spike_gamma_oracle.py
+!scripts/spike_normalization_limits.py
+!scripts/spike_commuting_witness.py
+!scripts/spike_followup.py
+!scripts/summarize_followup.py
 
 # Local submission deliverables
 submission/

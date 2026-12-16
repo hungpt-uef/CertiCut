@@ -10,12 +10,12 @@ authors:
 repository-code: "https://github.com/hungpt-uef/CertiCut"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.23205464"
-    description: "Revision-specific archived release (v2.0.0)"
+    value: "10.5281/zenodo.21991465"
+    description: "Concept DOI resolving to the latest CertiCut release"
 license: MIT
 preferred-citation:
   type: generic
-  title: "Representation Dependence of Optimal Cut Placement in Quasiprobability Circuit Cutting"
+  title: "Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits"
   authors:
     - family-names: "Phung"
       given-names: "Trong Hung"
