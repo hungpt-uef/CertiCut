@@ -1,54 +1,62 @@
 # CertiCut
 
-Code, benchmark data, and manuscript sources for **Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits** (Phung Trong Hung & Huong Bui).
+Code, benchmark data, and manuscript sources for **Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It** (Phung Trong Hung & Huong Bui).
 
 ## Overview
 
-Under an independent gate-level quasiprobability-decomposition (QPD) cutting model, semantically equivalent gate-level representations of the same logical unitary can induce disjoint optimal fragment placements. This repository provides:
+Under the independent gate-level quasiprobability-decomposition (QPD) model of Qiskit Addon Cutting, equivalent gate-level representations of the same unitary can have different optimal cuts. This repository provides:
 
-- Exact capacitated $K$-way MIP and exhaustive partition solvers (`certicut/optimization/`),
-- Set-level cross-representation regret evaluation and scale-invariant $\ell_1$ perturbation bounds,
-- Two-qubit block consolidation (`Collect2qBlocks` + `ConsolidateBlocks`) and independent Weyl-decomposition single-gate QPD cost verification across 50,049 gate occurrences,
-- Executable multi-qubit counterexamples—Sleator–Weinfurter $\mathrm{CCP}(\alpha)_{0,1,2}\cdot R_{ZZ}(\pi/16)_{2,3}$ and Toffoli carry-fanout $\mathrm{CCX}_{0,1,2}\cdot\mathrm{CX}_{2,3}$—across eight compiler pipelines, certified global-optimality `find_cuts` runs (`minimum_reached=True`), and unbiased Monte Carlo QPD finite-shot simulations.
+- exact capacitated $K$-way partition MIPs and exhaustive solvers (`certicut/optimization/`);
+- set-level regret ($\Delta$, $\Delta^{\max}$) between representations and a scale-invariant $\ell_1$ stability certificate;
+- two-qubit block consolidation with Weyl-formula cost checks;
+- executable four-qubit circuits on which no tested compiler pass removes the representation dependence;
+- **representation-aware cut finding (RACF)**, which chooses each multi-qubit gate's decomposition (Sleator–Weinfurter orderings, ancilla-free or one-ancilla ZX cuts) jointly with the partition (`certicut/optimization/racf.py`);
+- benchmarks on four hardware gate sets, finite-shot QPD simulations, and a QAOA amortization experiment.
 
-## Quick start (verify all manuscript tables and claims in under 1 minute)
+## Quick start
 
-Validated with Python 3.11.9, Qiskit 2.5.1, Qiskit Addon Cutting 0.10.0, Qiskit Aer 0.17.2, PySCIPOpt 6.2.1, SCIP 10.0.2, MQT Bench 2.2.2, and MQT QCEC 3.10.0.
+Validated with Python 3.11.9, Qiskit 2.5.1, Qiskit Addon Cutting 0.10.0, Qiskit Aer 0.17.2, PySCIPOpt 6.2.1 (SCIP 10.0.2), MQT Bench 2.2.2, and MQT QCEC 3.10.0.
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe reproducibility\verify_environment.py
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\reproduce_all.py
 ```
 
-## Reproducing the benchmark suites
+`reproduce_all.py` rebuilds every table and figure from the stored results, compiles both PDFs (if `latexmk` is installed), and runs the tests. Add `--full` to rerun all experiments first (several hours), or `--list` to print which script produces each table and figure.
 
-All manuscript tables and figures can be reproduced from the top-level runners in `scripts/`:
+## Experiment runners
 
-| Script | Scope |
+| Script | Paper artifact |
 | --- | --- |
-| `scripts/run_benchmarks.py` | 96-instance MQT Bench cross-representation benchmark (Table 1 & Table 2) |
-| `scripts/run_grover_statevector_check.py` | Independent Qiskit Aer Haar-random statevector equivalence check for deep Grover pairs (`n=12, 14, 16`) |
-| `scripts/run_block_consolidation_benchmark.py` | 53-configuration two-qubit block consolidation evaluation (Table 3) |
-| `scripts/run_weyl_cost_check.py` | Independent Weyl-decomposition QPD extent check across 50,049 gate occurrences |
-| `scripts/run_normalization_limits_benchmark.py` | Commuting rewrites, $\mathrm{CCP}(\alpha)$ & Toffoli carry-fanout counterexamples across 8 pipelines, certified `find_cuts`, and seed-8 resynthesis checks (Table 4) |
-| `scripts/run_scale_swap_qaoa_benchmark.py` | Scale-invariant perturbation bounds, QPE virtual-SWAP ablation, non-uniform weighted QAOA sweep, and Grover relative-tolerance checks |
-| `scripts/run_finite_shot_and_find_cuts.py` | 100-trial full-term and unbiased Monte Carlo QPD ideal-Aer finite-shot simulations (Table 6) and QPE `find_cuts` comparison |
-| `scripts/run_taxonomy_and_scaling_benchmark.py` | Three-regime ($\Delta^{\min}, \Delta^{\max}$) taxonomy, $K\ge3$ orbitope ablation, `wire_lo=True` `find_cuts`, generic-state and depolarizing-noise Monte Carlo (Table 7), and scalable modular $n=12$--$24$ circuits (Table 5) |
+| `scripts/run_racf_phase2_hardware_bases.py` | Table III: four hardware gate sets, primitive vs consolidated vs RACF |
+| `scripts/run_racf_phase2_supplement.py` | Supplementary regime counts and per-gate-set `find_cuts` |
+| `scripts/run_racf_benchmark.py` | Table IV and the full supplementary RACF table |
+| `scripts/run_racf_phase3_finite_shot.py` | Fig. 4: predicted vs observed RMSE |
+| `scripts/run_stability_amortization.py` | Table V and Fig. 5: stability-certificate amortization |
+| `scripts/run_normalization_limits_benchmark.py` | Table II and Fig. 3: CCP and Toffoli counterexamples across eight pipelines |
+| `scripts/run_locc_wire_cut_check.py` | LOCC wire-cut enumeration |
+| `scripts/run_benchmarks.py` | 96-pair MQT Bench study (supplementary taxonomy) |
+| `scripts/run_taxonomy_and_scaling_benchmark.py` | Three-regime taxonomy, modular $n=12$–$24$ circuits, noise tables |
+| `scripts/run_block_consolidation_benchmark.py`, `scripts/run_weyl_cost_check.py` | Block consolidation (53 configurations) and Weyl-cost check |
+| `scripts/run_scale_swap_qaoa_benchmark.py` | Weighted QAOA sweep and QPE ablations |
+| `scripts/run_finite_shot_and_find_cuts.py`, `scripts/run_grover_statevector_check.py` | Earlier finite-shot tables, QPE `find_cuts`, Grover checks |
+| `scripts/make_paper_tables.py`, `scripts/make_ieee_bib.py` | LaTeX tables from JSON; IEEE bibliography with DOIs |
+| `scripts/verify_references.py` | Checks all references against Crossref, DataCite, and arXiv |
 
 ## Repository layout
 
 ```text
-certicut/             Core Python package (ingestion, QPD costs, interaction graphs, MIP/exact solvers)
-scripts/              Benchmark and verification runners
+certicut/             Core package (ingestion, QPD costs, interaction graphs, MIP/exact solvers, RACF)
+scripts/              Experiment runners, table generators, reproduce_all.py
 results/              JSON outputs and SHA-256 release manifest (results/final_manifest.json)
-paper/                LaTeX manuscript (paper/certicut.tex), figures, and compiled PDF (paper/certicut.pdf)
+paper/                Manuscript (certicut.tex, IEEEtran), supplement (supplementary.tex), figures, tables
 reproducibility/      Pinned environment notes and verification script
-tests/                Unit tests and manuscript-to-data regression tests (182 tests)
+tests/                Unit tests and manuscript-to-data regression tests
 ```
 
 ## Archive and citation
 
-The software and data archive is maintained under Zenodo Concept DOI [`10.5281/zenodo.21991465`](https://doi.org/10.5281/zenodo.21991465). See [`CITATION.cff`](CITATION.cff) for citation metadata and `results/final_manifest.json` for SHA-256 checksums of all manuscript-critical files.
+The software and data archive is maintained under Zenodo Concept DOI [`10.5281/zenodo.21991465`](https://doi.org/10.5281/zenodo.21991465). See [`CITATION.cff`](CITATION.cff) for citation metadata, [`RELEASE_NOTES_v4.0.0.md`](RELEASE_NOTES_v4.0.0.md) for changes, and `results/final_manifest.json` for checksums.

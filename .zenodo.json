@@ -1,7 +1,8 @@
 {
-  "title": "CertiCut: Representation-Sensitive Circuit Cutting — Block Normalization and Its Limits (Software and Reproducibility Archive)",
-  "description": "Open-source software, exact MIP/exhaustive optimization code, verification suites, and archived benchmark datasets accompanying the manuscript 'Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits'. Includes all eight reproducible benchmark runners under scripts/ (96-instance three-regime taxonomy with Kaibel-Pfetsch orbitope symmetry breaking, 96/96 independent mathematical semantic verification including Aer deep-Grover checks, two-qubit block consolidation across 53 configurations, 50,049-occurrence Weyl-cost cross-checks, commuting and multi-qubit CCP/Toffoli normalization-limit counterexamples, virtual-SWAP and weighted-QAOA sweeps, scalable modular n=12..24 benchmarks, official Qiskit find_cuts wire_lo=True checks, and ideal/noisy finite-shot Monte Carlo QPD validations), 183 automated pytest checks, and SHA-256 release manifests.",
+  "title": "CertiCut: Representation-Aware Circuit Cutting (Software and Reproducibility Archive)",
+  "description": "Open-source software, data, and manuscript sources accompanying 'Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It'. Includes exact capacitated partition MIPs, set-level regret and scale-invariant stability certificates, two-qubit block consolidation checks, representation-aware cut finding (RACF) with Sleator-Weinfurter and ZX-calculus candidates, a four-hardware-gate-set benchmark, finite-shot QPD simulations with predicted-versus-observed RMSE, a QAOA amortization experiment, the automated pytest suite, and scripts/reproduce_all.py, which regenerates every table and figure from a clean clone.",
   "upload_type": "software",
+  "version": "4.0.0",
   "license": "MIT",
   "creators": [
     {
@@ -17,7 +18,8 @@
     "quantum circuit cutting",
     "quasiprobability decomposition",
     "quantum compilation",
-    "block normalization",
+    "representation-aware cut finding",
+    "ZX calculus",
     "graph partitioning",
     "mixed-integer programming",
     "reproducible research"

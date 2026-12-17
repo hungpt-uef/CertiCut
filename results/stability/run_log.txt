@@ -1,0 +1,9 @@
+n=16 p=2 steps=165 | cert 133 certified, 32 anchors, speedup 2.47x, fail 0 | raw 117 certified, speedup 1.70x
+n=16 p=3 steps=200 | cert 185 certified, 15 anchors, speedup 6.34x, fail 0 | raw 162 certified, speedup 2.43x
+n=20 p=2 steps= 99 | cert  94 certified,  5 anchors, speedup 9.40x, fail 0 | raw  79 certified, speedup 2.27x
+n=20 p=3 steps=200 | cert 193 certified,  7 anchors, speedup 12.66x, fail 0 | raw 179 certified, speedup 4.38x
+n=24 p=2 steps= 78 | cert  52 certified, 26 anchors, speedup 1.39x, fail 0 | raw  33 certified, speedup 0.82x
+n=24 p=3 steps=200 | cert 151 certified, 49 anchors, speedup 2.02x, fail 0 | raw 129 certified, speedup 1.39x
+n=28 p=2 steps= 78 | cert  54 certified, 24 anchors, speedup 1.57x, fail 0 | raw  37 certified, speedup 0.92x
+n=28 p=3 steps=200 | cert 152 certified, 48 anchors, speedup 2.14x, fail 0 | raw 135 certified, speedup 1.57x
+saved D:\GIT\certicut\results\stability

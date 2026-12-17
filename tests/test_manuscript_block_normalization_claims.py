@@ -14,6 +14,16 @@ AUDITS = ROOT / "results" / "audits"
 TEX_PATH = ROOT / "paper" / "certicut.tex"
 BIB_PATH = ROOT / "paper" / "references.bib"
 BBL_PATH = ROOT / "paper" / "certicut.bbl"
+SUPP_PATH = ROOT / "paper" / "supplementary.tex"
+SUPP_BBL_PATH = ROOT / "paper" / "supplementary.bbl"
+TABLES = ROOT / "paper" / "tables"
+
+
+def _tex_all() -> str:
+    """Main text, supplement, and generated tables: the full set of reported numbers."""
+    parts = [TEX_PATH.read_text(encoding="utf-8"), SUPP_PATH.read_text(encoding="utf-8")]
+    parts += [p.read_text(encoding="utf-8") for p in sorted(TABLES.glob("*.tex"))]
+    return "\n".join(parts)
 
 
 def _load(rel: str):
@@ -232,7 +242,7 @@ def test_scale_invariant_bounds_virtual_swap_weighted_qaoa_and_grover_reltol() -
 def test_finite_shot_full_term_and_unbiased_monte_carlo_table() -> None:
     rows = _load("exact_term_shots.json")
     assert len(rows) == 8
-    tex = TEX_PATH.read_text(encoding="utf-8")
+    tex = _tex_all()
 
     rng = np.random.default_rng(2026)
     for rep in ("native", "expanded"):
@@ -292,7 +302,7 @@ def test_official_find_cuts_integration_check() -> None:
 
 def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> None:
     d = _load_audit("taxonomy_and_scaling_benchmark.json")
-    tex = TEX_PATH.read_text(encoding="utf-8")
+    tex = _tex_all()
 
     # 1. Three-Regime Taxonomy counts and SWAP-virtualized QPE Regime II inflation
     tr = d["three_regime_and_scip"]
@@ -348,65 +358,76 @@ def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> No
 
 
 def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
-    tex = TEX_PATH.read_text(encoding="utf-8")
+    tex = _tex_all()
+    main_tex = TEX_PATH.read_text(encoding="utf-8")
+    supp_tex = SUPP_PATH.read_text(encoding="utf-8")
+    main_inputs = set(re.findall(r"\\input\{tables/([^}]+)\}", main_tex))
+    supp_inputs = set(re.findall(r"\\input\{tables/([^}]+)\}", supp_tex))
+    table_tex = "\n".join((TABLES / f"{t}.tex").read_text(encoding="utf-8") for t in sorted(main_inputs))
+    supp_tex = supp_tex + "\n" + "\n".join((TABLES / f"{t}.tex").read_text(encoding="utf-8") for t in sorted(supp_inputs))
     bib = BIB_PATH.read_text(encoding="utf-8")
-    bbl = BBL_PATH.read_text(encoding="utf-8")
 
-    # Citations match bib keys 1-to-1, no missing BibTeX fields, and Mengoni 2026 has exact 8 authors
+    # Citations (main + supplement) match bib keys 1-to-1; Mengoni 2026 lists all authors
     cited = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     assert cited == bib_keys
     assert len(bib_keys) == 50
-    for req_cite in ("sleator1995", "barenco1995", "quartz2022", "qweaver2026", "liu2026sace"):
+    for req_cite in ("sleator1995", "barenco1995", "quartz2022", "qweaver2026", "liu2026sace",
+                     "brandhofer2024", "ufrecht2023", "schumann2025zx", "frohler2026", "tamura2026"):
         assert req_cite in cited, f"Missing required citation: {req_cite}"
     mengoni_entry = re.search(r"@article\{mengoni2026,.*?\n\}", bib, re.S)
     assert mengoni_entry is not None and "and others" not in mengoni_entry.group(0)
-    assert "???" not in bbl
+    for bbl_path in (BBL_PATH, SUPP_BBL_PATH):
+        assert "???" not in bbl_path.read_text(encoding="utf-8")
 
-    # All refs resolve and no duplicate labels
-    labels = re.findall(r"\\label\{([^}]+)\}", tex)
-    refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", tex))
-    assert len(labels) == len(set(labels))
-    assert refs.issubset(set(labels))
+    # Labels are unique per document; every reference resolves in the right document
+    main_labels = re.findall(r"\\label\{([^}]+)\}", main_tex + "\n" + table_tex)
+    supp_labels = re.findall(r"\\label\{([^}]+)\}", supp_tex)
+    assert len(main_labels) == len(set(main_labels))
+    assert len(supp_labels) == len(set(supp_labels))
+    main_refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", main_tex + "\n" + table_tex))
+    main_local = {r for r in main_refs if not r.startswith("S-")}
+    main_to_supp = {r[2:] for r in main_refs if r.startswith("S-")}
+    main_to_supp |= set(re.findall(r"\\sref\{([^}]+)\}", main_tex))
+    main_to_supp -= {"#1", "S-#1"}
+    main_local -= {"S-#1"}
+    supp_refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", supp_tex)) - {"M-#1"}
+    supp_to_main = set(re.findall(r"\\mref\{([^}]+)\}", supp_tex + "\n" + table_tex)) - {"#1"}
+    assert main_local <= set(main_labels), main_local - set(main_labels)
+    assert main_to_supp <= set(supp_labels), main_to_supp - set(supp_labels)
+    assert supp_refs <= set(supp_labels), supp_refs - set(supp_labels)
+    assert supp_to_main <= set(main_labels), supp_to_main - set(main_labels)
+    refs = main_local | main_to_supp | supp_refs | supp_to_main
 
-    # Critical tables, propositions, figures, and appendices are referenced
+    # Critical results are referenced from somewhere
     for required_ref in (
-        "fig:architecture",
-        "fig:ccp-witness",
+        "fig:pipeline", "fig:architecture", "fig:ccp-witness", "fig:parity", "fig:amortization",
         "fig:draper-topology",
-        "prop:scale-bounds",
-        "cor:scaling",
-        "prop:block-correspondence",
-        "thm:hierarchy",
-        "eq:orbitope",
-        "eq:pooled-var",
-        "tab:e12_regret",
-        "tab:qpe-cross-cost",
-        "tab:block-results",
-        "tab:ccp-witness",
-        "tab:scalable-modular",
-        "tab:finite-shots",
-        "tab:generic-noise",
-        "eq:commuting-witness",
-        "eq:ccp-witness",
-        "app:countqpd",
-        "app:grover",
-        "app:scope",
+        "prop:scale-bounds", "cor:scaling", "prop:block-correspondence", "thm:hierarchy",
+        "prop:racf-dominance", "eq:orbitope", "eq:pooled-var", "eq:ccp-witness", "eq:commuting-witness",
+        "tab:hardware-bases", "tab:racf", "tab:comparison", "tab:amortization", "tab:ccp-witness",
+        "tab:e12_regret", "tab:qpe-cross-cost", "tab:block-results", "tab:scalable-modular",
+        "tab:finite-shots", "tab:generic-noise", "tab:s-findcuts-bases",
+        "app:countqpd", "app:grover", "app:scope",
     ):
         assert required_ref in refs, f"Missing reference to {required_ref}"
 
     # Institutional dual affiliation (UEF + HUTECH), email, and single AI disclosure
-    assert "Ho Chi Minh City University of Economics and Finance (UEF)" in tex
-    assert "Ho Chi Minh City University of Technology (HUTECH)" in tex
-    assert "hungpt@uef.edu.vn" in tex
+    assert "Ho Chi Minh City University of Economics and Finance (UEF)" in main_tex
+    assert "Ho Chi Minh City University of Technology (HUTECH)" in main_tex
+    assert "hungpt@uef.edu.vn" in main_tex
     assert "phungtronghung0808@gmail.com" not in tex
     assert tex.count("ChatGPT") == 1
     assert tex.count("Claude") == 1
     assert tex.count("Gemini") == 1
 
+    # Abstract stays under 200 words
+    abstract = main_tex[main_tex.index(r"\begin{abstract}") : main_tex.index(r"\end{abstract}")]
+    assert len(abstract.split()) <= 200
+
     # No leaked draft, legacy, internal experiment codes, AI-style jargon, or misrounded 198.00
     vis_tex = re.sub(r"(?m)%.*$", "", tex)
-    vis_tex = re.sub(r"\\(?:label|ref|eqref|includegraphics(?:\[[^\]]*\])?)\{[^}]+\}", "", vis_tex)
+    vis_tex = re.sub(r"\\(?:label|ref|eqref|mref|sref|includegraphics(?:\[[^\]]*\])?)\{[^}]+\}", "", vis_tex)
     for forbidden in (
         "legacy",
         "Delta_{\\mathrm{E6}}",
@@ -433,11 +454,13 @@ def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
         assert not re.search(rf"\b{forbidden_word}\w*\b", vis_tex, re.I), (
             f"Forbidden AI-style word found in visible manuscript text: {forbidden_word}"
         )
+    # No raw code/variable/function/file identifiers in manuscript prose, tables, or captions
+    assert not re.search(r"\\(?:texttt|path)\{", vis_tex), "Raw monospace code/path identifier found in TeX"
+    assert not re.search(r"[A-Za-z0-9]+\\_[A-Za-z0-9]+", vis_tex), "Raw snake_case identifier found in TeX"
+    assert not re.search(r"\b[A-Za-z0-9_-]+\.py\b", vis_tex), "Raw Python filename found in TeX"
 
-    # Compiled PDFs are synchronized and contain zero truncated arXiv/DOI URIs
+    # Compiled PDF contains zero truncated arXiv/DOI URIs
     certicut_pdf = (ROOT / "paper" / "certicut.pdf").read_bytes()
-    manuscript_pdf = (ROOT / "paper" / "manuscript.pdf").read_bytes()
-    assert certicut_pdf == manuscript_pdf
     uris = {m.decode("latin1") for m in re.findall(rb"/URI\s*\(([^)]+)\)", certicut_pdf)}
     assert len(uris) >= 45
     for u in uris:

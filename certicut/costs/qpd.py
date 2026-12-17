@@ -42,10 +42,15 @@ def qpd_cost(operation: Instruction) -> QPDCost:
     if any(isinstance(parameter, ParameterExpression) and parameter.parameters for parameter in operation.params):
         raise QPDCostUnboundParameter(f"operation '{operation.name}' has unbound parameters")
     try:
-        params = tuple(float(parameter) for parameter in operation.params)
+        params = tuple(
+            float(parameter)
+            for parameter in operation.params
+            if not hasattr(parameter, "shape") or getattr(parameter, "ndim", 0) == 0
+        )
         overhead = float(QPDBasis.from_instruction(operation).overhead)
     except Exception as error:
         raise QPDCostUnsupported(f"no Qiskit QPD cost for '{operation.name}': {error}") from error
-    if not isfinite(overhead) or overhead < 1:
+    if not isfinite(overhead) or overhead < 1.0 - 1e-12:
         raise QPDCostUnsupported(f"invalid QPD overhead {overhead} for '{operation.name}'")
-    return QPDCost(operation.name, params, overhead, log(overhead))
+    overhead = max(1.0, overhead)
+    return QPDCost(operation.name, params, overhead, 0.0 if overhead <= 1.0 + 1e-14 else log(overhead))

@@ -1,0 +1,1096 @@
+{
+  "entries": [
+    {
+      "key": "schumann2025zx",
+      "doi": "10.48550/arXiv.2503.11494",
+      "eprint": "2503.11494",
+      "arxiv": {
+        "found": true,
+        "title": "Bridging wire and gate cutting with ZX-calculus",
+        "families": [
+          "schumann",
+          "stollenwerk",
+          "ciani"
+        ],
+        "year": 2025,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2503.11494v4"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "preskill2018",
+      "doi": "10.22331/q-2018-08-06-79",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Quantum Computing in the NISQ era and beyond",
+        "families": [
+          "preskill"
+        ],
+        "year": 2018,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "peng2020",
+      "doi": "10.1103/PhysRevLett.125.150504",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Simulating Large Quantum Circuits on a Small Quantum Computer",
+        "families": [
+          "peng",
+          "harrow",
+          "ozols",
+          "wu"
+        ],
+        "year": 2020,
+        "flags": [],
+        "container": "Physical Review Letters"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "bravyi2016",
+      "doi": "10.1103/PhysRevX.6.021043",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Trading Classical and Quantum Computational Resources",
+        "families": [
+          "bravyi",
+          "smith",
+          "smolin"
+        ],
+        "year": 2016,
+        "flags": [],
+        "container": "Physical Review X"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "tang2021",
+      "doi": "10.1145/3445814.3446758",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "CutQC: using small Quantum computers for large Quantum circuit evaluations",
+        "families": [
+          "tang",
+          "tomesh",
+          "suchara",
+          "larson",
+          "martonosi"
+        ],
+        "year": 2021,
+        "flags": [],
+        "container": "Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "qiskitcutting",
+      "doi": "10.5281/zenodo.15102772",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Qiskit/qiskit-addon-cutting: 0.10.0",
+        "families": [
+          "jim garrison",
+          "caleb johnson",
+          "eric arellano",
+          "dharmash",
+          "ibrahim shehzad",
+          "saasha joshi",
+          "jen glick",
+          "owen l",
+          "seetharamiseelam",
+          "paul schweigert",
+          "arnau casau",
+          "das pemmaraju",
+          "hitomi takahashi",
+          "kevin j. sung",
+          "max rossmannek",
+          "rebecca dimock"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "Zenodo"
+      },
+      "registry": "datacite",
+      "title_score": 1.0,
+      "issues": [
+        "first author 'branczyk' not in ['jim garrison', 'caleb johnson', 'eric arellano', 'dharmash']"
+      ]
+    },
+    {
+      "key": "deza1997",
+      "doi": "10.1007/978-3-642-04295-9",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Geometry of Cuts and Metrics",
+        "families": [
+          "deza",
+          "laurent"
+        ],
+        "year": 1997,
+        "flags": [],
+        "container": "Algorithms and Combinatorics"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "lawler1966",
+      "doi": "10.1287/opre.14.4.699",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Branch-and-Bound Methods: A Survey",
+        "families": [
+          "lawler",
+          "wood"
+        ],
+        "year": 1966,
+        "flags": [],
+        "container": "Operations Research"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "kaibel2008",
+      "doi": "10.1007/s10107-006-0081-5",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Packing and partitioning orbitopes",
+        "families": [
+          "kaibel",
+          "pfetsch"
+        ],
+        "year": 2008,
+        "flags": [],
+        "container": "Mathematical Programming"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "mitarai2021",
+      "doi": "10.1088/1367-2630/abd7bc",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Constructing a virtual two-qubit gate by sampling single-qubit operations",
+        "families": [
+          "mitarai",
+          "fujii"
+        ],
+        "year": 2021,
+        "flags": [],
+        "container": "New Journal of Physics"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "mqtbench",
+      "doi": "10.22331/q-2023-07-20-1062",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "MQT Bench: Benchmarking Software and Design Automation Tools for Quantum Computing",
+        "families": [
+          "quetschlich",
+          "burgholzer",
+          "wille"
+        ],
+        "year": 2023,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "scip",
+      "doi": "10.48550/arXiv.2511.18580",
+      "eprint": "2511.18580",
+      "arxiv": {
+        "found": true,
+        "title": "The SCIP Optimization Suite 10.0",
+        "families": [
+          "hojny",
+          "besan\u00e7on",
+          "bestuzheva",
+          "borst",
+          "dion\u00edsio",
+          "ehls",
+          "eifler",
+          "ghannam",
+          "gleixner",
+          "g\u00f6\u00df",
+          "hoen",
+          "holly-ponientzietz",
+          "hulst",
+          "kamp",
+          "koch",
+          "kofler",
+          "lentz",
+          "l\u00fcbbecke",
+          "maher",
+          "meinhold",
+          "mexi",
+          "mohr",
+          "m\u00fchmer",
+          "patel",
+          "pfetsch",
+          "pokutta",
+          "groba",
+          "serrano",
+          "shinano",
+          "turner",
+          "vigerske",
+          "walter",
+          "weninger",
+          "xu"
+        ],
+        "year": 2025,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2511.18580v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "lian2023hmc",
+      "doi": "10.1038/s41598-023-45133-z",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Fast reconstruction algorithm based on HMC sampling",
+        "families": [
+          "lian",
+          "xu",
+          "zhu",
+          "fan",
+          "liu",
+          "shan"
+        ],
+        "year": 2023,
+        "flags": [],
+        "container": "Scientific Reports"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "brandhofer2024",
+      "doi": "10.1109/TQE.2023.3347106",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Optimal Partitioning of Quantum Circuits Using Gate Cuts and Wire Cuts",
+        "families": [
+          "brandhofer",
+          "polian",
+          "krsulich"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "IEEE Transactions on Quantum Engineering"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "nakamura2025",
+      "doi": "10.1103/xnw7-mtbd",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Improved sampling bounds and scalable partitioning for quantum circuit cutting beyond bipartitions",
+        "families": [
+          "nakamura",
+          "satoh",
+          "sanji"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "Physical Review A"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "frohler2026",
+      "doi": "10.48550/arXiv.2608.05287",
+      "eprint": "2608.05287",
+      "arxiv": {
+        "found": true,
+        "title": "Scalable Circuit Cutting: A Framework for Combined Gate and Wire Cuts Using Gate Groups",
+        "families": [
+          "fr\u00f6hler",
+          "stade",
+          "ufrecht",
+          "scherer",
+          "wille"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2608.05287v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "mosaiqc2026",
+      "doi": "10.48550/arXiv.2607.18888",
+      "eprint": "2607.18888",
+      "arxiv": {
+        "found": true,
+        "title": "MOSAIQC: Mixed-topology-aware Optimization for Scalable Approximate noise-Informed Quantum circuit Cutting",
+        "families": [
+          "mesman",
+          "tang",
+          "moller",
+          "chen",
+          "feld"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2607.18888v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "tw2s2026",
+      "doi": "10.48550/arXiv.2605.29723",
+      "eprint": "2605.29723",
+      "arxiv": {
+        "found": true,
+        "title": "Treewidth-Aware Gate Cut Selection for Reducing Transpilation Overhead on Superconducting Quantum Devices",
+        "families": [
+          "ebi",
+          "nishio",
+          "satoh"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2605.29723v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "pal2026noise",
+      "doi": "10.48550/arXiv.2604.24422",
+      "eprint": "2604.24422",
+      "arxiv": {
+        "found": true,
+        "title": "Noise-aware selection of circuit cutting strategies under hardware noise non-uniformity",
+        "families": [
+          "pal",
+          "majumdar",
+          "seshadri",
+          "ray",
+          "simmhan"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2604.24422v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "burgholzer2021qcec",
+      "doi": "10.1016/j.simpa.2020.100051",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "QCEC: A JKQ tool for quantum circuit equivalence checking",
+        "families": [
+          "burgholzer",
+          "wille"
+        ],
+        "year": 2021,
+        "flags": [],
+        "container": "Software Impacts"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "schmitt2025",
+      "doi": "10.22331/q-2025-02-18-1634",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Cutting circuits with multiple two-qubit unitaries",
+        "families": [
+          "schmitt",
+          "piveteau",
+          "sutter"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "mitarai2021overhead",
+      "doi": "10.22331/q-2021-01-28-388",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Overhead for simulating a non-local channel with local channels by quasiprobability sampling",
+        "families": [
+          "mitarai",
+          "fujii"
+        ],
+        "year": 2021,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "piveteau2022",
+      "doi": "10.1038/s41534-022-00517-3",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Quasiprobability decompositions with reduced sampling overhead",
+        "families": [
+          "piveteau",
+          "sutter",
+          "woerner"
+        ],
+        "year": 2022,
+        "flags": [],
+        "container": "npj Quantum Information"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "ufrecht2024",
+      "doi": "10.1103/PhysRevA.109.052440",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Optimal joint cutting of two-qubit rotation gates",
+        "families": [
+          "ufrecht",
+          "herzog",
+          "scherer",
+          "periyasamy",
+          "rietsch",
+          "plinge",
+          "mutschler"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "Physical Review A"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "piveteau2024",
+      "doi": "10.1109/TIT.2023.3310797",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Circuit Knitting With Classical Communication",
+        "families": [
+          "piveteau",
+          "sutter"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "IEEE Transactions on Information Theory"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "piveteau2025sideinfo",
+      "doi": "10.1103/38mx-36k6",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Circuit cutting with classical side information",
+        "families": [
+          "piveteau",
+          "schmitt",
+          "sutter"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "Physical Review Research"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "brenner2025",
+      "doi": "10.1109/TIT.2025.3601047",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Optimal Wire Cutting With Classical Communication",
+        "families": [
+          "brenner",
+          "piveteau",
+          "sutter"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "IEEE Transactions on Information Theory"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "harrowlowe2025",
+      "doi": "10.1103/PRXQuantum.6.010316",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Optimal Quantum Circuit Cuts with Application to Clustered Hamiltonian Simulation",
+        "families": [
+          "harrow",
+          "lowe"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "PRX Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "circuitfolding2025",
+      "doi": "10.1109/ICCAD66269.2025.11240933",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Circuit Folding: Scalable and Graph-Based Circuit Cutting via Modular Structure Exploitation",
+        "families": [
+          "kan",
+          "li",
+          "wang",
+          "mouradian",
+          "mao"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "2025 IEEE/ACM International Conference On Computer Aided Design (ICCAD)"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "idan2026",
+      "doi": "10.48550/arXiv.2604.23700",
+      "eprint": "2604.23700",
+      "arxiv": {
+        "found": true,
+        "title": "Quantum Circuit Cutting: Complexity and Optimization",
+        "families": [
+          "idan",
+          "zahavi",
+          "mentovich",
+          "cohen",
+          "zaks"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2604.23700v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "tamura2026",
+      "doi": "10.48550/arXiv.2603.26278",
+      "eprint": "2603.26278",
+      "arxiv": {
+        "found": true,
+        "title": "Decomposition of Multi-Qubit Gates for Circuit Cutting",
+        "families": [
+          "tamura",
+          "kashimata",
+          "hamakawa",
+          "tatsumura",
+          "imai"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2603.26278v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "hart2026",
+      "doi": "10.48550/arXiv.2609.30141",
+      "eprint": "2609.30141",
+      "arxiv": {
+        "found": true,
+        "title": "Optimal Two-Qubit Gate-Cutting Cost and Measures of Nonlocality",
+        "families": [
+          "hart"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2609.30141v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "mengoni2026",
+      "doi": "10.1140/epjqt/s40507-026-00513-y",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Efficient gate reordering for Distributed Quantum Compiling in data centers",
+        "families": [
+          "mengoni",
+          "nadalin",
+          "rennela",
+          "rotureau",
+          "darras",
+          "laurat",
+          "diamanti",
+          "lavdas"
+        ],
+        "year": 2026,
+        "flags": [],
+        "container": "EPJ Quantum Technology"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "certicut_zenodo",
+      "doi": "10.5281/zenodo.21991465",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "CertiCut",
+        "families": [
+          "phung",
+          "bui"
+        ],
+        "year": 2026,
+        "flags": [],
+        "container": "Zenodo"
+      },
+      "registry": "datacite",
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "ufrecht2023",
+      "doi": "10.22331/q-2023-10-23-1147",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Cutting multi-control quantum gates with ZX calculus",
+        "families": [
+          "ufrecht",
+          "periyasamy",
+          "rietsch",
+          "scherer",
+          "plinge",
+          "mutschler"
+        ],
+        "year": 2023,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "lowe2023",
+      "doi": "10.22331/q-2023-03-02-934",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Fast quantum circuit cutting with randomized measurements",
+        "families": [
+          "lowe",
+          "medvidovi\u0107",
+          "hayes",
+          "o&apos;riordan",
+          "bromley",
+          "arrazola",
+          "killoran"
+        ],
+        "year": 2023,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "li2024",
+      "doi": "10.1109/QCE60285.2024.00023",
+      "eprint": "2410.20313",
+      "crossref": {
+        "found": true,
+        "title": "Efficient Circuit Wire Cutting Based on Commuting Groups",
+        "families": [
+          "li",
+          "kulkarni",
+          "chen",
+          "guan",
+          "jiang",
+          "xie",
+          "xu",
+          "chaudhary"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "2024 IEEE International Conference on Quantum Computing and Engineering (QCE)"
+      },
+      "arxiv": {
+        "found": true,
+        "title": "Efficient Circuit Wire Cutting Based on Commuting Groups",
+        "families": [
+          "li",
+          "kulkarni",
+          "chen",
+          "guan",
+          "jiang",
+          "xie",
+          "xu",
+          "chaudhary"
+        ],
+        "year": 2024,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2410.20313v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "shotqc2024",
+      "doi": "10.48550/arXiv.2412.17704",
+      "eprint": "2412.17704",
+      "arxiv": {
+        "found": true,
+        "title": "ShotQC: Reducing Sampling Overhead in Quantum Circuit Cutting",
+        "families": [
+          "chen",
+          "chen",
+          "chiou",
+          "jiang"
+        ],
+        "year": 2024,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2412.17704v4"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "golden2023",
+      "doi": "10.1109/QCE57702.2023.00012",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Online Detection of Golden Circuit Cutting Points",
+        "families": [
+          "chen",
+          "hansen",
+          "li",
+          "orenstein",
+          "kulkarni",
+          "chaudhary",
+          "guan",
+          "liu",
+          "zhang",
+          "xu"
+        ],
+        "year": 2023,
+        "flags": [],
+        "container": "2023 IEEE International Conference on Quantum Computing and Engineering (QCE)"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "gentinetta2024",
+      "doi": "10.22331/q-2024-03-21-1296",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Overhead-constrained circuit knitting for variational quantum dynamics",
+        "families": [
+          "gentinetta",
+          "metz",
+          "carleo"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "Quantum"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "carrera2024",
+      "doi": "10.1038/s41586-024-08178-2",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Combining quantum processors with real-time classical communication",
+        "families": [
+          "carrera vazquez",
+          "tornow",
+          "rist\u00e8",
+          "woerner",
+          "takita",
+          "egger"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "Nature"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "scaleqc2022",
+      "doi": "10.48550/arXiv.2207.00933",
+      "eprint": "2207.00933",
+      "arxiv": {
+        "found": true,
+        "title": "ScaleQC: A Scalable Framework for Hybrid Computation on Quantum and Classical Processors",
+        "families": [
+          "tang",
+          "martonosi"
+        ],
+        "year": 2022,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2207.00933v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "fitcut2024",
+      "doi": "10.1109/QCE60285.2024.00127",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Scalable Circuit Cutting and Scheduling in a Resource-Constrained and Distributed Quantum System",
+        "families": [
+          "kan",
+          "du",
+          "palma",
+          "stein",
+          "liu",
+          "wei",
+          "chen",
+          "li",
+          "mao"
+        ],
+        "year": 2024,
+        "flags": [],
+        "container": "2024 IEEE International Conference on Quantum Computing and Engineering (QCE)"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "eslaminia2026",
+      "doi": "10.1109/TQE.2026.3690593",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Reducing Maximum Subcircuits Depth in Quantum Circuit Cutting",
+        "families": [
+          "eslaminia",
+          "le beux"
+        ],
+        "year": 2026,
+        "flags": [],
+        "container": "IEEE Transactions on Quantum Engineering"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "cutreg2025",
+      "doi": "10.1109/QCE65121.2025.10302",
+      "eprint": "2506.14858",
+      "crossref": {
+        "found": true,
+        "title": "Cutreg: a Loss Regularizer for Enhancing the Scalability of Qml Via Adaptive Circuit Cutting",
+        "families": [
+          "periyasamy",
+          "ufrecht",
+          "scherer",
+          "mauerer"
+        ],
+        "year": 2025,
+        "flags": [],
+        "container": "2025 IEEE International Conference on Quantum Computing and Engineering (QCE)"
+      },
+      "arxiv": {
+        "found": true,
+        "title": "CutReg: A loss regularizer for enhancing the scalability of QML via adaptive circuit cutting",
+        "families": [
+          "periyasamy",
+          "ufrecht",
+          "scherer",
+          "mauerer"
+        ],
+        "year": 2025,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2506.14858v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "sleator1995",
+      "doi": "10.1103/PhysRevLett.74.4087",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Realizable Universal Quantum Logic Gates",
+        "families": [
+          "sleator",
+          "weinfurter"
+        ],
+        "year": 1995,
+        "flags": [],
+        "container": "Physical Review Letters"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "barenco1995",
+      "doi": "10.1103/PhysRevA.52.3457",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Elementary gates for quantum computation",
+        "families": [
+          "barenco",
+          "bennett",
+          "cleve",
+          "divincenzo",
+          "margolus",
+          "shor",
+          "sleator",
+          "smolin",
+          "weinfurter"
+        ],
+        "year": 1995,
+        "flags": [],
+        "container": "Physical Review A"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "quartz2022",
+      "doi": "10.1145/3519939.3523433",
+      "eprint": "",
+      "crossref": {
+        "found": true,
+        "title": "Quartz: superoptimization of Quantum circuits",
+        "families": [
+          "xu",
+          "li",
+          "padon",
+          "lin",
+          "pointing",
+          "hirth",
+          "ma",
+          "palsberg",
+          "aiken",
+          "acar",
+          "jia"
+        ],
+        "year": 2022,
+        "flags": [],
+        "container": "Proceedings of the 43rd ACM SIGPLAN International Conference on Programming Language Design and Implementation"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "qweaver2026",
+      "doi": "10.48550/arXiv.2611.23786",
+      "eprint": "2611.23786",
+      "arxiv": {
+        "found": true,
+        "title": "QWeaver: Quantum Circuit Cut Workflow with MLIR-based Compiler, Runtime, and Weaver Hybrid Tasks",
+        "families": [
+          "miniskar",
+          "wong",
+          "leyton-ortega",
+          "afrose",
+          "vetter",
+          "humble"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2611.23786v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    },
+    {
+      "key": "liu2026sace",
+      "doi": "10.48550/arXiv.2610.14580",
+      "eprint": "2610.14580",
+      "arxiv": {
+        "found": true,
+        "title": "Entanglement-Capability-Aware Finite-Bond Circuit Cutting for Distributed Quantum Computing",
+        "families": [
+          "liu",
+          "jiang",
+          "liu",
+          "he",
+          "shang",
+          "guo",
+          "chen"
+        ],
+        "year": 2026,
+        "flags": [],
+        "versions": "http://arxiv.org/abs/2610.14580v1"
+      },
+      "title_score": 1.0,
+      "issues": []
+    }
+  ],
+  "num_entries": 50,
+  "num_with_issues": 1
+}

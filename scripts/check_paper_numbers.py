@@ -1,0 +1,239 @@
+"""Check the numbers in the paper against the stored results.
+
+Two checks:
+
+1. Tables.  ``--reference DIR`` compares every number in ``paper/tables/*.tex`` of this
+   checkout with the same file under ``DIR/paper/tables`` (for example a clean clone after
+   ``reproduce_all.py``).  Without ``--reference`` the tables are regenerated into a temporary
+   copy of the repository and compared with the committed ones.
+2. Text.  Numbers quoted in the prose of ``certicut.tex`` and ``supplementary.tex`` (and the
+   hand-typed Table II) are recomputed from the JSON files under ``results/`` and must appear
+   in the TeX exactly as printed.
+
+Exit code 1 on any mismatch.
+
+    python scripts/check_paper_numbers.py
+    python scripts/check_paper_numbers.py --reference /path/to/clean/clone
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+NUM = re.compile(r"-?\d+(?:\{,\}\d{3})*(?:\.\d+)?")
+
+
+# ---------------------------------------------------------------- tables
+def numbers(tex: str) -> list[str]:
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+    tex = re.sub(r"\\(?:label|ref|sref|mref|cite|eqref)\{[^}]*\}", "", tex)
+    return [m.group(0).replace("{,}", ",") for m in NUM.finditer(tex)]
+
+
+def compare_tables(mine: Path, ref: Path) -> list[str]:
+    bad = []
+    names = sorted({p.name for p in mine.glob("*.tex")} | {p.name for p in ref.glob("*.tex")})
+    for name in names:
+        a, b = mine / name, ref / name
+        if not a.exists() or not b.exists():
+            bad.append(f"{name}: present in only one tree")
+            continue
+        na, nb = numbers(a.read_text(encoding="utf-8")), numbers(b.read_text(encoding="utf-8"))
+        if na != nb:
+            diffs = [(i, x, y) for i, (x, y) in enumerate(zip(na, nb)) if x != y][:5]
+            bad.append(f"{name}: {len(na)} vs {len(nb)} numbers; first differences {diffs}")
+    print(f"tables: compared {len(names)} files, {len(bad)} differ")
+    return bad
+
+
+def regenerate_tables() -> Path:
+    tmp = Path(tempfile.mkdtemp(prefix="certicut_tables_"))
+    for sub in ("certicut", "scripts", "results", "paper"):
+        src = ROOT / sub
+        if src.exists():
+            shutil.copytree(src, tmp / sub, ignore=shutil.ignore_patterns("*.pdf", "*.aux", "*.log", "__pycache__"))
+    for script in ("make_paper_tables.py", "export_benchmark_definitions.py"):
+        subprocess.run([sys.executable, str(tmp / "scripts" / script)], cwd=tmp, check=True,
+                       env={**__import__("os").environ, "PYTHONPATH": str(tmp)}, stdout=subprocess.DEVNULL)
+    return tmp
+
+
+# ---------------------------------------------------------------- prose
+def load(rel: str) -> dict:
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def thou(x: float) -> str:
+    return f"{x:,.0f}".replace(",", "{,}")
+
+
+def pow10(log_e: float, d: int = 1) -> str:
+    return f"10^{{{log_e / math.log(10):.{d}f}}}"
+
+
+def sci(x: float) -> str:
+    e = int(math.floor(math.log10(x)))
+    return f"{x / 10**e:.1f}\\times10^{e}"
+
+
+def claims() -> list[tuple[str, str, str]]:
+    """(file, label, TeX snippet that must appear)."""
+    out: list[tuple[str, str, str]] = []
+    M, S = "certicut.tex", "supplementary.tex"
+
+    # Table II (hand-typed) from the normalization-limits run
+    nl = load("results/audits/normalization_limits_extended.json")
+    for c in nl["multiqubit_ccp_witness"]["cases"]:
+        k = c["pipelines"]["raw"]["comparison"]
+        row = " & ".join(f"{k[f]:,.2f}".replace(",", "{,}") for f in ("Gamma_a", "Gamma_b", "R_a_to_b", "R_b_to_a"))
+        out.append((M, f"Table II CCP/CCZ alpha={c['alpha_label']}", row))
+    k = nl["algorithmic_toffoli_carry_fanout"]["pipelines"]["raw"]["comparison"]
+    out.append((M, "Table II Toffoli carry-fanout",
+                " & ".join(f"{k[f]:,.2f}".replace(",", "{,}") for f in ("Gamma_a", "Gamma_b", "R_a_to_b", "R_b_to_a"))))
+
+    # RACF benchmark (main Table IV discussion)
+    b = {x["name"]: x for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]}
+    g = lambda n, k: b[n][k]["gamma"]  # noqa: E731
+    lc = lambda n, k: b[n][k]["log_cost"]  # noqa: E731
+    out += [
+        (M, "CCP(pi/4) compiled", f"${g('CCP(pi/4)*RZZ', 'fixed_qiskit_opt3'):.1f}$"),
+        (M, "CCP(pi/4) best fixed", f"${b['CCP(pi/4)*RZZ']['fixed_rep_A']['gamma']:.2f}$"),
+        (M, "carry-fanout compiled", f"${thou(g('Toffoli carry-fanout', 'fixed_qiskit_opt3'))}$ after compilation"),
+        (M, "carry-fanout best fixed", f"to ${g('Toffoli carry-fanout', 'fixed_rep_A'):.0f}$ with the best fixed"),
+        (M, "carry-fanout ZX 0-anc", f"${g('Toffoli carry-fanout', 'racf_ufrecht_0anc'):.2f}$ with an ancilla-free"),
+        (M, "carry-fanout ZX 1-anc", f"gives ${g('Toffoli carry-fanout', 'racf_schumann_1anc'):.0f}$"),
+        (M, "Grover n=4 compiled", f"${pow10(lc('Grover 1-iter (n=4)', 'fixed_qiskit_opt3'))}$ to"),
+        (M, "Grover n=4 ZX 0-anc", f"${thou(g('Grover 1-iter (n=4)', 'racf_ufrecht_0anc'))}$ without ancillas"),
+        (M, "Grover n=4 ZX 1-anc", f"to ${g('Grover 1-iter (n=4)', 'racf_schumann_1anc'):.0f}$ with one"),
+        (M, "Cuccaro 3b find_cuts", f"${sci(g('Cuccaro adder 3b (n=8)', 'qiskit_find_cuts_wire_lo'))}$"),
+        (M, "Cuccaro 3b ZX 0-anc", f"${pow10(lc('Cuccaro adder 3b (n=8)', 'racf_ufrecht_0anc'))}$"),
+        (M, "Cuccaro 3b ZX 1-anc +w", f"${sci(g('Cuccaro adder 3b (n=8)', 'racf_schumann_1anc'))}$"),
+    ]
+    for n in (5, 6):
+        name = f"Grover 1-iter (n={n})"
+        before = lc(name, "racf_sw_only_0anc_logical_input")
+        after = lc(name, "racf_sw_only_0anc")
+        out.append((M, f"Grover n={n} SW logical->unified", f"${pow10(before)}$ to ${pow10(after)}$ at $n={n}$"))
+    ratio = math.exp(lc("Grover 1-iter (n=6)", "racf_sw_only_0anc_logical_input")
+                     - lc("Grover 1-iter (n=6)", "fixed_qiskit_opt3"))
+    out.append((M, "Grover n=6 old gap", f"${ratio:.3f}$ times worse"))
+    modes = ("racf_sw_only_0anc", "racf_ufrecht_0anc", "racf_schumann_1anc", "racf_schumann_1anc_counted")
+    tmax = max(x[m]["runtime_s"] for x in b.values() for m in modes if m in x)
+    out.append((M, "max SCIP time Table IV", f"under ${math.ceil(tmax * 10) / 10:.1f}$~s"))
+
+    # Hardware gate sets (main Table III discussion)
+    hw = {x["name"]: x for x in load("results/racf/racf_phase2_hardware_bases.json")["benchmarks"]}
+    h8 = hw["Heisenberg ladder n=8"]["bases"]
+    out.append((M, "Heisenberg n=8 RZZ", f"from ${math.exp(h8['rzz_continuous']['prim_log_cost']):.0f}$ with $R_{{ZZ}}$"))
+    out.append((M, "Heisenberg n=8 sqrt-iSWAP", f"${pow10(h8['google_siswap']['prim_log_cost'])}$ with"))
+    mq = [x for x in hw.values() if x["summary"]["has_multi_qubit_gates"]]
+    n_mq, n_all = len(mq), len(hw)
+    differ = sum(x["summary"]["cons_spread_log"] > 1e-7 for x in mq)
+    reg3 = sum(x["regret_consolidated"]["regime"].startswith("III") for x in mq)
+    better = sum(x["summary"]["racf_portfolio_2q_vs_best_cons_log"] < -1e-7 for x in mq)
+    out += [
+        (M, "mq cons. optimum differs", f"On {differ} of {n_mq} circuits the consolidated optimum"),
+        (M, "mq Regime III", f"{reg3} of {n_mq} have disjoint"),
+        (M, "RACF 2q strictly better", f"strictly better on {better} of {n_mq}"),
+        (M, "exec consolidated", f"Consolidation reaches {sum(x['summary']['executable_consolidated'] for x in hw.values())} of {n_all}"),
+        (M, "exec RACF 0-anc", f"also reaches {sum(x['summary']['executable_zero_ancilla'] for x in hw.values())} of {n_all}"),
+        (M, "exec RACF 1-anc", f"RACF reaches {sum(x['summary']['executable'] for x in hw.values())} of {n_all}"),
+    ]
+
+    # Finite-shot study (main Fig. 4 discussion)
+    fs = load("results/racf/racf_phase3_finite_shot.json")
+    sm = fs["summary"]
+    out.append((M, "points inside CI", f"on {sm['inside_ci']} of {sm['num_points']} points"))
+    out.append((M, "median |log ratio|", f"$|\\log(\\text{{observed}}/\\text{{predicted}})|={sm['median_abs_log_ratio']:.3f}$"))
+    out.append((M, "max |log ratio|", f"maximum ${sm['max_abs_log_ratio']:.2f}$"))
+    for setting, label in (("ideal", "without noise"), ("noisy", "with noise")):
+        r = np.array([np.mean(np.square(x[setting]["errors"])) / x[setting]["predicted_rmse"] ** 2 for x in fs["records"]])
+        se = r.std(ddof=1) / np.sqrt(r.size)
+        out.append((M, f"MSE ratio {setting}", f"${r.mean():.2f}\\pm{se:.2f}$ {label}"))
+    comps = [c for c in fs["comparisons"] if c["sqrt_gamma_ratio"] > 1 + 1e-9]
+    excl = sum(c["ratio_ci95"][0] > 1 for c in comps)
+    out.append((M, "comparisons excluding 1", f"excludes~1 in {excl} of them"))
+    out.append((M, "plan comparisons", f"giving {len(comps)} plan comparisons"))
+    cc = {(c["case"], c["observable_name"], c["setting"]): c for c in fs["comparisons"]}
+    out.append((M, "CCP(pi/4) X0X3 ratio", f"${cc[('CCP(pi/4)*RZZ', 'X_0 X_{n-1}', 'ideal')]['observed_ratio']:.1f}\\times$"))
+    m8 = cc[("Modular CCP(pi/4) n=8", "Z^n", "ideal")]
+    out.append((M, "modular Z^8 ratios", f"predicted ratio is ${m8['predicted_ratio']:.2f}$ but the observed ratio is ${m8['observed_ratio']:.2f}$"))
+    out.append((M, "modular Z^8 CI", f"${m8['ratio_ci95'][0]:.2f}$--${m8['ratio_ci95'][1]:.2f}$"))
+
+    # Seed check (main VI-D and Supplementary)
+    sc = load("results/racf/finite_shot_seed_check.json")
+    cs = sc["classical_summary"]
+    out.append((M, "classical MSE ratio", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
+    out.append((M, "fresh block mean", f"gives ${sc['aer_fresh_block']['mean_mse_ratio']:.2f}$"))
+    aer = sorted(a["mse_ratio"] for a in sc["aer"])
+    out.append((M, "1000-trial range", f"${aer[0]:.2f}$--${aer[-1]:.2f}$"))
+    out.append((S, "classical min-max", f"{cs['min']:.3f}"))
+    out.append((S, "classical max", f"{cs['max']:.3f}"))
+    null = sc["null_100_trials"]
+    out.append((S, "null 1% quantile", f"{null['mean_of_24_quantiles']['0.01']:.2f}"))
+    out.append((S, "main-run mean", f"{null['main_run_mean']:.3f}"))
+    fb = sc["aer_fresh_block"]
+    out.append((S, "fresh block mean+-se", f"${fb['mean_mse_ratio']:.2f}\\pm{fb['se']:.2f}$"))
+    for a in sc["aer"]:
+        lo, hi = a["ci95"]
+        out.append((S, f"1000 trials {a['case']} {a['plan']}", f"${a['mse_ratio']:.2f}$ $[{lo:.2f},{hi:.2f}]$"))
+
+    # Amortization (main Table V discussion)
+    runs = load("results/stability/amortization.json")["runs"]
+    sp = [r["cert"]["speedup"] for r in runs]
+    steps = sum(r["steps"] for r in runs)
+    cert = sum(r["cert"]["certified_steps"] for r in runs)
+    out += [
+        (M, "median speedup", f"median speedup is ${median(sp):.1f}\\times$"),
+        (M, "speedup range", f"from ${min(sp):.1f}\\times$ to ${max(sp):.1f}\\times$"),
+        (M, "total steps", f"have {steps:,} optimizer steps"),
+        (M, "certified steps", f"on {cert:,} of them"),
+        (M, "re-solved steps", f"other {steps - cert} steps"),
+    ]
+    return out
+
+
+def check_prose() -> list[str]:
+    texts = {f: re.sub(r"\s+", " ", (ROOT / "paper" / f).read_text(encoding="utf-8"))
+             for f in ("certicut.tex", "supplementary.tex")}
+    bad = []
+    cl = claims()
+    for f, label, snippet in cl:
+        if re.sub(r"\s+", " ", snippet) not in texts[f]:
+            bad.append(f"{f}: {label}: expected '{snippet}' not found")
+    print(f"text: checked {len(cl)} quoted numbers, {len(bad)} not found")
+    return bad
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--reference", type=Path, help="tree whose paper/tables to compare against")
+    ap.add_argument("--skip-tables", action="store_true")
+    a = ap.parse_args()
+    bad: list[str] = []
+    if not a.skip_tables:
+        other = a.reference if a.reference else regenerate_tables()
+        bad += compare_tables(ROOT / "paper" / "tables", other / "paper" / "tables")
+        if not a.reference:
+            shutil.rmtree(other, ignore_errors=True)
+    bad += check_prose()
+    for line in bad:
+        print("  MISMATCH", line)
+    print("all numbers match" if not bad else f"{len(bad)} mismatches")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

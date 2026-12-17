@@ -1,0 +1,47 @@
+% Compile: pdflatex -interaction=nonstopmode -halt-on-error fig_pipeline.tex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{natblue}{HTML}{1F4E79}
+\definecolor{natfill}{HTML}{EBF2F9}
+\definecolor{expred}{HTML}{B33A2B}
+\definecolor{expfill}{HTML}{FBECE9}
+\definecolor{okgreen}{HTML}{2E6B3A}
+\definecolor{okfill}{HTML}{E9F3EA}
+\definecolor{ink}{HTML}{1E1E1E}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={draw=ink,rounded corners=2pt,fill=white,minimum height=11mm,text width=25mm,align=center,line width=.5pt},
+  flow/.style={-{Stealth[length=2.2mm]},line width=.6pt,draw=ink},
+  tag/.style={rounded corners=2pt,font=\sffamily\scriptsize,align=left,inner sep=3pt,text width=36mm},
+]
+\node[box] (hl) {High-level circuit\\{\scriptsize (CCX, MCP, RZZ, \dots)}};
+\node[box,right=8mm of hl] (low) {Lowering to a\\hardware gate set};
+\node[box,right=8mm of low] (cons) {Two-qubit block\\consolidation};
+\node[box,right=8mm of cons] (graph) {Weighted\\interaction graph};
+\node[box,right=8mm of graph] (cut) {Cut finder\\{\scriptsize (MIP / Qiskit search)}};
+\draw[flow] (hl) -- (low);
+\draw[flow] (low) -- (cons);
+\draw[flow] (cons) -- (graph);
+\draw[flow] (graph) -- (cut);
+
+\node[tag,draw=expred!70,fill=expfill,below=5.5mm of low] (t1)
+  {\textbf{Primitive sensitivity}\\CZ, ECR, $\sqrt{\mathrm{iSWAP}}$, RZZ give different weights (Sect.~VI)};
+\node[tag,draw=okgreen!70,fill=okfill,below=5.5mm of cons,xshift=4mm] (t2)
+  {\textbf{Removed} for two-qubit circuits (Prop.~2, Sect.~VI)};
+\node[tag,draw=expred!70,fill=expfill,below=5.5mm of graph,xshift=8mm] (t3)
+  {\textbf{Multi-qubit sensitivity}\\survives every tested local pass (Thm.~1)};
+\draw[densely dotted,draw=expred!80,line width=.55pt] (t1.north) -- (low.south);
+\draw[densely dotted,draw=okgreen!80,line width=.55pt] (t2.north -| cons.south) -- (cons.south);
+\draw[densely dotted,draw=expred!80,line width=.55pt] (t3.north -| graph.south) -- (graph.south);
+
+% RACF bypass
+\coordinate (a) at ($(hl.north)+(0,4mm)$);
+\coordinate (b) at ($(cut.north)+(0,4mm)$);
+\draw[-{Stealth[length=2.4mm]},line width=1.1pt,draw=okgreen] (hl.north) -- (a) -- node[above,font=\sffamily\small,text=okgreen]
+  {\textbf{RACF}: choose each multi-qubit decomposition jointly with the partition (Sect.~V)} (b) -- (cut.north);
+\end{tikzpicture}
+\end{document}

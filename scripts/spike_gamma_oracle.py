@@ -60,7 +60,9 @@ if __name__ == '__main__':
     # ponytail: reuse the spike's case generator; no new benchmark framework.
     spike.OUT = spike.ROOT/'results/upgrade_2026/gamma_oracle_audit.json'
     if spike.OUT.exists():
-        raise FileExistsError(f'Remove {spike.OUT} explicitly before rerunning')
+        # spike.main() resumes from an existing file; a rerun must start from scratch.
+        print(f'regenerating {spike.OUT} (previous copy is in git)', flush=True)
+        spike.OUT.unlink()
     spike.evaluate = audit
     spike.main()
     payload = json.loads(spike.OUT.read_text())

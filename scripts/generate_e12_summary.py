@@ -103,14 +103,16 @@ def main() -> None:
     manuscript_text = manuscript.read_text(encoding="utf-8")
     begin = "% BEGIN GENERATED E12 ROWS"
     end = "% END GENERATED E12 ROWS"
-    if begin not in manuscript_text or end not in manuscript_text:
-        raise SystemExit("manuscript generated-row markers missing")
-    before, rest = manuscript_text.split(begin, 1)
-    _, after = rest.split(end, 1)
-    manuscript.write_text(
-        before + begin + "\n" + rows_text + end + after,
-        encoding="utf-8",
-    )
+    if begin in manuscript_text and end in manuscript_text:
+        before, rest = manuscript_text.split(begin, 1)
+        _, after = rest.split(end, 1)
+        manuscript.write_text(
+            before + begin + "\n" + rows_text + end + after,
+            encoding="utf-8",
+        )
+    else:
+        # The TQE manuscript reports E12 in supplement Table S3 instead of inline rows.
+        print("note: no generated-row markers in paper/certicut.tex; wrote", TABLE.relative_to(ROOT))
     print(json.dumps(summary, indent=2))
 
 

@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use CertiCut or its released data, please cite the accompanying manuscript and archived release."
 title: "CertiCut"
 type: software
+version: "4.0.0"
 authors:
   - family-names: "Phung"
     given-names: "Trong Hung"
@@ -15,7 +16,7 @@ identifiers:
 license: MIT
 preferred-citation:
   type: generic
-  title: "Representation-Sensitive Circuit Cutting: Block Normalization and Its Limits"
+  title: "Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It"
   authors:
     - family-names: "Phung"
       given-names: "Trong Hung"

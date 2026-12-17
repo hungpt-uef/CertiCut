@@ -95,21 +95,40 @@ scripts/*
 !scripts/audit_qft_exact_sets.py
 !scripts/audit_qpe14_exact.py
 !scripts/check_paper_qpe_witness.py
-!scripts/run_canonical_benchmarks.py
-!scripts/run_block_consolidation_audit.py
-!scripts/run_weyl_oracle_audit.py
-!scripts/run_normalization_limits_audit.py
-!scripts/run_scale_swap_qaoa_audit.py
-!scripts/run_finite_shot_and_find_cuts_audit.py
+!scripts/run_benchmarks.py
+!scripts/run_grover_statevector_check.py
+!scripts/run_block_consolidation_benchmark.py
+!scripts/run_weyl_cost_check.py
+!scripts/run_normalization_limits_benchmark.py
+!scripts/run_scale_swap_qaoa_benchmark.py
+!scripts/run_finite_shot_and_find_cuts.py
+!scripts/run_taxonomy_and_scaling_benchmark.py
 !scripts/spike_block_regrouping.py
 !scripts/spike_gamma_oracle.py
 !scripts/spike_normalization_limits.py
 !scripts/spike_commuting_witness.py
 !scripts/spike_followup.py
 !scripts/summarize_followup.py
+!scripts/run_racf_benchmark.py
+!scripts/run_racf_phase2_hardware_bases.py
+!scripts/run_racf_phase3_finite_shot.py
+!scripts/run_racf_phase2_supplement.py
+!scripts/run_locc_wire_cut_check.py
+!scripts/run_stability_amortization.py
+!scripts/reproduce_all.py
+!scripts/verify_references.py
+!scripts/make_paper_tables.py
+!scripts/make_ieee_bib.py
+!scripts/export_benchmark_definitions.py
+!scripts/run_finite_shot_seed_check.py
+!scripts/check_paper_numbers.py
+!scripts/audit_references_live.py
 
 # Local submission deliverables
 submission/
 
 # Local research reports
 docs/
+
+# Archived pre-revision submission packages (kept locally, not versioned)
+archive/
