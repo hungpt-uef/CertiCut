@@ -10,9 +10,13 @@ For each plan / observable / noise setting we
   1. enumerate every QPD term (exact, no truncation) and check gamma^2 against the optimizer's Gamma;
   2. compute exact per-fragment expectations mu_{i,f} (Aer density matrix, deferred measurement);
   3. predict RMSE from the exact pooled-variance formula (+ noise bias);
-  4. run the standard pooled multinomial QPD Monte Carlo (N_MC = 1365, 100 seeds) with Aer SamplerV2
+  4. run the standard pooled multinomial QPD Monte Carlo (N_MC = 1365, 200 trials) with Aer SamplerV2
      on the actual mid-circuit-measurement fragment circuits and report observed RMSE with a
      bootstrap CI.
+Seeds: every (case, plan, observable, noise setting) has its own stream,
+SeedSequence(SEED_ROOT, spawn_key=(case, plan, observable, setting)).spawn(trials), so all points are
+independent. --legacy-seeds reproduces the first run (integer trial seeds 0..trials-1 shared by all
+points; archived as racf_phase3_finite_shot_seeds0-99.json).
 Outputs: results/racf/racf_phase3_finite_shot.json, RACF_PHASE3_REPORT.md, fig_phase3_rmse_parity.{pdf,png}.
 """
 
@@ -58,7 +62,10 @@ from certicut.qiskit_bridge.finite_shot_prediction import (  # noqa: E402
 
 OUT_DIR = ROOT / "results" / "racf"
 N_MC = 1365
-NUM_TRIALS = 100
+NUM_TRIALS = 200
+SEED_ROOT = 20261217
+PLAN_INDEX = {"fixed": 0, "racf": 1}
+SETTING_INDEX = {"ideal": 0, "noisy": 1}
 MAX_TERMS = 2000
 P1, P2 = 1e-3, 1e-2
 
@@ -205,10 +212,15 @@ def _job(payload: dict[str, Any]) -> dict[str, Any]:
             predicted_mc_variance(terms.coefficients, terms.mu_ideal, N_MC)
             - predicted_mc_variance_two_fragment_closed_form(terms.coefficients, terms.mu_ideal, N_MC)
         )
-    seeds = list(range(payload["trials"]))
     for setting, noisy in (("ideal", False), ("noisy", True)):
         pred = predict_rmse(terms, N_MC, noisy=noisy)
-        est = run_mc_trials(terms, n_mc=N_MC, seeds=seeds, noise_model=noise if noisy else None)
+        model = noise if noisy else None
+        if payload["seed_key"] is None:  # legacy: integer seeds shared by every point
+            est = run_mc_trials(terms, n_mc=N_MC, seeds=list(range(payload["trials"])), noise_model=model)
+        else:
+            root = np.random.SeedSequence(SEED_ROOT, spawn_key=(*payload["seed_key"], SETTING_INDEX[setting]))
+            est = run_mc_trials(terms, n_mc=N_MC, trial_seed_sequences=root.spawn(payload["trials"]),
+                                noise_model=model)
         err = est - terms.reference
         lo, hi = bootstrap_rmse_ci(err)
         out[setting] = {
@@ -271,8 +283,9 @@ def write_report(data: dict[str, Any], path: Path) -> None:
     lines = [
         "# RACF Phase 3 - finite-shot and noisy validation (Sec. 6.3)",
         "",
-        f"Protocol: pooled multinomial QPD Monte Carlo, N_MC = {N_MC}, {data['protocol']['trials']} seeded trials (multinomial rng 10000+seed, "
-        f"every fragment subexperiment run as its own Aer SamplerV2 job with an independent seed). "
+        f"Protocol: pooled multinomial QPD Monte Carlo, N_MC = {N_MC}, {data['protocol']['trials']} trials; seeds: "
+        f"{data['protocol'].get('seeds', 'multinomial rng 10000+seed, shared by all points')}. "
+        f"Every fragment subexperiment runs as its own Aer SamplerV2 job with its own seed. "
         f"Noise: depolarizing p1 = {P1} on rz/sx/x, p2 = {P2} on cx, no readout error. "
         "Predicted RMSE = sqrt(exact pooled variance + bias^2) from exact (density-matrix) fragment expectations. "
         "Observed RMSE CI: 10,000-resample bootstrap (seed 2026).",
@@ -364,18 +377,22 @@ def main() -> None:
     ap.add_argument("--trials", type=int, default=NUM_TRIALS)
     ap.add_argument("--output", default=str(OUT_DIR / "racf_phase3_finite_shot.json"))
     ap.add_argument("--report", default=str(OUT_DIR / "RACF_PHASE3_REPORT.md"))
+    ap.add_argument("--figure", default=str(OUT_DIR / "fig_phase3_rmse_parity"),
+                    help="figure path without extension (.pdf and .png are written)")
+    ap.add_argument("--legacy-seeds", action="store_true",
+                    help="integer trial seeds 0..trials-1 shared by all points (first run)")
     ap.add_argument("--report-only", action="store_true", help="regenerate report and figure from --output JSON")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if args.report_only:
         data = json.loads(Path(args.output).read_text(encoding="utf-8"))
-        make_parity_plot(data["records"], OUT_DIR / "fig_phase3_rmse_parity")
+        make_parity_plot(data["records"], Path(args.figure))
         write_report(data, Path(args.report))
         return
 
     payloads = []
     case_meta = []
-    for name, family, native in case_builders(args.quick):
+    for case_idx, (name, family, native) in enumerate(case_builders(args.quick)):
         plans = plan_circuits(native)
         case_meta.append({"case": name, "family": family, "n": native.num_qubits,
                           **{f"{p}_partition": list(v["partition"]) for p, v in plans.items()},
@@ -385,8 +402,9 @@ def main() -> None:
             if terms > MAX_TERMS:
                 print(f"skip {name}/{plan}: {terms} terms > {MAX_TERMS}")
                 continue
-            for obs_name, obs in observables(native.num_qubits).items():
-                payloads.append({"case": name, "plan": plan, "observable_name": obs_name, "observable": obs,
+            for obs_idx, (obs_name, obs) in enumerate(observables(native.num_qubits).items()):
+                key = None if args.legacy_seeds else (case_idx, PLAN_INDEX[plan], obs_idx)
+                payloads.append({"seed_key": key, "case": name, "plan": plan, "observable_name": obs_name, "observable": obs,
                                  "circuit": info["circuit"], "partition": info["partition"],
                                  "optimizer_Gamma": info["optimizer_Gamma"], "trials": args.trials})
         print(f"{name}: fixed Gamma={plans['fixed']['optimizer_Gamma']:.3f} racf Gamma={plans['racf']['optimizer_Gamma']:.3f}", flush=True)
@@ -435,7 +453,10 @@ def main() -> None:
     }
     data = {
         "protocol": {"N_MC": N_MC, "trials": args.trials, "p1": P1, "p2": P2, "max_terms": MAX_TERMS,
-                     "multinomial_seed": "10000+seed", "sampler_seed": "seed", "bootstrap": {"resamples": 10000, "seed": 2026}},
+                     "seeds": ("legacy: multinomial rng 10000+seed, Aer SeedSequence([seed, f, 0x51ED]), seeds 0..trials-1 shared by all points"
+                               if args.legacy_seeds else
+                               f"SeedSequence({SEED_ROOT}, spawn_key=(case, plan, observable, setting)).spawn(trials); per trial one child for the multinomial draw and one per fragment for the Aer job seeds"),
+                     "bootstrap": {"resamples": 10000, "seed": 2026}},
         "versions": {pkg: version(pkg) for pkg in ("qiskit", "qiskit-aer", "qiskit-addon-cutting", "numpy", "scipy")},
         "cases": case_meta,
         "records": records,
@@ -443,7 +464,7 @@ def main() -> None:
         "summary": summary,
     }
     Path(args.output).write_text(json.dumps(data, indent=2), encoding="utf-8")
-    make_parity_plot(records, OUT_DIR / "fig_phase3_rmse_parity")
+    make_parity_plot(records, Path(args.figure))
     write_report(data, Path(args.report))
     print(json.dumps(summary, indent=2))
 

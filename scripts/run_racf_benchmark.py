@@ -14,7 +14,7 @@ Evaluates Representation-Aware Cut Finding (RACF) across:
 Baselines compared:
 All columns start from ONE logical circuit per row (multi-qubit gates intact).
 - Fixed SW Rep. A & Rep. B (consolidated 2q-QPD MIP); 'best fixed' = the better of the two
-- Compiled: transpile(logical, rz/sx/x/cx, opt_level=3) + ConsolidateBlocks (2q-QPD MIP)
+- Compiled: transpile(logical, rz/sx/x/cx, opt_level=3, qubits_initially_zero=False) + ConsolidateBlocks (2q-QPD MIP)
 - Official Qiskit Addon Cutting find_cuts (gate_lo=True, wire_lo=True) on that same compiled circuit
 - RACF (SW + Schumann, 1 ancilla) both with the ancilla counted against fragment width and with +1 width
 - RACF (SW-only, 0 ancillas, pure 2q-QPD executable)
@@ -69,7 +69,10 @@ def consolidate(qc: QuantumCircuit) -> QuantumCircuit:
 
 
 def lower_to_2q_opt3_consolidated(qc: QuantumCircuit) -> QuantumCircuit:
-    t = transpile(qc, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0)
+    # qubits_initially_zero=False: Qiskit may not use idle qubits as clean |0> helpers, so the
+    # compiled circuit implements the same unitary as the logical one (this matters only for C^3X).
+    t = transpile(qc, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0,
+                  qubits_initially_zero=False)
     return consolidate(t)
 
 
@@ -333,10 +336,11 @@ def run_benchmark_entry(
     # circuit and on the compiled circuit (lifted, so Qiskit's own two-qubit blocks stay in the
     # library as candidates), and the better plan is reported.  This makes the "Compiled"
     # column a member of the library, so Proposition 3 covers it.
-    compiled_raw = transpile(base_src, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0)
-    # The compiled circuit joins the library only if it is a lowering of the same unitary.  Qiskit's
-    # synthesis may borrow idle qubits that start in |0> as clean helpers (e.g. for C^3X); such a
-    # circuit is correct only for that input and is not a candidate representation.
+    compiled_raw = transpile(base_src, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0,
+                             qubits_initially_zero=False)
+    # The compiled circuit joins the library only if it is a lowering of the same unitary.  With
+    # qubits_initially_zero=False Qiskit does not borrow idle qubits as clean helpers; the check
+    # below guards against any other mismatch.
     compiled_equiv = None
     if n <= 12:
         compiled_equiv = bool(Operator.from_circuit(compiled_raw).equiv(Operator(qc_for_racf), atol=1e-7))
@@ -546,7 +550,7 @@ def main() -> None:
     lines = [
         "# RACF Phase 1 Benchmark Report",
         "",
-        "Every column starts from the same logical circuit. Compiled = transpile(opt3, rz/sx/x/cx) + ConsolidateBlocks; "
+        "Every column starts from the same logical circuit. Compiled = transpile(opt3, rz/sx/x/cx, no clean helper qubits) + ConsolidateBlocks; "
         "`find_cuts` runs on that compiled circuit. Best fixed SW = better of Rep. A / Rep. B. "
         "Sch (counted) places the ancilla inside a fragment of the same width; Sch (+1) lets it widen one fragment.",
         "",

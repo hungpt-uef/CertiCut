@@ -113,6 +113,7 @@ FILES = [
     "results/racf/racf_phase2_hardware_bases.json",
     "results/racf/racf_phase2_supplement.json",
     "results/racf/racf_phase3_finite_shot.json",
+    "results/racf/racf_phase3_finite_shot_seeds0-99.json",
     "results/racf/racf_phase3_finite_shot_batched_sampler.json",
     "results/racf/locc_wire_cut_check.json",
     "results/stability/amortization.json",

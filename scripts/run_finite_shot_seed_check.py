@@ -42,11 +42,12 @@ from run_racf_phase3_finite_shot import N_MC, case_builders, observables, plan_c
 OUT = ROOT / "results" / "racf" / "finite_shot_seed_check.json"
 CLASSICAL_TRIALS = 20_000
 AER_TRIALS = 1_000
-AER_SEED_START = 100_000  # main study uses trial seeds 0..99
+AER_SEED_START = 100_000  # first run used trial seeds 0..99
 FRESH_BLOCK_START = 200_000
 NULL_REPLICATES = 2_000
 MAIN_TRIALS = 100
-_MAIN = json.loads((ROOT / "results" / "racf" / "racf_phase3_finite_shot.json").read_text(encoding="utf-8"))
+# This check concerns the first finite-shot run (integer seeds 0..99 shared by every point).
+_MAIN = json.loads((ROOT / "results" / "racf" / "racf_phase3_finite_shot_seeds0-99.json").read_text(encoding="utf-8"))
 MAIN_RATIO = {(r["case"], r["plan"], r["observable_name"]):
               float(np.mean(np.square(r["ideal"]["errors"])) / r["ideal"]["predicted_rmse"] ** 2)
               for r in _MAIN["records"]}

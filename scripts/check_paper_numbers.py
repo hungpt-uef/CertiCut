@@ -135,6 +135,13 @@ def claims() -> list[tuple[str, str, str]]:
 
     # Hardware gate sets (main Table III discussion)
     hw = {x["name"]: x for x in load("results/racf/racf_phase2_hardware_bases.json")["benchmarks"]}
+    # longest single RACF solve over Tables III and IV (Sect. V-D)
+    hw_times = [r["runtime_s"] for x in hw.values() for r in x.get("racf_native", {}).values()
+                if isinstance(r, dict) and "runtime_s" in r]
+    hw_times += [r["runtime_s"] for x in hw.values() for basis in x.get("bases", {}).values()
+                 for k, r in basis.items() if k.startswith("racf_") and isinstance(r, dict) and "runtime_s" in r]
+    tall = max(max(hw_times), tmax)
+    out.append((M, "max RACF solve Tables III+IV", f"finishes in at most ${math.ceil(tall):d}$~s"))
     h8 = hw["Heisenberg ladder n=8"]["bases"]
     out.append((M, "Heisenberg n=8 RZZ", f"from ${math.exp(h8['rzz_continuous']['prim_log_cost']):.0f}$ with $R_{{ZZ}}$"))
     out.append((M, "Heisenberg n=8 sqrt-iSWAP", f"${pow10(h8['google_siswap']['prim_log_cost'])}$ with"))
@@ -169,16 +176,17 @@ def claims() -> list[tuple[str, str, str]]:
     cc = {(c["case"], c["observable_name"], c["setting"]): c for c in fs["comparisons"]}
     out.append((M, "CCP(pi/4) X0X3 ratio", f"${cc[('CCP(pi/4)*RZZ', 'X_0 X_{n-1}', 'ideal')]['observed_ratio']:.1f}\\times$"))
     m8 = cc[("Modular CCP(pi/4) n=8", "Z^n", "ideal")]
-    out.append((M, "modular Z^8 ratios", f"predicted ratio is ${m8['predicted_ratio']:.2f}$ but the observed ratio is ${m8['observed_ratio']:.2f}$"))
+    out.append((M, "modular Z^8 ratios", f"predicted ratio is ${m8['predicted_ratio']:.2f}$ and the observed ratio is ${m8['observed_ratio']:.2f}$"))
     out.append((M, "modular Z^8 CI", f"${m8['ratio_ci95'][0]:.2f}$--${m8['ratio_ci95'][1]:.2f}$"))
 
     # Seed check (main VI-D and Supplementary)
     sc = load("results/racf/finite_shot_seed_check.json")
     cs = sc["classical_summary"]
-    out.append((M, "classical MSE ratio", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
-    out.append((M, "fresh block mean", f"gives ${sc['aer_fresh_block']['mean_mse_ratio']:.2f}$"))
-    aer = sorted(a["mse_ratio"] for a in sc["aer"])
-    out.append((M, "1000-trial range", f"${aer[0]:.2f}$--${aer[-1]:.2f}$"))
+    out.append((S, "classical MSE ratio", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
+    old = load("results/racf/racf_phase3_finite_shot_seeds0-99.json")
+    r0 = np.array([np.mean(np.square(x["ideal"]["errors"])) / x["ideal"]["predicted_rmse"] ** 2 for x in old["records"]])
+    out.append((M, "earlier run ideal ratio", f"noise-free ratio of ${r0.mean():.2f}$"))
+    out.append((S, "earlier run inside CI", f"on {old['summary']['inside_ci']} of {old['summary']['num_points']} points"))
     out.append((S, "classical min-max", f"{cs['min']:.3f}"))
     out.append((S, "classical max", f"{cs['max']:.3f}"))
     null = sc["null_100_trials"]

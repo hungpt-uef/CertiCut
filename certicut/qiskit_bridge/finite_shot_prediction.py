@@ -313,12 +313,20 @@ def run_mc_trials(
     terms: CutPlanTerms,
     *,
     n_mc: int,
-    seeds: Sequence[int],
+    seeds: Sequence[int] | None = None,
     noise_model: NoiseModel | None = None,
     multinomial_seed_offset: int = 10_000,
     independent_pub_seeds: bool = True,
+    trial_seed_sequences: Sequence[np.random.SeedSequence] | None = None,
 ) -> np.ndarray:
-    """Observed estimator values of the pooled multinomial QPD Monte Carlo protocol, one per seed.
+    """Observed estimator values of the pooled multinomial QPD Monte Carlo protocol, one per trial.
+
+    Trials are given either as integer ``seeds`` (legacy scheme: multinomial rng
+    ``multinomial_seed_offset + seed`` and Aer seeds from ``SeedSequence([seed, f, 0x51ED])``) or as
+    ``trial_seed_sequences``. In the second scheme each trial's SeedSequence is spawned into one child
+    for the multinomial draw and one child per fragment; every Aer job of that fragment gets its own
+    word of the child's state. Spawning a fresh SeedSequence per (point, trial) makes all points
+    statistically independent, which integer seeds reused across points do not.
 
     ``independent_pub_seeds=True`` (default) runs every fragment subexperiment as its own Aer job
     with an independently drawn seed. Batching all pubs of a trial into one ``SamplerV2.run`` with a
@@ -332,9 +340,17 @@ def run_mc_trials(
     probs = abs_a / gamma
     sign = np.sign(terms.coefficients)
     options = {"backend_options": {"noise_model": noise_model}} if noise_model is not None else None
+    if (seeds is None) == (trial_seed_sequences is None):
+        raise ValueError("give exactly one of seeds or trial_seed_sequences")
+    trials = list(trial_seed_sequences) if trial_seed_sequences is not None else [int(s) for s in seeds]
     estimates = []
-    for seed in seeds:
-        rng = np.random.default_rng(multinomial_seed_offset + int(seed))
+    for seed in trials:
+        if isinstance(seed, np.random.SeedSequence):
+            children = seed.spawn(1 + len(terms.labels))
+            rng = np.random.default_rng(children[0])
+        else:
+            children = None
+            rng = np.random.default_rng(multinomial_seed_offset + int(seed))
         counts = rng.multinomial(n_mc, probs)
         active = np.flatnonzero(counts > 0)
         sampled_coeffs = [(float(sign[t] * gamma * counts[t] / n_mc), WeightType.EXACT) for t in active]
@@ -342,7 +358,7 @@ def run_mc_trials(
         for f, label in enumerate(terms.labels):
             pubs = [(terms.experiments[label][int(t)], None, int(counts[t])) for t in active]
             if independent_pub_seeds:
-                seed_seq = np.random.SeedSequence([int(seed), f, 0x51ED])
+                seed_seq = children[1 + f] if children is not None else np.random.SeedSequence([int(seed), f, 0x51ED])
                 pub_seeds = seed_seq.generate_state(len(pubs), dtype=np.uint32) % np.uint32(2**31 - 1)
                 pub_results = [
                     SamplerV2(seed=int(s), options=options).run([pub]).result()[0]

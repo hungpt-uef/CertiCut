@@ -1,6 +1,6 @@
 # RACF Phase 3 - finite-shot and noisy validation (Sec. 6.3)
 
-Protocol: pooled multinomial QPD Monte Carlo, N_MC = 1365, 100 seeded trials (multinomial rng 10000+seed, every fragment subexperiment run as its own Aer SamplerV2 job with an independent seed). Noise: depolarizing p1 = 0.001 on rz/sx/x, p2 = 0.01 on cx, no readout error. Predicted RMSE = sqrt(exact pooled variance + bias^2) from exact (density-matrix) fragment expectations. Observed RMSE CI: 10,000-resample bootstrap (seed 2026).
+Protocol: pooled multinomial QPD Monte Carlo, N_MC = 1365, 200 trials; seeds: SeedSequence(20261217, spawn_key=(case, plan, observable, setting)).spawn(trials); per trial one child for the multinomial draw and one per fragment for the Aer job seeds. Every fragment subexperiment runs as its own Aer SamplerV2 job with its own seed. Noise: depolarizing p1 = 0.001 on rz/sx/x, p2 = 0.01 on cx, no readout error. Predicted RMSE = sqrt(exact pooled variance + bias^2) from exact (density-matrix) fragment expectations. Observed RMSE CI: 10,000-resample bootstrap (seed 2026).
 
 ## Plans
 
@@ -23,88 +23,88 @@ Protocol: pooled multinomial QPD Monte Carlo, N_MC = 1365, 100 seeded trials (mu
 
 | Case | Observable | Plan | Setting | Pred. RMSE | Obs. RMSE [95% CI] | inside CI | Pred. bias |
 |---|---|---|---|---:|---|:---:|---:|
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | fixed | ideal | 0.0917 | 0.0949 [0.0792, 0.1116] | yes | -0.0000 |
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | fixed | noisy | 0.0912 | 0.0898 [0.0797, 0.0996] | yes | -0.0033 |
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | racf | ideal | 0.0397 | 0.0391 [0.0334, 0.0447] | yes | -0.0000 |
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | racf | noisy | 0.0387 | 0.0394 [0.0340, 0.0446] | yes | -0.0059 |
-| CCP(pi/4)*RZZ | Z^n | fixed | ideal | 0.0876 | 0.0742 [0.0653, 0.0829] | NO | -0.0000 |
-| CCP(pi/4)*RZZ | Z^n | fixed | noisy | 0.0888 | 0.0835 [0.0695, 0.0979] | yes | -0.0218 |
-| CCP(pi/4)*RZZ | Z^n | racf | ideal | 0.0668 | 0.0567 [0.0502, 0.0628] | NO | -0.0000 |
-| CCP(pi/4)*RZZ | Z^n | racf | noisy | 0.0702 | 0.0674 [0.0588, 0.0757] | yes | -0.0272 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | fixed | ideal | 0.1826 | 0.1586 [0.1362, 0.1800] | NO | +0.0000 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | fixed | noisy | 0.1814 | 0.1791 [0.1582, 0.1995] | yes | -0.0035 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | racf | ideal | 0.0763 | 0.0693 [0.0590, 0.0792] | yes | -0.0000 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | racf | noisy | 0.0745 | 0.0782 [0.0662, 0.0902] | yes | -0.0059 |
-| CCP(pi/2)*RZZ | Z^n | fixed | ideal | 0.1886 | 0.1805 [0.1565, 0.2053] | yes | +0.0000 |
-| CCP(pi/2)*RZZ | Z^n | fixed | noisy | 0.1872 | 0.1843 [0.1617, 0.2058] | yes | -0.0226 |
-| CCP(pi/2)*RZZ | Z^n | racf | ideal | 0.1401 | 0.1383 [0.1185, 0.1572] | yes | -0.0000 |
-| CCP(pi/2)*RZZ | Z^n | racf | noisy | 0.1386 | 0.1350 [0.1177, 0.1513] | yes | -0.0259 |
-| CCZ*RZZ | X_0 X_{n-1} | fixed | ideal | 0.4603 | 0.4432 [0.3874, 0.4963] | yes | -0.0000 |
-| CCZ*RZZ | X_0 X_{n-1} | fixed | noisy | 0.4571 | 0.4844 [0.4083, 0.5575] | yes | -0.0044 |
-| CCZ*RZZ | X_0 X_{n-1} | racf | ideal | 0.1875 | 0.1800 [0.1582, 0.2015] | yes | -0.0000 |
-| CCZ*RZZ | X_0 X_{n-1} | racf | noisy | 0.1842 | 0.1582 [0.1408, 0.1746] | NO | -0.0060 |
-| CCZ*RZZ | Z^n | fixed | ideal | 0.4961 | 0.4911 [0.4125, 0.5742] | yes | -0.0000 |
-| CCZ*RZZ | Z^n | fixed | noisy | 0.4908 | 0.4962 [0.4306, 0.5584] | yes | -0.0236 |
-| CCZ*RZZ | Z^n | racf | ideal | 0.3627 | 0.3746 [0.3278, 0.4214] | yes | +0.0000 |
-| CCZ*RZZ | Z^n | racf | noisy | 0.3545 | 0.3863 [0.3353, 0.4373] | yes | -0.0278 |
-| Toffoli carry-fanout | X_0 X_{n-1} | fixed | ideal | 0.9571 | 0.9062 [0.8017, 1.0081] | yes | -0.0000 |
-| Toffoli carry-fanout | X_0 X_{n-1} | fixed | noisy | 0.9536 | 0.9391 [0.8244, 1.0484] | yes | -0.0026 |
-| Toffoli carry-fanout | X_0 X_{n-1} | racf | ideal | 0.1850 | 0.1811 [0.1578, 0.2051] | yes | +0.0000 |
-| Toffoli carry-fanout | X_0 X_{n-1} | racf | noisy | 0.1815 | 0.1737 [0.1526, 0.1937] | yes | -0.0035 |
-| Toffoli carry-fanout | Z^n | fixed | ideal | 0.9460 | 0.8835 [0.7612, 1.0061] | yes | -0.0000 |
-| Toffoli carry-fanout | Z^n | fixed | noisy | 0.9381 | 0.8916 [0.7557, 1.0330] | yes | -0.0211 |
-| Toffoli carry-fanout | Z^n | racf | ideal | 0.3341 | 0.3104 [0.2713, 0.3473] | yes | -0.0000 |
-| Toffoli carry-fanout | Z^n | racf | noisy | 0.3287 | 0.3322 [0.2916, 0.3732] | yes | -0.0230 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | fixed | ideal | 0.0436 | 0.0464 [0.0403, 0.0523] | yes | -0.0000 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | fixed | noisy | 0.0433 | 0.0474 [0.0415, 0.0533] | yes | -0.0002 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | racf | ideal | 0.0232 | 0.0205 [0.0170, 0.0240] | yes | -0.0000 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | racf | noisy | 0.0229 | 0.0220 [0.0193, 0.0246] | yes | -0.0002 |
-| Modular CCP(pi/4) n=8 | Z^n | fixed | ideal | 0.0762 | 0.0656 [0.0572, 0.0738] | NO | -0.0000 |
-| Modular CCP(pi/4) n=8 | Z^n | fixed | noisy | 0.0739 | 0.0707 [0.0612, 0.0803] | yes | -0.0107 |
-| Modular CCP(pi/4) n=8 | Z^n | racf | ideal | 0.0578 | 0.0650 [0.0562, 0.0736] | yes | +0.0000 |
-| Modular CCP(pi/4) n=8 | Z^n | racf | noisy | 0.0549 | 0.0529 [0.0464, 0.0591] | yes | -0.0119 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | fixed | ideal | 0.1489 | 0.1389 [0.1199, 0.1575] | yes | +0.0000 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | fixed | noisy | 0.1443 | 0.1465 [0.1279, 0.1651] | yes | +0.0005 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | racf | ideal | 0.1489 | 0.1389 [0.1199, 0.1575] | yes | +0.0000 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | racf | noisy | 0.1443 | 0.1465 [0.1279, 0.1651] | yes | +0.0005 |
-| TFIM grid n=6 (1 step) | Z^n | fixed | ideal | 0.1329 | 0.1177 [0.1035, 0.1323] | NO | -0.0000 |
-| TFIM grid n=6 (1 step) | Z^n | fixed | noisy | 0.1297 | 0.1375 [0.1171, 0.1576] | yes | -0.0266 |
-| TFIM grid n=6 (1 step) | Z^n | racf | ideal | 0.1329 | 0.1177 [0.1035, 0.1323] | NO | -0.0000 |
-| TFIM grid n=6 (1 step) | Z^n | racf | noisy | 0.1297 | 0.1375 [0.1171, 0.1576] | yes | -0.0266 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | fixed | ideal | 0.0917 | 0.0937 [0.0841, 0.1030] | yes | -0.0000 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | fixed | noisy | 0.0912 | 0.0841 [0.0764, 0.0921] | yes | -0.0033 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | racf | ideal | 0.0397 | 0.0367 [0.0335, 0.0401] | yes | -0.0000 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | racf | noisy | 0.0387 | 0.0379 [0.0336, 0.0422] | yes | -0.0059 |
+| CCP(pi/4)*RZZ | Z^n | fixed | ideal | 0.0876 | 0.0918 [0.0837, 0.0996] | yes | -0.0000 |
+| CCP(pi/4)*RZZ | Z^n | fixed | noisy | 0.0888 | 0.0865 [0.0777, 0.0954] | yes | -0.0218 |
+| CCP(pi/4)*RZZ | Z^n | racf | ideal | 0.0668 | 0.0709 [0.0634, 0.0792] | yes | -0.0000 |
+| CCP(pi/4)*RZZ | Z^n | racf | noisy | 0.0702 | 0.0658 [0.0603, 0.0710] | yes | -0.0272 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | fixed | ideal | 0.1826 | 0.1733 [0.1562, 0.1896] | yes | +0.0000 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | fixed | noisy | 0.1814 | 0.2055 [0.1868, 0.2243] | NO | -0.0035 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | racf | ideal | 0.0763 | 0.0743 [0.0671, 0.0812] | yes | -0.0000 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | racf | noisy | 0.0745 | 0.0718 [0.0645, 0.0791] | yes | -0.0059 |
+| CCP(pi/2)*RZZ | Z^n | fixed | ideal | 0.1886 | 0.1908 [0.1730, 0.2086] | yes | +0.0000 |
+| CCP(pi/2)*RZZ | Z^n | fixed | noisy | 0.1872 | 0.1928 [0.1758, 0.2101] | yes | -0.0226 |
+| CCP(pi/2)*RZZ | Z^n | racf | ideal | 0.1401 | 0.1463 [0.1326, 0.1598] | yes | -0.0000 |
+| CCP(pi/2)*RZZ | Z^n | racf | noisy | 0.1386 | 0.1346 [0.1226, 0.1459] | yes | -0.0259 |
+| CCZ*RZZ | X_0 X_{n-1} | fixed | ideal | 0.4603 | 0.4631 [0.4162, 0.5110] | yes | -0.0000 |
+| CCZ*RZZ | X_0 X_{n-1} | fixed | noisy | 0.4571 | 0.4520 [0.4064, 0.4968] | yes | -0.0044 |
+| CCZ*RZZ | X_0 X_{n-1} | racf | ideal | 0.1875 | 0.1772 [0.1617, 0.1924] | yes | -0.0000 |
+| CCZ*RZZ | X_0 X_{n-1} | racf | noisy | 0.1842 | 0.2041 [0.1847, 0.2231] | NO | -0.0060 |
+| CCZ*RZZ | Z^n | fixed | ideal | 0.4961 | 0.4995 [0.4490, 0.5490] | yes | -0.0000 |
+| CCZ*RZZ | Z^n | fixed | noisy | 0.4908 | 0.4558 [0.4119, 0.4993] | yes | -0.0236 |
+| CCZ*RZZ | Z^n | racf | ideal | 0.3627 | 0.3377 [0.3021, 0.3743] | yes | +0.0000 |
+| CCZ*RZZ | Z^n | racf | noisy | 0.3545 | 0.3633 [0.3258, 0.4000] | yes | -0.0278 |
+| Toffoli carry-fanout | X_0 X_{n-1} | fixed | ideal | 0.9571 | 0.9551 [0.8656, 1.0411] | yes | -0.0000 |
+| Toffoli carry-fanout | X_0 X_{n-1} | fixed | noisy | 0.9536 | 0.9890 [0.8985, 1.0787] | yes | -0.0026 |
+| Toffoli carry-fanout | X_0 X_{n-1} | racf | ideal | 0.1850 | 0.1850 [0.1695, 0.2004] | yes | +0.0000 |
+| Toffoli carry-fanout | X_0 X_{n-1} | racf | noisy | 0.1815 | 0.1759 [0.1578, 0.1944] | yes | -0.0035 |
+| Toffoli carry-fanout | Z^n | fixed | ideal | 0.9460 | 0.9527 [0.8564, 1.0480] | yes | -0.0000 |
+| Toffoli carry-fanout | Z^n | fixed | noisy | 0.9381 | 0.9217 [0.8172, 1.0312] | yes | -0.0211 |
+| Toffoli carry-fanout | Z^n | racf | ideal | 0.3341 | 0.3503 [0.3102, 0.3912] | yes | -0.0000 |
+| Toffoli carry-fanout | Z^n | racf | noisy | 0.3287 | 0.3266 [0.2961, 0.3559] | yes | -0.0230 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | fixed | ideal | 0.0436 | 0.0441 [0.0397, 0.0487] | yes | -0.0000 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | fixed | noisy | 0.0433 | 0.0436 [0.0387, 0.0483] | yes | -0.0002 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | racf | ideal | 0.0232 | 0.0222 [0.0201, 0.0243] | yes | -0.0000 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | racf | noisy | 0.0229 | 0.0234 [0.0212, 0.0256] | yes | -0.0002 |
+| Modular CCP(pi/4) n=8 | Z^n | fixed | ideal | 0.0762 | 0.0786 [0.0705, 0.0867] | yes | -0.0000 |
+| Modular CCP(pi/4) n=8 | Z^n | fixed | noisy | 0.0739 | 0.0767 [0.0694, 0.0838] | yes | -0.0107 |
+| Modular CCP(pi/4) n=8 | Z^n | racf | ideal | 0.0578 | 0.0593 [0.0537, 0.0647] | yes | +0.0000 |
+| Modular CCP(pi/4) n=8 | Z^n | racf | noisy | 0.0549 | 0.0564 [0.0503, 0.0623] | yes | -0.0119 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | fixed | ideal | 0.1489 | 0.1527 [0.1381, 0.1670] | yes | +0.0000 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | fixed | noisy | 0.1443 | 0.1502 [0.1340, 0.1678] | yes | +0.0005 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | racf | ideal | 0.1489 | 0.1376 [0.1244, 0.1510] | yes | +0.0000 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | racf | noisy | 0.1443 | 0.1397 [0.1271, 0.1524] | yes | +0.0005 |
+| TFIM grid n=6 (1 step) | Z^n | fixed | ideal | 0.1329 | 0.1309 [0.1186, 0.1429] | yes | -0.0000 |
+| TFIM grid n=6 (1 step) | Z^n | fixed | noisy | 0.1297 | 0.1248 [0.1134, 0.1363] | yes | -0.0266 |
+| TFIM grid n=6 (1 step) | Z^n | racf | ideal | 0.1329 | 0.1378 [0.1253, 0.1502] | yes | -0.0000 |
+| TFIM grid n=6 (1 step) | Z^n | racf | noisy | 0.1297 | 0.1269 [0.1142, 0.1396] | yes | -0.0266 |
 
 ## RACF vs fixed representation (paired by seed)
 
 | Case | Observable | Setting | RMSE fixed / RACF (obs.) [95% CI] | pred. ratio | Gamma ratio sqrt |
 |---|---|---|---|---:|---:|
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | ideal | 2.427 [1.959, 3.015] | 2.312 | 1.390 |
-| CCP(pi/4)*RZZ | X_0 X_{n-1} | noisy | 2.278 [1.909, 2.743] | 2.357 | 1.390 |
-| CCP(pi/4)*RZZ | Z^n | ideal | 1.309 [1.126, 1.520] | 1.310 | 1.390 |
-| CCP(pi/4)*RZZ | Z^n | noisy | 1.239 [1.006, 1.510] | 1.265 | 1.390 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | ideal | 2.288 [1.841, 2.857] | 2.392 | 1.390 |
-| CCP(pi/2)*RZZ | X_0 X_{n-1} | noisy | 2.291 [1.896, 2.809] | 2.437 | 1.390 |
-| CCP(pi/2)*RZZ | Z^n | ideal | 1.305 [1.085, 1.589] | 1.346 | 1.390 |
-| CCP(pi/2)*RZZ | Z^n | noisy | 1.365 [1.146, 1.635] | 1.351 | 1.390 |
-| CCZ*RZZ | X_0 X_{n-1} | ideal | 2.462 [2.056, 2.942] | 2.455 | 1.390 |
-| CCZ*RZZ | X_0 X_{n-1} | noisy | 3.062 [2.514, 3.650] | 2.481 | 1.390 |
-| CCZ*RZZ | Z^n | ideal | 1.311 [1.052, 1.624] | 1.368 | 1.390 |
-| CCZ*RZZ | Z^n | noisy | 1.285 [1.064, 1.557] | 1.385 | 1.390 |
-| Toffoli carry-fanout | X_0 X_{n-1} | ideal | 5.003 [4.227, 5.918] | 5.173 | 3.000 |
-| Toffoli carry-fanout | X_0 X_{n-1} | noisy | 5.406 [4.599, 6.341] | 5.255 | 3.000 |
-| Toffoli carry-fanout | Z^n | ideal | 2.847 [2.366, 3.422] | 2.831 | 3.000 |
-| Toffoli carry-fanout | Z^n | noisy | 2.684 [2.177, 3.280] | 2.854 | 3.000 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | ideal | 2.262 [1.839, 2.819] | 1.881 | 1.390 |
-| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | noisy | 2.158 [1.817, 2.565] | 1.891 | 1.390 |
-| Modular CCP(pi/4) n=8 | Z^n | ideal | 1.009 [0.850, 1.205] | 1.318 | 1.390 |
-| Modular CCP(pi/4) n=8 | Z^n | noisy | 1.338 [1.124, 1.588] | 1.344 | 1.390 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | ideal | 1.000 [1.000, 1.000] | 1.000 | 1.000 |
-| TFIM grid n=6 (1 step) | X_0 X_{n-1} | noisy | 1.000 [1.000, 1.000] | 1.000 | 1.000 |
-| TFIM grid n=6 (1 step) | Z^n | ideal | 1.000 [1.000, 1.000] | 1.000 | 1.000 |
-| TFIM grid n=6 (1 step) | Z^n | noisy | 1.000 [1.000, 1.000] | 1.000 | 1.000 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | ideal | 2.549 [2.225, 2.908] | 2.312 | 1.390 |
+| CCP(pi/4)*RZZ | X_0 X_{n-1} | noisy | 2.221 [1.908, 2.596] | 2.357 | 1.390 |
+| CCP(pi/4)*RZZ | Z^n | ideal | 1.294 [1.131, 1.477] | 1.310 | 1.390 |
+| CCP(pi/4)*RZZ | Z^n | noisy | 1.315 [1.150, 1.501] | 1.265 | 1.390 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | ideal | 2.334 [2.053, 2.650] | 2.392 | 1.390 |
+| CCP(pi/2)*RZZ | X_0 X_{n-1} | noisy | 2.861 [2.519, 3.272] | 2.437 | 1.390 |
+| CCP(pi/2)*RZZ | Z^n | ideal | 1.304 [1.134, 1.504] | 1.346 | 1.390 |
+| CCP(pi/2)*RZZ | Z^n | noisy | 1.433 [1.261, 1.627] | 1.351 | 1.390 |
+| CCZ*RZZ | X_0 X_{n-1} | ideal | 2.614 [2.281, 2.987] | 2.455 | 1.390 |
+| CCZ*RZZ | X_0 X_{n-1} | noisy | 2.215 [1.926, 2.539] | 2.481 | 1.390 |
+| CCZ*RZZ | Z^n | ideal | 1.479 [1.265, 1.725] | 1.368 | 1.390 |
+| CCZ*RZZ | Z^n | noisy | 1.255 [1.091, 1.448] | 1.385 | 1.390 |
+| Toffoli carry-fanout | X_0 X_{n-1} | ideal | 5.163 [4.594, 5.790] | 5.173 | 3.000 |
+| Toffoli carry-fanout | X_0 X_{n-1} | noisy | 5.622 [4.898, 6.469] | 5.255 | 3.000 |
+| Toffoli carry-fanout | Z^n | ideal | 2.720 [2.332, 3.185] | 2.831 | 3.000 |
+| Toffoli carry-fanout | Z^n | noisy | 2.822 [2.430, 3.284] | 2.854 | 3.000 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | ideal | 1.986 [1.725, 2.288] | 1.881 | 1.390 |
+| Modular CCP(pi/4) n=8 | X_0 X_{n-1} | noisy | 1.865 [1.604, 2.161] | 1.891 | 1.390 |
+| Modular CCP(pi/4) n=8 | Z^n | ideal | 1.326 [1.148, 1.529] | 1.318 | 1.390 |
+| Modular CCP(pi/4) n=8 | Z^n | noisy | 1.361 [1.190, 1.566] | 1.344 | 1.390 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | ideal | 1.109 [0.962, 1.280] | 1.000 | 1.000 |
+| TFIM grid n=6 (1 step) | X_0 X_{n-1} | noisy | 1.075 [0.932, 1.243] | 1.000 | 1.000 |
+| TFIM grid n=6 (1 step) | Z^n | ideal | 0.950 [0.840, 1.073] | 1.000 | 1.000 |
+| TFIM grid n=6 (1 step) | Z^n | noisy | 0.984 [0.867, 1.121] | 1.000 | 1.000 |
 
 ## Aggregate
 
-- Prediction points: 48; predicted RMSE inside observed 95% CI: 41/48.
-- Median |log(obs/pred)|: 0.046; max: 0.165.
+- Prediction points: 48; predicted RMSE inside observed 95% CI: 46/48.
+- Median |log(obs/pred)|: 0.030; max: 0.124.
 - Max exact-reconstruction error of sum_i a_i prod_f mu_if vs statevector: 4.94e-15.
 - Max |Gamma_terms - Gamma_optimizer| / Gamma_optimizer: 3.26e-14.
 

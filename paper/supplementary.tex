@@ -19,7 +19,7 @@
 \setlength{\cftsubsecnumwidth}{3.4em}
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\hypersetup{pdftitle={Supplementary Material for Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It},pdfauthor={Phung Trong Hung and Huong Bui}}
+\hypersetup{pdftitle={Supplementary Material for Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It},pdfauthor={Trong Hung Phung and Huong Bui}}
 \externaldocument[M-]{certicut}
 \graphicspath{{figures/}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -32,7 +32,7 @@
 \newcommand{\UB}{\mathrm{UB}}
 \newcommand{\mref}[1]{\ref{M-#1}}
 \title{Supplementary Material for\\``Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It''}
-\author{Phung Trong Hung and Huong Bui}
+\author{Trong Hung Phung and Huong Bui}
 \date{}
 \setlength{\emergencystretch}{3em}
 \begin{document}
@@ -180,7 +180,7 @@ Toffoli carry-fanout bridge & 24 & 197.99 & 1,781.95 & 1.54 & 21.46 & $0.028\tex
 \section{Finite-shot tables from the first study}
 \label{sec:s-shots}
 
-The main text reports one predicted-versus-observed figure. This section keeps the earlier finite-shot tables, which compare transferred and representation-optimal placements on the four-qubit examples, together with the exact pooled-shot variance identity used for the predictions. These earlier runs submitted all fragment circuits of a trial in one sampler call with a single seed. As noted in main-text Sect.~\mref{sec:exp-shots}, this shares random numbers across QPD terms and lowers the observed RMSE. Repeating the 48 main-text points this way gives a median observed-to-predicted RMSE ratio of $0.895$, against $0.97$ with independent seeds (Sect.~\ref{sec:s-shot-protocol}). The absolute RMSE values below should be read with this caveat; the main-text figure uses independent seeds.
+The main text reports one predicted-versus-observed figure. This section keeps the earlier finite-shot tables, which compare transferred and representation-optimal placements on the four-qubit examples, together with the exact pooled-shot variance identity used for the predictions. These earlier runs submitted all fragment circuits of a trial in one sampler call with a single seed. As noted in main-text Sect.~\mref{sec:exp-shots}, this shares random numbers across QPD terms and lowers the observed RMSE. Repeating the 48 main-text points this way gives a median observed-to-predicted RMSE ratio of $0.895$, against $1.00$ with independent streams (Sect.~\ref{sec:s-shot-protocol}). The absolute RMSE values below should be read with this caveat; the main-text figure uses independent seeds.
 
 To test how modeled transfer penalties translate into finite-shot reconstruction error, we first perform ideal-Aer simulations with fixed input state $H^{\otimes4}$ followed by $R_Y(0.37)_0$ and $R_Y(0.61)_2$, evaluating Pauli observables $ZZZZ$ and $XIII$ (Qiskit little-endian order) over 100 trials (seeds 0--99) with 95\% paired-bootstrap confidence intervals (10,000 resamples, seed~2026).
 
@@ -390,28 +390,28 @@ This section defines every circuit used in the main text. The tables and coeffic
 
 Table~\ref{tab:s-shot-cases} lists the six cases of main-text Fig.~\mref{fig:parity}. Each has two plans, two observables, and two noise settings, giving 48 points.
 
-\textbf{Circuits.} Every case starts with an input layer $R_Y(\theta_q)R_Z(\phi_q)$ on each qubit, with $\theta_q\sim U[0.2,1.3]$ and $\phi_q\sim U[0,2\pi)$ drawn from the seed in the table. The four four-qubit cases then apply ordering~$B$ of Sect.~\ref{sec:s-circuits}. The modular case has $n=8$: left cluster $\{0,1,2\}$, right cluster $\{4,6,7\}$, one round of a CX chain (not a ring) in each cluster followed by $R_Y(0.31)$ on the left and $R_Y(0.47)$ on the right, then ordering~$B$ of $\mathrm{CCP}(\pi/4)$ on wires $(2,3;4)$ and $R_{ZZ}(\pi/16)$ on $(4,5)$. It is smaller than the modular circuits of Table~\ref{tab:s-racf-full} so that 100 trials stay affordable. The TFIM case has $n=6$: the $2\times3$ Ising circuit of Sect.~\ref{sec:s-circuits} with one Trotter step, $\delta t=0.3$, and seed~6 (which applies $H^{\otimes6}$ after the input layer).
+\textbf{Circuits.} Every case starts with an input layer $R_Y(\theta_q)R_Z(\phi_q)$ on each qubit, with $\theta_q\sim U[0.2,1.3]$ and $\phi_q\sim U[0,2\pi)$ drawn from the seed in the table. The four four-qubit cases then apply ordering~$B$ of Sect.~\ref{sec:s-circuits}. The modular case has $n=8$: left cluster $\{0,1,2\}$, right cluster $\{4,6,7\}$, one round of a CX chain (not a ring) in each cluster followed by $R_Y(0.31)$ on the left and $R_Y(0.47)$ on the right, then ordering~$B$ of $\mathrm{CCP}(\pi/4)$ on wires $(2,3;4)$ and $R_{ZZ}(\pi/16)$ on $(4,5)$. It is smaller than the modular circuits of Table~\ref{tab:s-racf-full} so that 200 trials stay affordable. The TFIM case has $n=6$: the $2\times3$ Ising circuit of Sect.~\ref{sec:s-circuits} with one Trotter step and $\delta t=0.3$. It uses two seeds: input-layer seed~13 (the table) and coupling seed~6, which draws the couplings and fields. As in Sect.~\ref{sec:s-circuits}, the Ising circuit begins with $H^{\otimes6}$, so here that layer follows the input layer.
 
 \textbf{Plans.} The \emph{fixed} plan lowers the circuit with Qiskit level~3 to $\{R_Z,\sqrt{X},X,\mathrm{CX}\}$ (seed~0), consolidates two-qubit blocks, and takes the balanced SCIP optimum. The \emph{RACF} plan runs RACF on the same lowered circuit with Sleator--Weinfurter candidates, lifted three-qubit blocks, and no ZX cuts. Both plan circuits are checked against the input circuit as dense unitaries.
 
 \textbf{Observables and noise.} The observables are $Z^{\otimes n}$ and $X_0X_{n-1}$. The noisy setting adds depolarizing noise with $p_{1q}=10^{-3}$ and $p_{2q}=10^{-2}$ to every gate of the fragment circuits after transpilation to $\{R_Z,\sqrt{X},X,\mathrm{CX}\}$. There is no readout error.
 
-\textbf{Sampling.} Each trial draws $N=1{,}365$ QPD samples from the multinomial distribution $p_i=|a_i|/\gamma$ (NumPy seed $10{,}000+t$ for trial $t=0,\dots,99$). Each sampled fragment circuit runs as its own Aer sampler job with as many shots as it was sampled. Job seeds are derived from the trial and fragment indices, so no two jobs of one trial share a random stream. The same trial seeds are reused for every case, plan, observable, and noise setting. The transpiler seed is fixed and adds no randomness to the estimator. The 95\% interval is a percentile bootstrap of the RMSE over the 100 trial errors (10{,}000 resamples, seed~2026). The prediction uses~\eqref{eq:pooled-var} with exact fragment expectations, plus the exact noise bias in the noisy setting.
+\textbf{Sampling.} Each trial draws $N=1{,}365$ QPD samples from the multinomial distribution $p_i=|a_i|/\gamma$. Each sampled fragment circuit runs as its own Aer sampler job with as many shots as it was sampled. Random streams come from NumPy seed-sequence spawning: the point (case, plan, observable, noise setting) selects a child of the root seed $20{,}261{,}217$, that child is split into 200 trial streams, and each trial stream is split once more into one stream for the multinomial draw and one per fragment for the job seeds. No two points, trials, or jobs share a stream. The transpiler seed is fixed and adds no randomness to the estimator. The 95\% interval is a percentile bootstrap of the RMSE over the 200 trial errors (10{,}000 resamples, seed~2026). The prediction uses~\eqref{eq:pooled-var} with exact fragment expectations, plus the exact noise bias in the noisy setting.
 
-\textbf{The two ``0.90'' values.} Two different ratios happen to be close to $0.9$. Section~\ref{sec:s-shots} reports a \emph{median RMSE} ratio of $0.895$ over all 48 points under the old shared-seed protocol, where one sampler call with one seed ran all fragment circuits of a trial. The main text reports a \emph{mean MSE} ratio of $0.90\pm0.03$ over the 24 noise-free points under the independent-seed protocol above. With independent seeds the median RMSE ratio is $0.97$ over all 48 points.
+\textbf{The two ``0.90'' values.} Two different ratios from earlier runs happen to be close to $0.9$. Section~\ref{sec:s-shots} reports a \emph{median RMSE} ratio of $0.895$ over all 48 points under the old protocol, where one sampler call with one seed ran all fragment circuits of a trial. Section~\ref{sec:s-seed-check} reports a \emph{mean MSE} ratio of $0.90$ over the 24 noise-free points of the first run with separate jobs. The main-text run gives $1.00$ for both.
 
 \input{tables/tab_s_finite_shot_cases}
 
-\subsection{Seed check of the noise-free deficit}\label{sec:s-seed-check}
-Without noise, the main run gives a mean observed-to-predicted MSE ratio of $0.903$ over 24 points. We ran three checks.
+\subsection{First finite-shot run with shared seeds}\label{sec:s-seed-check}
+The first version of Fig.~\mref{fig:parity} used 100 trials and integer trial seeds $t=0,\dots,99$: NumPy seed $10{,}000+t$ for the multinomial draw and Aer job seeds derived from $(t,f)$ for fragment $f$. Within a trial no two jobs shared a seed, but the same seeds were reused for every case, plan, observable, and noise setting. The 48 points were therefore not independent. That run put the prediction inside the 95\% interval on 41 of 48 points and gave a noise-free mean MSE ratio of $0.903$ (with noise, $1.00$). We ran three checks on the noise-free deficit before replacing the run.
 
 \emph{Classical sampling.} For each point we draw the pooled estimator directly from the exact fragment expectations $\mu_{i,f}$, with every shot an independent $\pm1$ outcome of mean $\mu_{i,f}$ and no simulator involved. With 20{,}000 trials per point the ratios lie between $0.981$ and $1.021$, with mean $1.001\pm0.002$. Equation~\eqref{eq:pooled-var} is therefore exact for this protocol.
 
-\emph{Fresh Aer seeds.} Rerunning all 24 points in Aer with trial seeds 200{,}000--200{,}099 (same structure as the main run) gives a mean ratio of $0.99\pm0.03$. Three points that were low in the main run ($0.72$, $0.72$, $0.79$: both $\mathrm{CCP}(\pi/4)$ plans and the fixed TFIM plan, all with $Z^{\otimes n}$) give $1.09$ $[1.00,1.18]$, $0.98$ $[0.89,1.06]$, and $0.96$ $[0.87,1.04]$ with 1{,}000 fresh trials each.
+\emph{Fresh Aer seeds.} Rerunning all 24 points in Aer with trial seeds 200{,}000--200{,}099 (same shared-seed structure) gives a mean ratio of $0.99\pm0.03$. Three points that were low in the first run ($0.72$, $0.72$, $0.79$: both $\mathrm{CCP}(\pi/4)$ plans and the fixed TFIM plan, all with $Z^{\otimes n}$) give $1.09$ $[1.00,1.18]$, $0.98$ $[0.89,1.06]$, and $0.96$ $[0.87,1.04]$ with 1{,}000 fresh trials each.
 
-\emph{Null distribution.} We simulated 2{,}000 repetitions of the main run with the classical sampler, 100 trials per point, sharing the multinomial stream between points that share a plan. The 24-point mean fell below $0.93$ in 1\% of repetitions and never reached $0.903$.
+\emph{Null distribution.} We simulated 2{,}000 repetitions of the first run with the classical sampler, 100 trials per point, sharing the multinomial stream only between points that share a plan. The 24-point mean fell below $0.93$ in 1\% of repetitions and never reached $0.903$. This null treats the Aer streams of different points as independent, which the first run did not, so it understates how far that run's 24-point mean could move.
 
-The deficit thus comes neither from the variance formula nor from the plans, and it does not reproduce with other seeds. It is larger than independent shots allow for one block of seeds, so a seed-dependent effect in the simulator remains possible. We keep the main run as reported. The script and data are in the repository (Sect.~\ref{sec:s-repro}).
+The deficit thus came neither from the variance formula nor from the plans, and it did not reproduce with other seeds. The main text now uses the run of Sect.~\ref{sec:s-shot-protocol}, with an independent stream for every point, trial, and job and 200 trials; its noise-free mean ratio is $1.00\pm0.02$. The first run and the checks are kept in the repository (Sect.~\ref{sec:s-repro}).
 
 \FloatBarrier
 \fussy
