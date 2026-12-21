@@ -46,3 +46,27 @@ MQT HRS multiplier & 5 & $10^{36.5}$ & $10^{36.5}$ & $10^{37.8}$ & $10^{30.9}$\\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\begin{table}[!htbp]
+\caption{Contiguous three-qubit blocks recovered by the RACF lifter after Qiskit level-3 transpilation to each hardware gate set (the 12 multi-qubit circuits of main-text Table~\mref{tab:hardware-bases}). Across the eight Toffoli-only circuits (224 logical CCX gates over 32 compiled circuits), the lifter recovers 154 blocks (68.8\%, from 25\% to 100\% per circuit); on the four higher-arity circuits it extracts 12--90 three-qubit blocks from synthesized multi-controlled chains.}\label{tab:s-lifter}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}lrlrrrr@{}}
+\toprule
+Benchmark & $n$ & Logical multi-qubit gates & CZ & ECR & $\sqrt{\mathrm{iSWAP}}$ & RZZ\\
+\midrule
+Cuccaro adder 2 bits & 6 & 4 CCX & 4 & 4 & 4 & 2\\
+VBE adder 2 bits & 6 & 4 CCX & 1 & 1 & 1 & 3\\
+Cuccaro adder 3 bits & 8 & 6 CCX & 6 & 6 & 6 & 3\\
+VBE adder 3 bits & 9 & 8 CCX & 4 & 4 & 4 & 7\\
+MQT quantum walk & 5 & 6 C$^4$X, 6 C$^3$X, 6 CCX & 12 & 12 & 12 & 18\\
+MQT quantum walk & 6 & 6 C$^5$X, 6 C$^4$X, 6 C$^3$X, 6 CCX & 84 & 84 & 84 & 90\\
+MQT Grover & 5 & 3 C$^4$P, 3 C$^3$X & 16 & 16 & 16 & 16\\
+MQT Grover & 6 & 4 C$^5$P, 4 C$^4$X & 52 & 52 & 52 & 52\\
+MQT VBE ripple adder & 7 & 6 CCX & 3 & 3 & 3 & 5\\
+MQT full adder & 8 & 6 CCX & 6 & 6 & 6 & 3\\
+MQT half adder & 7 & 5 CCX & 2 & 2 & 2 & 5\\
+MQT HRS multiplier & 5 & 17 CCX & 15 & 15 & 11 & 7\\
+\bottomrule
+\end{tabular}}
+\end{table}

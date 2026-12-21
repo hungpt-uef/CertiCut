@@ -14,12 +14,15 @@
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{5}
 \usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibnumfmt}[1]{[S#1]}
+\renewcommand{\citenumfont}[1]{S#1}
+\setlength{\bibsep}{2pt plus 1pt}
 \usepackage{tocloft}
 \setlength{\cftsecnumwidth}{2.6em}
 \setlength{\cftsubsecnumwidth}{3.4em}
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\hypersetup{pdftitle={Supplementary Material for Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It},pdfauthor={Trong Hung Phung and Huong Bui}}
+\hypersetup{pdftitle={Supplementary Material for Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It},pdfauthor={Trong Hung Phung}}
 \externaldocument[M-]{certicut}
 \graphicspath{{figures/}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -32,13 +35,13 @@
 \newcommand{\UB}{\mathrm{UB}}
 \newcommand{\mref}[1]{\ref{M-#1}}
 \title{Supplementary Material for\\``Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It''}
-\author{Trong Hung Phung and Huong Bui}
+\author{Trong Hung Phung}
 \date{}
 \setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
-\noindent This document collects the detailed tables, derivations, and secondary experiments that support the main text. Section, equation, table, and figure numbers prefixed with ``S'' refer to this document; all others refer to the main text. Reproducibility details are summarized in Sect.~\ref{sec:s-repro}.
+\noindent This document collects the detailed tables, derivations, and secondary experiments that support the main text. Section, equation, table, figure, and reference numbers prefixed with ``S'' refer to this document; all others refer to the main text. Reproducibility details are summarized in Sect.~\ref{sec:s-repro}.
 
 \tableofcontents
 
@@ -353,7 +356,7 @@ Table~\ref{tab:s-racf-full} lists every RACF benchmark, including the size sweep
 
 The one-ancilla ZX cut is scored in two ways. In ``1 anc.\ +w'' the ancilla is an extra qubit beyond the fragment capacity. In ``1 anc.\ cap.'' each one-ancilla cut needs a spanned fragment with a free slot, $\sum_i a_{ik}+1\le U_k$; the ancilla is measured, reset, and reused between gates, so one free slot suffices for any number of such cuts, provided the ZX-cut gates that share it run one after another. This needs mid-circuit measurement and reset. A brute-force enumeration over partitions and candidate choices agrees with the MIP under both rules on all unit-test instances. Table~\ref{tab:s-regimes} also restricts the regime counts to the instances that are executable without ancillas, with a counted ancilla, and with a width-adding ancilla.
 
-Table~\ref{tab:s-regimes} gives the cross-gate-set regime counts behind Sect.~\mref{sec:exp-bases}, and Table~\ref{tab:s-findcuts-bases} reports Qiskit's built-in cut finder for each gate set.
+Table~\ref{tab:s-regimes} gives the cross-gate-set regime counts behind Sect.~\mref{sec:exp-bases}, Table~\ref{tab:s-findcuts-bases} reports Qiskit's built-in cut finder for each gate set, and Table~\ref{tab:s-lifter} reports the number of contiguous three-qubit blocks recovered by the lifter on each level-3-compiled multi-qubit circuit.
 
 \input{tables/tab_s_racf_full}
 \input{tables/tab_s_phase2}
@@ -418,7 +421,7 @@ The deficit thus came neither from the variance formula nor from the plans, and 
 \section{Amortization protocol}
 \label{sec:s-amort}
 
-For each $(n,p)$ we draw a random 3-regular graph with weights $w^{\mathrm{G}}_e\sim U[0.5,1.5]$ (seed $n$) and run COBYLA (initial step 0.2, at most 200 evaluations) on the exact QAOA expectation from a linear-ramp start. The $p=2$ runs met COBYLA's convergence test after 165, 99, and 78 evaluations ($n=16,20,24$). All three $p=3$ runs used the full 200 evaluations and were stopped by the limit, not by convergence. The final approximation ratios are 0.60, 0.83, 0.86 ($p=2$) and 0.87, 0.84, 0.90 ($p=3$). The trajectories are therefore realistic optimizer paths but not converged QAOA solutions, and the $p=3$ results describe the first 200 steps only. Over all eight trajectories, the certificate accepted 1,014 of 1,220 steps; the other 206 were anchor steps that were solved directly. At every evaluated $(\gamma,\beta)$ the edge weights of the cutting problem are $w_e=\sum_{l=1}^{p}2\ln(1+2|\sin(2\gamma_l w^{\mathrm{G}}_e)|)$, where $w^{\mathrm{G}}_e$ is the graph weight. The \emph{re-solve} baseline solves the balanced bipartition MIP at every step. The \emph{certified} policy keeps an anchor weight vector $w^{(a)}$, its optimal set, and its margin $m_a$; a later vector $w^{(b)}$ reuses the anchor when $\eta_{b\to a}<m_a$ (Proposition~\mref{prop:scale-bounds}) and otherwise becomes the new anchor. Each anchor costs one MIP solve plus margin solves with no-good cuts. Every certified step is checked against the re-solve result. The $n=28$ rows reuse the $n=24$ angle trajectory, because a full 28-qubit statevector trajectory is too costly on our workstation; QAOA angles transfer well between graphs of the same degree, and the cutting problem is still solved on the $n=28$ graph.
+For each $(n,p)$ we draw a random 3-regular graph with weights $w^{\mathrm{G}}_e\sim U[0.5,1.5]$ (seed $n$) and run COBYLA (initial step 0.2, at most 1,000 evaluations) on the exact QAOA expectation from a linear-ramp start. The $p=2$ runs met COBYLA's convergence test after 143, 99, and 83 evaluations ($n=16,20,24$), and the $p=3$ runs at $n=16$ and $24$ after 203 and 224. The $p=3$ run at $n=20$ did not converge: it stopped at the 1,000-evaluation limit while still moving by about $10^{-3}$ per step. The final approximation ratios are 0.60, 0.83, 0.86 ($p=2$) and 0.87, 0.84, 0.90 ($p=3$). Only that one trajectory is truncated, and its many small late steps make it the largest speedup in the main-text amortization table; without it the median speedup is $2.1\times$. Over all six trajectories, the certificate accepted 1,589 of 1,752 steps; the other 163 were anchor steps that were solved directly. At every evaluated $(\gamma,\beta)$ the edge weights of the cutting problem are $w_e=\sum_{l=1}^{p}2\ln(1+2|\sin(2\gamma_l w^{\mathrm{G}}_e)|)$, where $w^{\mathrm{G}}_e$ is the graph weight. The \emph{re-solve} baseline solves the balanced bipartition MIP at every step. The \emph{certified} policy keeps an anchor weight vector $w^{(a)}$, its optimal set, and its margin $m_a$; a later vector $w^{(b)}$ reuses the anchor when $\eta_{b\to a}<m_a$ (Proposition~\mref{prop:scale-bounds}) and otherwise becomes the new anchor. Each anchor costs one MIP solve plus margin solves with no-good cuts. Every certified step is checked against the re-solve result. We do not report $n=28$: a full 28-qubit statevector trajectory is too costly on our workstation, and we do not substitute angles transferred from a smaller graph. The script has an \texttt{--exact-28} option for machines that can run it.
 
 
 \section{Reproduction}

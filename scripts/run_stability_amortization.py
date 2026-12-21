@@ -16,9 +16,10 @@ Policies compared on the same trajectory (all iterates of one COBYLA run):
 Every certified step is checked against the resolve optimum (must never fail).
 All times include the margin MIPs.
 
-Trajectories: exact statevector COBYLA for n in {16, 20, 24}; for n = 28 the n = 24
-trajectory's angles are transferred to a fresh 28-node graph (QAOA angle concentration),
-which is labelled as such in the outputs.
+Trajectories: exact statevector COBYLA for n in {16, 20, 24}, up to --maxiter evaluations
+(default 1000); each run records whether COBYLA met its own convergence test. n = 28 is only
+run with --exact-28 (28-qubit statevector, several hours); angles are never transferred
+from a smaller graph.
 
 Outputs: results/stability/amortization.json, AMORTIZATION_REPORT.md, fig_amortization.{pdf,png}.
 """
@@ -57,7 +58,11 @@ def _cost_diagonals(n: int, edges: list[tuple[int, int, float]]) -> tuple[np.nda
     return zz, cut
 
 
-def _apply_rx_all(psi: np.ndarray, n: int, beta: float) -> np.ndarray:
+_MIX_GROUP = 4  # qubits mixed per BLAS call
+
+
+def _apply_rx_all_reference(psi: np.ndarray, n: int, beta: float) -> np.ndarray:
+    """Qubit-by-qubit RX(2 beta) on every qubit; slow reference used only to test the fast path."""
     c, s = math.cos(beta), -1j * math.sin(beta)
     t = psi.reshape([2] * n)
     for q in range(n):
@@ -66,6 +71,23 @@ def _apply_rx_all(psi: np.ndarray, n: int, beta: float) -> np.ndarray:
         b = np.take(t, 1, axis=ax)
         t = np.stack([c * a + s * b, s * a + c * b], axis=ax)
     return t.reshape(-1)
+
+
+def _apply_rx_all(psi: np.ndarray, n: int, beta: float) -> np.ndarray:
+    """RX(2 beta) on every qubit, applied to groups of _MIX_GROUP adjacent bits with one matmul each."""
+    rx = np.array([[math.cos(beta), -1j * math.sin(beta)], [-1j * math.sin(beta), math.cos(beta)]])
+    mats: dict[int, np.ndarray] = {}
+    lo = 0
+    while lo < n:
+        k = min(_MIX_GROUP, n - lo)
+        if k not in mats:
+            m = np.ones((1, 1), dtype=np.complex128)
+            for _ in range(k):
+                m = np.kron(m, rx)
+            mats[k] = m
+        psi = np.matmul(mats[k], psi.reshape(2 ** (n - lo - k), 2**k, 2**lo)).reshape(-1)
+        lo += k
+    return psi
 
 
 def qaoa_expectation(n: int, zz: np.ndarray, cut: np.ndarray, gammas, betas) -> float:
@@ -93,6 +115,8 @@ def cobyla_trajectory(n: int, p: int, edges, maxiter: int) -> dict[str, Any]:
         "trajectory": traj,
         "final_ratio": float(-res.fun / cut.max()),
         "num_evals": len(traj),
+        "converged": bool(res.success),
+        "optimizer_message": str(res.message),
         "sim_time_s": time.perf_counter() - t0,
     }
 
@@ -210,15 +234,23 @@ def replay(mip: BalancedBipartitionMIP, edges, traj: list[list[float]], p: int) 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--maxiter", type=int, default=200)
+    ap.add_argument("--maxiter", type=int, default=1000,
+                    help="COBYLA evaluation limit; the paper reports how many runs reached it")
+    ap.add_argument("--sizes", type=int, nargs="+", default=None, help="override the exact-trajectory sizes")
+    ap.add_argument("--exact-28", action="store_true",
+                    help="optimize the n=28 angles on the 28-qubit statevector instead of transferring n=24 angles")
+    ap.add_argument("--out", type=str, default=None, help="output directory (default results/stability)")
     ap.add_argument("--figure-only", action="store_true",
                     help="redraw the figure from the stored amortization.json without rerunning")
     args = ap.parse_args()
+    global OUT_DIR
+    if args.out:
+        OUT_DIR = Path(args.out)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if args.figure_only:
         make_figure(json.loads((OUT_DIR / "amortization.json").read_text(encoding="utf-8")))
         return
-    sizes = (16,) if args.quick else (16, 20, 24)
+    sizes = tuple(args.sizes) if args.sizes else ((16,) if args.quick else (16, 20, 24))
     ps = (2,) if args.quick else (2, 3)
     runs = []
     trajectories: dict[tuple[int, int], dict[str, Any]] = {}
@@ -230,17 +262,17 @@ def main() -> None:
             trajectories[(n, p)] = tr
             rep = replay(mip, edges, tr["trajectory"], p)
             runs.append({"n": n, "p": p, "trajectory_source": "exact COBYLA", "final_approx_ratio": tr["final_ratio"],
-                         "num_evals": tr["num_evals"], "sim_time_s": tr["sim_time_s"], **rep})
+                         "num_evals": tr["num_evals"], "converged": tr["converged"], "sim_time_s": tr["sim_time_s"], **rep})
             print(_line(runs[-1]), flush=True)
-    if not args.quick:
+    if args.exact_28:
         n = 28
         edges = random_regular_weighted_graph(n, 3, seed=n)
         mip = BalancedBipartitionMIP(n, edges)
         for p in ps:
-            src = trajectories[(24, p)]
-            rep = replay(mip, edges, src["trajectory"], p)
-            runs.append({"n": n, "p": p, "trajectory_source": "transferred from n=24 COBYLA",
-                         "final_approx_ratio": None, "num_evals": src["num_evals"], "sim_time_s": 0.0, **rep})
+            tr = cobyla_trajectory(n, p, edges, args.maxiter)
+            rep = replay(mip, edges, tr["trajectory"], p)
+            runs.append({"n": n, "p": p, "trajectory_source": "exact COBYLA", "final_approx_ratio": tr["final_ratio"],
+                         "num_evals": tr["num_evals"], "converged": tr["converged"], "sim_time_s": tr["sim_time_s"], **rep})
             print(_line(runs[-1]), flush=True)
     data = {"protocol": {"graph": "random 3-regular, w~U[0.5,1.5], seed=n", "K": 2, "capacity": "balanced n/2",
                          "optimizer": "COBYLA rhobeg=0.2", "maxiter": args.maxiter, "tie_tol": TOL}, "runs": runs}

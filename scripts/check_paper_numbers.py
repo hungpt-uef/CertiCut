@@ -158,6 +158,20 @@ def claims() -> list[tuple[str, str, str]]:
         (M, "exec RACF 0-anc", f"also reaches {sum(x['summary']['executable_zero_ancilla'] for x in hw.values())} of {n_all}"),
         (M, "exec RACF 1-anc", f"RACF reaches {sum(x['summary']['executable'] for x in hw.values())} of {n_all}"),
     ]
+    # Lifter recovery statistics across the 12 multi-qubit benchmarks x 4 hardware gate sets
+    bases4 = ("ibm_cz", "ibm_ecr", "google_siswap", "rzz_continuous")
+    ccx_only = [x for x in mq if set(x["logical_mq_gates"]) == {"ccx3"}]
+    hi_arity = [x for x in mq if set(x["logical_mq_gates"]) != {"ccx3"}]
+    tot_ccx = sum(x["logical_mq_gates"]["ccx3"] for x in ccx_only) * len(bases4)
+    tot_lifted = sum(x["bases"][b]["racf_lifted_sw_only"]["num_lifted_gates"] for x in ccx_only for b in bases4)
+    ccx_rates = [x["bases"][b]["racf_lifted_sw_only"]["num_lifted_gates"] / x["logical_mq_gates"]["ccx3"]
+                 for x in ccx_only for b in bases4]
+    hi_lifted = [x["bases"][b]["racf_lifted_sw_only"]["num_lifted_gates"] for x in hi_arity for b in bases4]
+    out += [
+        (M, "lifter ccx total", f"recovers {tot_lifted} of {tot_ccx} logical Toffoli blocks ({100 * tot_lifted / tot_ccx:.1f}\\%"),
+        (M, "lifter ccx range", f"from {100 * min(ccx_rates):.0f}\\% on the 2-bit VBE adder to {100 * max(ccx_rates):.0f}\\%"),
+        (M, "lifter hi-arity range", f"extracts {min(hi_lifted)}--{max(hi_lifted)} three-qubit blocks"),
+    ]
 
     # Finite-shot study (main Fig. 4 discussion)
     fs = load("results/racf/racf_phase3_finite_shot.json")

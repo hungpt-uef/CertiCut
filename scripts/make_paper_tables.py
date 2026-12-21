@@ -20,14 +20,27 @@ BASES = ("ibm_cz", "ibm_ecr", "google_siswap", "rzz_continuous")
 REGIME = {"I_strict_equivalence": "I", "II_degeneracy_inflation": "II", "III_disjoint_optima": "III"}
 
 
-def fmt_gamma(g: float | None, log_cost: float | None = None) -> str:
+def fmt_gamma(g: float | None, log_cost: float | None = None, *, exp_decimals: int = 1) -> str:
     if g is None and log_cost is None:
         return "--"
     lg10 = (log_cost / math.log(10)) if log_cost is not None else math.log10(g)
     if lg10 < 4.0:
         val = 10**lg10
         return f"{val:,.2f}".replace(",", "{,}")
-    return f"$10^{{{lg10:.1f}}}$"
+    return f"$10^{{{lg10:.{exp_decimals}f}}}$"
+
+
+def _row_exp_decimals(lg10_vals: list[float | None]) -> list[int]:
+    """Use 2 exponent decimals on entries >= 10^4 that collide at 1 decimal with a distinct entry in the same row."""
+    decs = [1] * len(lg10_vals)
+    for i, a in enumerate(lg10_vals):
+        if a is None or a < 4.0:
+            continue
+        for j, b in enumerate(lg10_vals):
+            if i != j and b is not None and b >= 4.0 and abs(a - b) > 1e-4 and f"{a:.1f}" == f"{b:.1f}":
+                decs[i] = 2
+                break
+    return decs
 
 
 def short_name(name: str) -> str:
@@ -83,7 +96,7 @@ def hardware_bases_table() -> str:
             rows.append("\\midrule")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$, exact). Every circuit is compiled with the same Qiskit level-3 transpilation pipeline (fixed seed~0) and differs only in the native entangler. Primitive costs score each native two-qubit gate separately; consolidated costs score maximal two-qubit blocks. ``Regime'' gives the cross-gate-set regime before/after consolidation (Sect.~\ref{{sec:set-regret}}). RACF columns are cumulative: pure two-qubit QPD; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. ``Exec.'' gives the fewest ancilla resources that reach $\Gamma^*\le10^4$: 0 ancillas, 1 ancilla within capacity, 1 ancilla as extra width (1+w), or no. Upper block: circuits with two-qubit gates only; lower block: circuits with multi-qubit gates.}}\label{{tab:hardware-bases}}
+\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$, exact). Every circuit is compiled with the same Qiskit level-3 transpilation pipeline (fixed seed~0) and differs only in the native entangler. Primitive costs score each native two-qubit gate separately; consolidated costs score maximal two-qubit blocks. Values $\Gamma^*\le10^4$ are printed to two decimals; values above the $10^4$ executability threshold are written as $10^x$. ``Regime'' gives the cross-gate-set regime before/after consolidation (Sect.~\ref{{sec:set-regret}}). RACF columns are cumulative: pure two-qubit QPD; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. ``Exec.'' gives the fewest ancilla resources that reach $\Gamma^*\le10^4$: 0 ancillas, 1 ancilla within capacity, 1 ancilla as extra width (1+w), or no. Upper block: circuits with two-qubit gates only; lower block: circuits with multi-qubit gates.}}\label{{tab:hardware-bases}}
 \centering
 {{\scriptsize\setlength{{\tabcolsep}}{{2.6pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrcrrrrc@{{}}}}
@@ -99,31 +112,35 @@ Benchmark & $n$ & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ & (4 gate sets) &
 """
 
 
-def _racf_cols(b: dict) -> list[str]:
-    """Cumulative RACF columns: SW only; + ZX 0 anc.; + ZX 1 anc. inside capacity; + ZX 1 anc. as extra width."""
+def _racf_row_cells(b: dict) -> list[str]:
+    """Formatted cells [compiled, find_cuts, best_sw, sw, +zx0, +1anc_cap, +1anc_w, tamura] with row disambiguation."""
+    comp_lg = b["fixed_qiskit_opt3"]["log_cost"] / math.log(10)
+    fc = b.get("qiskit_find_cuts_wire_lo") or {}
+    fc_lg = math.log10(fc["gamma"]) if fc.get("gamma") else None
+    bf_v = b.get("best_fixed_sw_log_cost")
+    bf_lg = (bf_v / math.log(10)) if bf_v is not None else None
     sw = b["racf_sw_only_0anc"]["log_cost"]
     z0 = min(sw, b["racf_ufrecht_0anc"]["log_cost"])
     z1c = min(z0, b["racf_schumann_1anc_counted"]["log_cost"])
     z1w = min(z0, b["racf_schumann_1anc"]["log_cost"])
-    return [fmt_gamma(None, v) for v in (sw, z0, z1c, z1w)]
-
-
-def _fc_str(b: dict) -> str:
-    fc = b.get("qiskit_find_cuts_wire_lo") or {}
-    s = fmt_gamma(fc.get("gamma")) if fc.get("gamma") else "--"
-    if fc and fc.get("minimum_reached") is False:
-        s += r"\textsuperscript{$\dagger$}"
-    return s
-
-
-def _best_fixed_sw(b: dict) -> str:
-    v = b.get("best_fixed_sw_log_cost")
-    return fmt_gamma(None, v) if v is not None else "--"
-
-
-def _tamura(b: dict) -> str:
     tam = b.get("tamura_2026_on_fixed_opt3_cut") or {}
-    return fmt_gamma(tam.get("dec2A_2clean_anc_gamma")) if tam.get("dec2A_2clean_anc_gamma") else "--"
+    tam_lg = math.log10(tam["dec2A_2clean_anc_gamma"]) if tam.get("dec2A_2clean_anc_gamma") else None
+
+    lgs = [comp_lg, fc_lg, bf_lg, sw / math.log(10), z0 / math.log(10), z1c / math.log(10), z1w / math.log(10), tam_lg]
+    decs = _row_exp_decimals(lgs)
+    fc_s = fmt_gamma(fc.get("gamma"), exp_decimals=decs[1]) if fc.get("gamma") else "--"
+    if fc and fc.get("minimum_reached") is False:
+        fc_s += r"\textsuperscript{$\dagger$}"
+    return [
+        fmt_gamma(None, b["fixed_qiskit_opt3"]["log_cost"], exp_decimals=decs[0]),
+        fc_s,
+        fmt_gamma(None, bf_v, exp_decimals=decs[2]) if bf_v is not None else "--",
+        fmt_gamma(None, sw, exp_decimals=decs[3]),
+        fmt_gamma(None, z0, exp_decimals=decs[4]),
+        fmt_gamma(None, z1c, exp_decimals=decs[5]),
+        fmt_gamma(None, z1w, exp_decimals=decs[6]),
+        fmt_gamma(tam.get("dec2A_2clean_anc_gamma"), exp_decimals=decs[7]) if tam.get("dec2A_2clean_anc_gamma") else "--",
+    ]
 
 
 def racf_table() -> str:
@@ -145,13 +162,10 @@ def racf_table() -> str:
     rows = []
     for name, label in labels.items():
         b = by[name]
-        rows.append(
-            f"{label} & {b['n']} & {fmt_gamma(None, b['fixed_qiskit_opt3']['log_cost'])} & {_fc_str(b)} & "
-            f"{_best_fixed_sw(b)} & " + " & ".join(_racf_cols(b)) + f" & {_tamura(b)}\\\\"
-        )
+        rows.append(f"{label} & {b['n']} & " + " & ".join(_racf_row_cells(b)) + "\\\\")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Every column of a row starts from the same logical circuit, with its multi-qubit gates intact. ``Compiled'' denotes Qiskit level-3 transpilation to $\{{R_Z,\sqrt{{X}},X,\mathrm{{CX}}\}}$ (idle qubits are not assumed to start in $|0\rangle$, so the compiled circuit has the same unitary) followed by two-qubit block consolidation; Qiskit's built-in cut finder (gate and LO wire cuts, width $n/2$; $^\dagger$ not converged; -- not run) and the two-clean-ancilla decomposition of Tamura et al.~\cite{{tamura2026}} (on the compiled optimum's boundary) run on that compiled circuit. ``Best fixed SW'' is the better of the two Sleator--Weinfurter orderings, each consolidated and optimized separately (four-qubit and modular circuits only). RACF solves both the logical and the compiled circuit and reports the better plan. RACF columns are cumulative: Sleator--Weinfurter candidates only; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. Modular circuits have $n=24$.}}\label{{tab:racf}}
+\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Every column of a row starts from the same logical circuit, with its multi-qubit gates intact. ``Compiled'' denotes Qiskit level-3 transpilation to $\{{R_Z,\sqrt{{X}},X,\mathrm{{CX}}\}}$ (idle qubits are not assumed to start in $|0\rangle$, so the compiled circuit has the same unitary) followed by two-qubit block consolidation; Qiskit's built-in cut finder (gate and LO wire cuts, width $n/2$; $^\dagger$ not converged; -- not run) and the two-clean-ancilla decomposition of Tamura et al.~\cite{{tamura2026}} (on the compiled optimum's boundary) run on that compiled circuit. ``Best fixed SW'' is the better of the two Sleator--Weinfurter orderings, each consolidated and optimized separately (four-qubit and modular circuits only). RACF solves both the logical and the compiled circuit and reports the better plan. RACF columns are cumulative: Sleator--Weinfurter candidates only; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. Values $\Gamma^*\le10^4$ are printed to two decimals; values above $10^4$ are written as $10^x$ (with two exponent decimals where needed to distinguish distinct entries on the same row). Modular circuits have $n=24$.}}\label{{tab:racf}}
 \centering
 {{\footnotesize\setlength{{\tabcolsep}}{{3.2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrr@{{}}}}
@@ -202,12 +216,11 @@ def supp_racf_full_table() -> str:
         t = max(b[k].get("runtime_s") or 0.0 for k in
                 ("racf_sw_only_0anc", "racf_ufrecht_0anc", "racf_schumann_1anc", "racf_schumann_1anc_counted"))
         rows.append(
-            f"{name} & {b['n']} & {b.get('compiled_2q_gates', '--')} & {fmt_gamma(None, b['fixed_qiskit_opt3']['log_cost'])} & "
-            f"{_fc_str(b)} & {_best_fixed_sw(b)} & " + " & ".join(_racf_cols(b)) + f" & {_tamura(b)} & {t:.2f}\\\\"
+            f"{name} & {b['n']} & {b.get('compiled_2q_gates', '--')} & " + " & ".join(_racf_row_cells(b)) + f" & {t:.2f}\\\\"
         )
     body = "\n".join(rows)
     return rf"""\begin{{table}}[!htbp]
-\caption{{Full RACF benchmark (balanced $K=2$, exact). Columns as in main-text Table~\mref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ZX ancilla against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:s-racf-full}}
+\caption{{Full RACF benchmark (balanced $K=2$, exact). Columns and number formatting as in main-text Table~\mref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ZX ancilla against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:s-racf-full}}
 \centering
 {{\scriptsize\setlength{{\tabcolsep}}{{2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrrrr@{{}}}}
@@ -279,6 +292,37 @@ Benchmark & $n$ & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ\\
 \end{{tabular}}}}
 \end{{table}}
 """)
+    # Three-qubit lifter recovery statistics on the 12 multi-qubit circuits compiled to 4 gate sets
+    hw = json.loads((RACF / "racf_phase2_hardware_bases.json").read_text(encoding="utf-8"))
+    mq_label = {
+        "ccx3": "CCX",
+        "mcx4": r"C$^3$X",
+        "mcx5": r"C$^4$X",
+        "mcx6": r"C$^5$X",
+        "mcphase5": r"C$^4$P",
+        "mcphase6": r"C$^5$P",
+    }
+    lrows = []
+    for b in hw["benchmarks"]:
+        if not b["summary"]["has_multi_qubit_gates"]:
+            continue
+        mq = b["logical_mq_gates"]
+        mq_str = ", ".join(f"{cnt} {mq_label.get(k, k)}" for k, cnt in mq.items())
+        vals = [str(b["bases"][x]["racf_lifted_sw_only"]["num_lifted_gates"]) for x in BASES]
+        lrows.append(f"{short_name(b['name'])} & {b['n']} & {mq_str} & " + " & ".join(vals) + "\\\\")
+    out.append(rf"""\begin{{table}}[!htbp]
+\caption{{Contiguous three-qubit blocks recovered by the RACF lifter after Qiskit level-3 transpilation to each hardware gate set (the 12 multi-qubit circuits of main-text Table~\mref{{tab:hardware-bases}}). Across the eight Toffoli-only circuits (224 logical CCX gates over 32 compiled circuits), the lifter recovers 154 blocks (68.8\%, from 25\% to 100\% per circuit); on the four higher-arity circuits it extracts 12--90 three-qubit blocks from synthesized multi-controlled chains.}}\label{{tab:s-lifter}}
+\centering
+{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
+\begin{{tabular}}{{@{{}}lrlrrrr@{{}}}}
+\toprule
+Benchmark & $n$ & Logical multi-qubit gates & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ\\
+\midrule
+{chr(10).join(lrows)}
+\bottomrule
+\end{{tabular}}}}
+\end{{table}}
+""")
     return "\n".join(out)
 
 
@@ -296,7 +340,7 @@ def amortization_table() -> str | None:
         )
     body = "\n".join(rows)
     return rf"""\begin{{table}}[t]
-\caption{{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 200 evaluations: the $p=2$ runs converged, the $p=3$ runs stopped at the limit. The $n=28$ rows reuse the $n=24$ angles.}}\label{{tab:amortization}}
+\caption{{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{{,}}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (a slow crawl with tiny late steps, hence its large speedup).}}\label{{tab:amortization}}
 \centering
 \footnotesize
 \setlength{{\tabcolsep}}{{3.5pt}}

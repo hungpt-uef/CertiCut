@@ -6,8 +6,6 @@ version: "4.0.0"
 authors:
   - family-names: "Phung"
     given-names: "Trong Hung"
-  - family-names: "Bui"
-    given-names: "Huong"
 repository-code: "https://github.com/hungpt-uef/CertiCut"
 identifiers:
   - type: doi
@@ -20,6 +18,4 @@ preferred-citation:
   authors:
     - family-names: "Phung"
       given-names: "Trong Hung"
-    - family-names: "Bui"
-      given-names: "Huong"
   year: 2026

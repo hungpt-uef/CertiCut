@@ -3,7 +3,7 @@
 This release accompanies the manuscript
 
 > **Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It**
-> Trong Hung Phung and Huong Bui (2026)
+> Trong Hung Phung (2026)
 
 Concept DOI (resolves to the latest release): `10.5281/zenodo.21991465`
 
@@ -16,7 +16,7 @@ Concept DOI (resolves to the latest release): `10.5281/zenodo.21991465`
 - **Seed check of the first finite-shot run.** `scripts/run_finite_shot_seed_check.py` examines the noise-free deficit of the first run (shared seeds 0..99): it samples the estimator classically from exact fragment expectations (20,000 trials per point), reruns Aer on fresh seeds (all 24 noise-free points with 100 trials, three points with 1,000), and computes the null distribution of the 24-point mean. Output: `results/racf/finite_shot_seed_check.json`.
 - **Paper-number check.** `scripts/check_paper_numbers.py` regenerates every table and compares each number with `paper/tables`, and recomputes 55 numbers quoted in the text of the paper and supplement from the JSON results.
 - **LOCC wire-cut check.** `scripts/run_locc_wire_cut_check.py` enumerates mixed plans with up to three LOCC wire cuts at width two.
-- **Stability-certificate amortization.** `scripts/run_stability_amortization.py` replays COBYLA trajectories of weighted QAOA (n = 16–28, p = 2, 3) and measures how many cut-finding solves the scale-invariant certificate saves: 67–96% of steps certified, median solver-time speedup 2.3× (range 1.4–12.7×), 1,014 of 1,220 steps certified, each confirmed optimal by a fresh MIP solve. COBYLA runs at p = 3 stop at maxiter = 200.
+- **Stability-certificate amortization.** `scripts/run_stability_amortization.py` replays COBYLA trajectories of weighted QAOA (n = 16, 20, 24, p = 2, 3) and measures how many cut-finding solves the scale-invariant certificate saves: 66–99% of steps certified, median solver-time speedup 4.2× (range 1.4–55.1×; 2.1× without the one truncated run, 1.4–1.5× at n = 24), 1,589 of 1,752 steps certified, each confirmed optimal by a fresh MIP solve. Five of six COBYLA runs converged; n = 20, p = 3 stopped at maxiter = 1000. The earlier n = 28 rows (transferred n = 24 angles) were removed.
 - **One-command reproduction.** `scripts/reproduce_all.py` regenerates all tables (`scripts/make_paper_tables.py`), copies figures, builds both PDFs, and runs the tests; `--full` reruns every experiment first; `--list` prints the artifact map.
 - **Reference check.** `scripts/verify_references.py` and `scripts/audit_references_live.py` check every bibliography entry against Crossref, DataCite, and arXiv (DOI, title, authors, year, retraction flags) and write `results/reference_check.json` and `results/audits/REFERENCES_LIVE_AUDIT.md`. Set `CROSSREF_MAILTO` to use Crossref's polite pool.
 - **Manuscript.** Rewritten for IEEE Transactions on Quantum Engineering (`paper/certicut.tex`, IEEEtran) with a separate supplement (`paper/supplementary.tex`). `scripts/make_ieee_bib.py` derives `paper/references_ieee.bib` so the IEEE style prints DOIs and arXiv IDs.

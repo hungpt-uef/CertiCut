@@ -5,14 +5,12 @@ Validation: every certified step was checked against a fresh MIP optimum.
 
 | n | p | trajectory | steps | certified (scale-inv.) | anchors | speedup | certified (raw ℓ1) | speedup (raw) | failures |
 |---|---|---|---|---|---|---|---|---|---|
-| 16 | 2 | exact COBYLA | 165 | 133 (81%) | 32 | 2.47× | 117 (71%) | 1.70× | 0 |
-| 16 | 3 | exact COBYLA | 200 | 185 (92%) | 15 | 6.34× | 162 (81%) | 2.43× | 0 |
-| 20 | 2 | exact COBYLA | 99 | 94 (95%) | 5 | 9.40× | 79 (80%) | 2.27× | 0 |
-| 20 | 3 | exact COBYLA | 200 | 193 (96%) | 7 | 12.66× | 179 (90%) | 4.38× | 0 |
-| 24 | 2 | exact COBYLA | 78 | 52 (67%) | 26 | 1.39× | 33 (42%) | 0.82× | 0 |
-| 24 | 3 | exact COBYLA | 200 | 151 (76%) | 49 | 2.02× | 129 (64%) | 1.39× | 0 |
-| 28 | 2 | transferred from n=24 COBYLA | 78 | 54 (69%) | 24 | 1.57× | 37 (47%) | 0.92× | 0 |
-| 28 | 3 | transferred from n=24 COBYLA | 200 | 152 (76%) | 48 | 2.14× | 135 (68%) | 1.57× | 0 |
+| 16 | 2 | exact COBYLA | 143 | 110 (77%) | 33 | 2.06× | 97 (68%) | 1.45× | 0 |
+| 16 | 3 | exact COBYLA | 203 | 188 (93%) | 15 | 6.43× | 165 (81%) | 2.46× | 0 |
+| 20 | 2 | exact COBYLA | 99 | 94 (95%) | 5 | 8.83× | 79 (80%) | 2.24× | 0 |
+| 20 | 3 | exact COBYLA | 1000 | 993 (99%) | 7 | 55.10× | 979 (98%) | 18.25× | 0 |
+| 24 | 2 | exact COBYLA | 83 | 57 (69%) | 26 | 1.46× | 32 (39%) | 0.80× | 0 |
+| 24 | 3 | exact COBYLA | 224 | 147 (66%) | 77 | 1.41× | 96 (43%) | 0.81× | 0 |
 
-Median speedup (scale-invariant certificate): 2.30×; range 1.39×–12.66×.
+Median speedup (scale-invariant certificate): 4.25×; range 1.41×–55.10×.
 Decision rule from the revision plan: if the benefit is below 2×, Proposition 1 is presented as an auxiliary tool and removed from the abstract.

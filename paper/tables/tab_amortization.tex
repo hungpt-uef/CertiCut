@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 200 evaluations: the $p=2$ runs converged, the $p=3$ runs stopped at the limit. The $n=28$ rows reuse the $n=24$ angles.}\label{tab:amortization}
+\caption{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{,}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (a slow crawl with tiny late steps, hence its large speedup).}\label{tab:amortization}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -9,14 +9,12 @@
 \cmidrule(lr){4-6}\cmidrule(lr){7-8}
 $n$ & $p$ & Steps & Cert. & Anch. & Speedup & Cert. & Speedup\\
 \midrule
-16 & 2 & 165 & 133 & 32 & 2.47 & 117 & 1.70\\
-16 & 3 & 200 & 185 & 15 & 6.34 & 162 & 2.43\\
-20 & 2 & 99 & 94 & 5 & 9.40 & 79 & 2.27\\
-20 & 3 & 200 & 193 & 7 & 12.66 & 179 & 4.38\\
-24 & 2 & 78 & 52 & 26 & 1.39 & 33 & 0.82\\
-24 & 3 & 200 & 151 & 49 & 2.02 & 129 & 1.39\\
-28 & 2 & 78 & 54 & 24 & 1.57 & 37 & 0.92\\
-28 & 3 & 200 & 152 & 48 & 2.14 & 135 & 1.57\\
+16 & 2 & 143 & 110 & 33 & 2.06 & 97 & 1.45\\
+16 & 3 & 203 & 188 & 15 & 6.43 & 165 & 2.46\\
+20 & 2 & 99 & 94 & 5 & 8.83 & 79 & 2.24\\
+20 & 3 & 1000 & 993 & 7 & 55.10 & 979 & 18.25\\
+24 & 2 & 83 & 57 & 26 & 1.46 & 32 & 0.80\\
+24 & 3 & 224 & 147 & 77 & 1.41 & 96 & 0.81\\
 \bottomrule
 \end{tabular}
 \end{table}

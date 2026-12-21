@@ -60,7 +60,7 @@ EXPERIMENTS: list[tuple[str, list[str], list[str]]] = [
      ["scripts/run_finite_shot_seed_check.py", "--fresh-block"],
      ["results/racf/finite_shot_seed_check.json"]),
     ("Main Table V, Fig. 5 (stability-certificate amortization)",
-     ["scripts/run_stability_amortization.py", "--maxiter", "200"],
+     ["scripts/run_stability_amortization.py", "--maxiter", "1000"],
      ["results/stability/amortization.json", "results/stability/fig_amortization.pdf"]),
 ]
 
