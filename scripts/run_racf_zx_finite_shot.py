@@ -1,13 +1,15 @@
-"""Finite-shot and noisy validation of the RACF ancilla-free direct-cut plan (Gamma = 16).
+"""Finite-shot and noisy validation of the RACF ancilla-free direct-cut plan (Gamma = 12.52).
 
 Same inputs, observables, shot budget and noise model as ``run_racf_phase3_finite_shot.py``; the
 plan is the RACF optimum with ``direct_cut_mode="ufrecht"``, whose only crossing gate is one CCZ.
-It is executed twice with ``certicut.qiskit_bridge.zx_cut``: with the 12-term parity cut RACF
-selects (Gamma = 16) and with the 16-term ZX cut of Ufrecht et al. (Gamma = 20.25). The two cases
+It is executed twice with ``certicut.qiskit_bridge.zx_cut``: with the 10-term chain cut RACF
+selects (Gamma = ((22 + sqrt(97)) / 9)^2 = 12.52) and with the 16-term ZX cut of Ufrecht et al.
+(Gamma = 20.25). Shots are drawn from the exact outcome distribution of every fragment circuit,
+averaged over the random unitaries of the chain cut. The two cases
 are the ones whose value the manuscript reports. The two-qubit RACF plan and the fixed plan are
 read from the Phase 3 JSON for comparison.
 
-Seeds: SeedSequence(SEED_ROOT, spawn_key=(case, observable, setting[, 1 for the parity cut])).
+Seeds: SeedSequence(SEED_ROOT, spawn_key=(case, observable, setting[, 1 for the chain cut])).
 Outputs: results/racf/racf_zx_finite_shot.json, RACF_ZX_FINITE_SHOT.md.
 """
 
@@ -32,6 +34,7 @@ for entry in (ROOT, ROOT / "scripts"):
     if str(entry) not in sys.path:
         sys.path.insert(0, str(entry))
 
+from certicut.costs.chain_cut import chain_cut_gamma  # noqa: E402
 from certicut.optimization.racf import solve_racf  # noqa: E402
 from certicut.qiskit_bridge.finite_shot_prediction import (  # noqa: E402
     bootstrap_rmse_ci,
@@ -62,8 +65,9 @@ PHASE3_PATH = OUT_DIR / "racf_phase3_finite_shot.json"
 CASES = ("CCZ*RZZ", "Toffoli carry-fanout")
 SEED_ROOT = 20261223
 SETTINGS = ("ideal", "noisy")
+CHAIN_GAMMA_SQ = chain_cut_gamma(math.pi, 2, 1) ** 2
 # decomposition -> (Gamma, extra spawn-key words)
-DECOMPOSITIONS = {"parity": (16.0, (1,)), "ufrecht": (20.25, ())}
+DECOMPOSITIONS = {"chain": (CHAIN_GAMMA_SQ, (1,)), "ufrecht": (20.25, ())}
 
 
 def zx_plan(native) -> dict[str, Any]:
@@ -134,12 +138,12 @@ def _job(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def compare(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """RMSE of each Phase 3 plan and of the Ufrecht cut over that of the parity cut (independent streams)."""
+    """RMSE of each Phase 3 plan and of the Ufrecht cut over that of the chain cut (independent streams)."""
     phase3 = json.loads(PHASE3_PATH.read_text(encoding="utf-8"))
     other = {(r["case"], r["observable_name"], r["plan"]): r for r in phase3["records"]}
     ufrecht = {(r["case"], r["observable_name"]): r for r in records if r["decomposition"] == "ufrecht"}
     rows = []
-    for r in (r for r in records if r["decomposition"] == "parity"):
+    for r in (r for r in records if r["decomposition"] == "chain"):
         for plan in ("racf", "fixed", "ufrecht"):
             o = ufrecht[(r["case"], r["observable_name"])] if plan == "ufrecht" else other[(r["case"], r["observable_name"], plan)]
             if not math.isclose(o["reference"], r["reference"], abs_tol=1e-9):
@@ -166,7 +170,7 @@ def write_report(data: dict[str, Any], path: Path) -> None:
         "",
         f"Protocol: pooled multinomial QPD Monte Carlo, N_MC = {data['protocol']['N_MC']}, "
         f"{data['protocol']['trials']} trials; seeds: {data['protocol']['seeds']}. Noise: depolarizing p1 = {P1}, "
-        f"p2 = {P2}, no readout error. Cuts of the crossing CCZ: parity (12 terms, Gamma = 16) and Ufrecht et al. "
+        f"p2 = {P2}, no readout error. Cuts of the crossing CCZ: chain (10 terms, Gamma = {CHAIN_GAMMA_SQ:.2f}) and Ufrecht et al. "
         "(2023), Eq. (28) (16 terms, Gamma = 20.25).",
         "",
         "| Case | Observable | Cut | Setting | Pred. RMSE | Obs. RMSE [95% CI] | inside CI |",
@@ -182,7 +186,7 @@ def write_report(data: dict[str, Any], path: Path) -> None:
             )
     lines += [
         "",
-        "## RMSE of the other plan over RMSE of the parity-cut plan",
+        "## RMSE of the other plan over RMSE of the chain-cut plan",
         "",
         "| Case | Observable | Setting | Other plan | Gamma | Observed ratio [95% CI] | Predicted ratio | sqrt Gamma ratio |",
         "|---|---|---|---|---:|---|---:|---:|",
@@ -217,8 +221,8 @@ def main() -> None:
     payloads = []
     for case_idx, case in enumerate(CASES):
         plan = zx_plan(natives[case])
-        if not math.isclose(plan["optimizer_Gamma"], 16.0, rel_tol=1e-9):
-            raise RuntimeError(f"{case}: expected the Gamma = 16 plan, got {plan['optimizer_Gamma']}")
+        if not math.isclose(plan["optimizer_Gamma"], CHAIN_GAMMA_SQ, rel_tol=1e-9):
+            raise RuntimeError(f"{case}: expected the chain-cut plan, got Gamma = {plan['optimizer_Gamma']}")
         for obs_idx, (obs_name, obs) in enumerate(observables(natives[case].num_qubits).items()):
             for decomposition in DECOMPOSITIONS:
                 payloads.append({"seed_key": (case_idx, obs_idx), "case": case, "observable_name": obs_name,

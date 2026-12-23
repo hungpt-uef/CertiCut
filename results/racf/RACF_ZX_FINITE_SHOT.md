@@ -1,57 +1,57 @@
 # RACF ancilla-free direct-cut plan: finite-shot and noisy validation
 
-Protocol: pooled multinomial QPD Monte Carlo, N_MC = 1365, 200 trials; seeds: SeedSequence(20261223, spawn_key=(case, observable, setting)).spawn(trials). Noise: depolarizing p1 = 0.001, p2 = 0.01, no readout error. Cuts of the crossing CCZ: parity (12 terms, Gamma = 16) and Ufrecht et al. (2023), Eq. (28) (16 terms, Gamma = 20.25).
+Protocol: pooled multinomial QPD Monte Carlo, N_MC = 1365, 200 trials; seeds: SeedSequence(20261223, spawn_key=(case, observable, setting)).spawn(trials). Noise: depolarizing p1 = 0.001, p2 = 0.01, no readout error. Cuts of the crossing CCZ: chain (10 terms, Gamma = 12.52) and Ufrecht et al. (2023), Eq. (28) (16 terms, Gamma = 20.25).
 
 | Case | Observable | Cut | Setting | Pred. RMSE | Obs. RMSE [95% CI] | inside CI |
 |---|---|---|---|---:|---|:---:|
-| CCZ*RZZ | X_0 X_{n-1} | parity | ideal | 0.0474 | 0.0487 [0.0438, 0.0534] | yes |
-| CCZ*RZZ | X_0 X_{n-1} | parity | noisy | 0.0463 | 0.0470 [0.0418, 0.0520] | yes |
-| CCZ*RZZ | X_0 X_{n-1} | ufrecht | ideal | 0.0569 | 0.0550 [0.0494, 0.0604] | yes |
-| CCZ*RZZ | X_0 X_{n-1} | ufrecht | noisy | 0.0562 | 0.0544 [0.0493, 0.0594] | yes |
-| CCZ*RZZ | Z^n | parity | ideal | 0.0993 | 0.0951 [0.0865, 0.1038] | yes |
-| CCZ*RZZ | Z^n | parity | noisy | 0.0983 | 0.0986 [0.0884, 0.1092] | yes |
-| CCZ*RZZ | Z^n | ufrecht | ideal | 0.1080 | 0.1030 [0.0920, 0.1139] | yes |
-| CCZ*RZZ | Z^n | ufrecht | noisy | 0.1059 | 0.1054 [0.0945, 0.1158] | yes |
-| Toffoli carry-fanout | X_0 X_{n-1} | parity | ideal | 0.0467 | 0.0476 [0.0430, 0.0520] | yes |
-| Toffoli carry-fanout | X_0 X_{n-1} | parity | noisy | 0.0455 | 0.0462 [0.0421, 0.0503] | yes |
-| Toffoli carry-fanout | X_0 X_{n-1} | ufrecht | ideal | 0.0562 | 0.0548 [0.0499, 0.0598] | yes |
-| Toffoli carry-fanout | X_0 X_{n-1} | ufrecht | noisy | 0.0555 | 0.0516 [0.0456, 0.0576] | yes |
-| Toffoli carry-fanout | Z^n | parity | ideal | 0.0954 | 0.0955 [0.0857, 0.1054] | yes |
-| Toffoli carry-fanout | Z^n | parity | noisy | 0.0952 | 0.0957 [0.0863, 0.1048] | yes |
-| Toffoli carry-fanout | Z^n | ufrecht | ideal | 0.1083 | 0.1064 [0.0956, 0.1171] | yes |
-| Toffoli carry-fanout | Z^n | ufrecht | noisy | 0.1073 | 0.1186 [0.1073, 0.1298] | NO |
+| CCZ*RZZ | X_0 X_{n-1} | chain | ideal | 0.0396 | 0.0415 [0.0377, 0.0453] | yes |
+| CCZ*RZZ | X_0 X_{n-1} | chain | noisy | 0.0384 | 0.0364 [0.0330, 0.0397] | yes |
+| CCZ*RZZ | X_0 X_{n-1} | ufrecht | ideal | 0.0569 | 0.0545 [0.0496, 0.0594] | yes |
+| CCZ*RZZ | X_0 X_{n-1} | ufrecht | noisy | 0.0562 | 0.0588 [0.0530, 0.0643] | yes |
+| CCZ*RZZ | Z^n | chain | ideal | 0.0853 | 0.0851 [0.0778, 0.0924] | yes |
+| CCZ*RZZ | Z^n | chain | noisy | 0.0845 | 0.0823 [0.0738, 0.0906] | yes |
+| CCZ*RZZ | Z^n | ufrecht | ideal | 0.1080 | 0.1084 [0.0975, 0.1192] | yes |
+| CCZ*RZZ | Z^n | ufrecht | noisy | 0.1059 | 0.1059 [0.0961, 0.1153] | yes |
+| Toffoli carry-fanout | X_0 X_{n-1} | chain | ideal | 0.0389 | 0.0388 [0.0347, 0.0428] | yes |
+| Toffoli carry-fanout | X_0 X_{n-1} | chain | noisy | 0.0376 | 0.0360 [0.0330, 0.0390] | yes |
+| Toffoli carry-fanout | X_0 X_{n-1} | ufrecht | ideal | 0.0562 | 0.0564 [0.0510, 0.0619] | yes |
+| Toffoli carry-fanout | X_0 X_{n-1} | ufrecht | noisy | 0.0555 | 0.0596 [0.0541, 0.0651] | yes |
+| Toffoli carry-fanout | Z^n | chain | ideal | 0.0825 | 0.0878 [0.0795, 0.0961] | yes |
+| Toffoli carry-fanout | Z^n | chain | noisy | 0.0823 | 0.0907 [0.0817, 0.0993] | yes |
+| Toffoli carry-fanout | Z^n | ufrecht | ideal | 0.1083 | 0.1132 [0.1024, 0.1240] | yes |
+| Toffoli carry-fanout | Z^n | ufrecht | noisy | 0.1073 | 0.1006 [0.0912, 0.1098] | yes |
 
-## RMSE of the other plan over RMSE of the parity-cut plan
+## RMSE of the other plan over RMSE of the chain-cut plan
 
 | Case | Observable | Setting | Other plan | Gamma | Observed ratio [95% CI] | Predicted ratio | sqrt Gamma ratio |
 |---|---|---|---|---:|---|---:|---:|
-| CCZ*RZZ | X_0 X_{n-1} | ideal | racf | 197.99 | 3.64 [3.19, 4.17] | 3.95 | 3.52 |
-| CCZ*RZZ | X_0 X_{n-1} | noisy | racf | 197.99 | 4.34 [3.76, 5.04] | 3.98 | 3.52 |
-| CCZ*RZZ | X_0 X_{n-1} | ideal | fixed | 382.65 | 9.52 [8.27, 10.97] | 9.71 | 4.89 |
-| CCZ*RZZ | X_0 X_{n-1} | noisy | fixed | 382.65 | 9.61 [8.33, 11.15] | 9.88 | 4.89 |
-| CCZ*RZZ | X_0 X_{n-1} | ideal | ufrecht | 20.25 | 1.13 [0.99, 1.30] | 1.20 | 1.12 |
-| CCZ*RZZ | X_0 X_{n-1} | noisy | ufrecht | 20.25 | 1.16 [1.01, 1.33] | 1.21 | 1.12 |
-| CCZ*RZZ | Z^n | ideal | racf | 197.99 | 3.55 [3.08, 4.10] | 3.65 | 3.52 |
-| CCZ*RZZ | Z^n | noisy | racf | 197.99 | 3.68 [3.15, 4.29] | 3.61 | 3.52 |
-| CCZ*RZZ | Z^n | ideal | fixed | 382.65 | 5.25 [4.60, 5.98] | 4.99 | 4.89 |
-| CCZ*RZZ | Z^n | noisy | fixed | 382.65 | 4.62 [4.01, 5.34] | 4.99 | 4.89 |
-| CCZ*RZZ | Z^n | ideal | ufrecht | 20.25 | 1.08 [0.95, 1.24] | 1.09 | 1.12 |
-| CCZ*RZZ | Z^n | noisy | ufrecht | 20.25 | 1.07 [0.92, 1.24] | 1.08 | 1.12 |
-| Toffoli carry-fanout | X_0 X_{n-1} | ideal | racf | 197.99 | 3.89 [3.44, 4.42] | 3.96 | 3.52 |
-| Toffoli carry-fanout | X_0 X_{n-1} | noisy | racf | 197.99 | 3.80 [3.31, 4.37] | 3.99 | 3.52 |
-| Toffoli carry-fanout | X_0 X_{n-1} | ideal | fixed | 1781.95 | 20.07 [17.60, 22.93] | 20.49 | 10.55 |
-| Toffoli carry-fanout | X_0 X_{n-1} | noisy | fixed | 1781.95 | 21.39 [18.86, 24.26] | 20.96 | 10.55 |
-| Toffoli carry-fanout | X_0 X_{n-1} | ideal | ufrecht | 20.25 | 1.15 [1.01, 1.32] | 1.20 | 1.12 |
-| Toffoli carry-fanout | X_0 X_{n-1} | noisy | ufrecht | 20.25 | 1.12 [0.97, 1.28] | 1.22 | 1.12 |
-| Toffoli carry-fanout | Z^n | ideal | racf | 197.99 | 3.67 [3.13, 4.30] | 3.50 | 3.52 |
-| Toffoli carry-fanout | Z^n | noisy | racf | 197.99 | 3.41 [2.98, 3.92] | 3.45 | 3.52 |
-| Toffoli carry-fanout | Z^n | ideal | fixed | 1781.95 | 9.98 [8.65, 11.48] | 9.92 | 10.55 |
-| Toffoli carry-fanout | Z^n | noisy | fixed | 1781.95 | 9.63 [8.27, 11.25] | 9.85 | 10.55 |
-| Toffoli carry-fanout | Z^n | ideal | ufrecht | 20.25 | 1.11 [0.96, 1.29] | 1.14 | 1.12 |
-| Toffoli carry-fanout | Z^n | noisy | ufrecht | 20.25 | 1.24 [1.08, 1.42] | 1.13 | 1.12 |
+| CCZ*RZZ | X_0 X_{n-1} | ideal | racf | 197.99 | 4.27 [3.77, 4.83] | 4.74 | 3.98 |
+| CCZ*RZZ | X_0 X_{n-1} | noisy | racf | 197.99 | 5.61 [4.92, 6.40] | 4.80 | 3.98 |
+| CCZ*RZZ | X_0 X_{n-1} | ideal | fixed | 382.65 | 11.16 [9.71, 12.74] | 11.63 | 5.53 |
+| CCZ*RZZ | X_0 X_{n-1} | noisy | fixed | 382.65 | 12.43 [10.80, 14.34] | 11.90 | 5.53 |
+| CCZ*RZZ | X_0 X_{n-1} | ideal | ufrecht | 20.25 | 1.31 [1.16, 1.49] | 1.44 | 1.27 |
+| CCZ*RZZ | X_0 X_{n-1} | noisy | ufrecht | 20.25 | 1.62 [1.41, 1.85] | 1.46 | 1.27 |
+| CCZ*RZZ | Z^n | ideal | racf | 197.99 | 3.97 [3.47, 4.54] | 4.25 | 3.98 |
+| CCZ*RZZ | Z^n | noisy | racf | 197.99 | 4.42 [3.81, 5.12] | 4.20 | 3.98 |
+| CCZ*RZZ | Z^n | ideal | fixed | 382.65 | 5.87 [5.09, 6.74] | 5.82 | 5.53 |
+| CCZ*RZZ | Z^n | noisy | fixed | 382.65 | 5.54 [4.82, 6.37] | 5.81 | 5.53 |
+| CCZ*RZZ | Z^n | ideal | ufrecht | 20.25 | 1.27 [1.11, 1.45] | 1.27 | 1.27 |
+| CCZ*RZZ | Z^n | noisy | ufrecht | 20.25 | 1.29 [1.12, 1.48] | 1.25 | 1.27 |
+| Toffoli carry-fanout | X_0 X_{n-1} | ideal | racf | 197.99 | 4.77 [4.17, 5.49] | 4.76 | 3.98 |
+| Toffoli carry-fanout | X_0 X_{n-1} | noisy | racf | 197.99 | 4.88 [4.27, 5.58] | 4.83 | 3.98 |
+| Toffoli carry-fanout | X_0 X_{n-1} | ideal | fixed | 1781.95 | 24.64 [21.37, 28.39] | 24.62 | 11.93 |
+| Toffoli carry-fanout | X_0 X_{n-1} | noisy | fixed | 1781.95 | 27.46 [24.35, 30.96] | 25.37 | 11.93 |
+| Toffoli carry-fanout | X_0 X_{n-1} | ideal | ufrecht | 20.25 | 1.45 [1.26, 1.68] | 1.45 | 1.27 |
+| Toffoli carry-fanout | X_0 X_{n-1} | noisy | ufrecht | 20.25 | 1.66 [1.47, 1.86] | 1.48 | 1.27 |
+| Toffoli carry-fanout | Z^n | ideal | racf | 197.99 | 3.99 [3.45, 4.62] | 4.05 | 3.98 |
+| Toffoli carry-fanout | Z^n | noisy | racf | 197.99 | 3.60 [3.12, 4.16] | 3.99 | 3.98 |
+| Toffoli carry-fanout | Z^n | ideal | fixed | 1781.95 | 10.85 [9.45, 12.45] | 11.47 | 11.93 |
+| Toffoli carry-fanout | Z^n | noisy | fixed | 1781.95 | 10.17 [8.78, 11.73] | 11.39 | 11.93 |
+| Toffoli carry-fanout | Z^n | ideal | ufrecht | 20.25 | 1.29 [1.13, 1.48] | 1.31 | 1.27 |
+| Toffoli carry-fanout | Z^n | noisy | ufrecht | 20.25 | 1.11 [0.97, 1.27] | 1.30 | 1.27 |
 
 ## Aggregate
 
-- Predicted RMSE inside observed 95% CI: 15/16.
-- Max |log(obs/pred)|: 0.100.
-- Max exact-reconstruction error: 3.91e-15.
+- Predicted RMSE inside observed 95% CI: 16/16.
+- Max |log(obs/pred)|: 0.096.
+- Max exact-reconstruction error: 3.93e-15.

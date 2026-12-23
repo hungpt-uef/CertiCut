@@ -375,7 +375,7 @@ def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
     cited = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     assert cited == bib_keys
-    assert len(bib_keys) == 51
+    assert len(bib_keys) == 52
     for req_cite in ("sleator1995", "barenco1995", "quartz2022", "qweaver2026", "liu2026sace",
                      "brandhofer2024", "ufrecht2023", "schumann2025zx", "frohler2026", "tamura2026"):
         assert req_cite in cited, f"Missing required citation: {req_cite}"

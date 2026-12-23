@@ -1,20 +1,20 @@
 \begin{table*}[!htbp]
-\caption{Finite-shot run of the ancilla-free direct-cut plans, with $1{,}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma=197.99$) divided by the RMSE of the parity-cut plan; $\sqrt{197.99/16}=3.52$.}\label{tab:s-zx-shots}
+\caption{Finite-shot run of the ancilla-free direct-cut plans, with $1{,}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma=197.99$) divided by the RMSE of the chain-cut plan; $\sqrt{197.99/12.52}=3.98$.}\label{tab:s-zx-shots}
 \centering{\scriptsize\setlength{\tabcolsep}{3pt}%
 \begin{tabular}{@{}lllrrrrrr@{}}
 \toprule
- & & & \multicolumn{2}{c}{Parity cut, $\Gamma=16$} & \multicolumn{2}{c}{Ufrecht cut, $\Gamma=20.25$} & \multicolumn{2}{c}{Ratio}\\
+ & & & \multicolumn{2}{c}{Chain cut, $\Gamma=12.52$} & \multicolumn{2}{c}{Ufrecht cut, $\Gamma=20.25$} & \multicolumn{2}{c}{Ratio}\\
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
 Case & Observable & Noise & Pred. & Observed [95\% CI] & Pred. & Observed [95\% CI] & Observed [95\% CI] & Pred.\\
 \midrule
-$\mathrm{CCZ}\cdot R_{ZZ}$ & $X_0X_3$ & ideal & 0.0474 & 0.0487 $[0.0438,0.0534]$ & 0.0569 & 0.0550 $[0.0494,0.0604]$ & 3.64 $[3.19,4.17]$ & 3.95\\
-$\mathrm{CCZ}\cdot R_{ZZ}$ & $X_0X_3$ & noisy & 0.0463 & 0.0470 $[0.0418,0.0520]$ & 0.0562 & 0.0544 $[0.0493,0.0594]$ & 4.34 $[3.76,5.04]$ & 3.98\\
-$\mathrm{CCZ}\cdot R_{ZZ}$ & $Z^{\otimes4}$ & ideal & 0.0993 & 0.0951 $[0.0865,0.1038]$ & 0.1080 & 0.1030 $[0.0920,0.1139]$ & 3.55 $[3.08,4.10]$ & 3.65\\
-$\mathrm{CCZ}\cdot R_{ZZ}$ & $Z^{\otimes4}$ & noisy & 0.0983 & 0.0986 $[0.0884,0.1092]$ & 0.1059 & 0.1054 $[0.0945,0.1158]$ & 3.68 $[3.15,4.29]$ & 3.61\\
-Toffoli carry-fanout & $X_0X_3$ & ideal & 0.0467 & 0.0476 $[0.0430,0.0520]$ & 0.0562 & 0.0548 $[0.0499,0.0598]$ & 3.89 $[3.44,4.42]$ & 3.96\\
-Toffoli carry-fanout & $X_0X_3$ & noisy & 0.0455 & 0.0462 $[0.0421,0.0503]$ & 0.0555 & 0.0516 $[0.0456,0.0576]$ & 3.80 $[3.31,4.37]$ & 3.99\\
-Toffoli carry-fanout & $Z^{\otimes4}$ & ideal & 0.0954 & 0.0955 $[0.0857,0.1054]$ & 0.1083 & 0.1064 $[0.0956,0.1171]$ & 3.67 $[3.13,4.30]$ & 3.50\\
-Toffoli carry-fanout & $Z^{\otimes4}$ & noisy & 0.0952 & 0.0957 $[0.0863,0.1048]$ & 0.1073 & 0.1186 $[0.1073,0.1298]$ & 3.41 $[2.98,3.92]$ & 3.45\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & $X_0X_3$ & ideal & 0.0396 & 0.0415 $[0.0377,0.0453]$ & 0.0569 & 0.0545 $[0.0496,0.0594]$ & 4.27 $[3.77,4.83]$ & 4.74\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & $X_0X_3$ & noisy & 0.0384 & 0.0364 $[0.0330,0.0397]$ & 0.0562 & 0.0588 $[0.0530,0.0643]$ & 5.61 $[4.92,6.40]$ & 4.80\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & $Z^{\otimes4}$ & ideal & 0.0853 & 0.0851 $[0.0778,0.0924]$ & 0.1080 & 0.1084 $[0.0975,0.1192]$ & 3.97 $[3.47,4.54]$ & 4.25\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & $Z^{\otimes4}$ & noisy & 0.0845 & 0.0823 $[0.0738,0.0906]$ & 0.1059 & 0.1059 $[0.0961,0.1153]$ & 4.42 $[3.81,5.12]$ & 4.20\\
+Toffoli carry-fanout & $X_0X_3$ & ideal & 0.0389 & 0.0388 $[0.0347,0.0428]$ & 0.0562 & 0.0564 $[0.0510,0.0619]$ & 4.77 $[4.17,5.49]$ & 4.76\\
+Toffoli carry-fanout & $X_0X_3$ & noisy & 0.0376 & 0.0360 $[0.0330,0.0390]$ & 0.0555 & 0.0596 $[0.0541,0.0651]$ & 4.88 $[4.27,5.58]$ & 4.83\\
+Toffoli carry-fanout & $Z^{\otimes4}$ & ideal & 0.0825 & 0.0878 $[0.0795,0.0961]$ & 0.1083 & 0.1132 $[0.1024,0.1240]$ & 3.99 $[3.45,4.62]$ & 4.05\\
+Toffoli carry-fanout & $Z^{\otimes4}$ & noisy & 0.0823 & 0.0907 $[0.0817,0.0993]$ & 0.1073 & 0.1006 $[0.0912,0.1098]$ & 3.60 $[3.12,4.16]$ & 3.99\\
 \bottomrule
 \end{tabular}}
 \end{table*}

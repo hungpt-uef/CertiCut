@@ -139,7 +139,7 @@ def claims() -> list[tuple[str, str, str]]:
         (M, "carry-fanout ZX 1-anc", f"gives ${g('Toffoli carry-fanout', 'racf_schumann_1anc'):.0f}$"),
         (M, "Grover n=4 compiled", f"${pow10(lc('Grover 1-iter (n=4)', 'fixed_qiskit_opt3'))}$ to"),
         (M, "Grover n=4 ZX 0-anc", f"${thou(g('Grover 1-iter (n=4)', 'racf_ufrecht_0anc'))}$ without ancillas"),
-        (M, "Grover n=4 ZX 1-anc", f"to ${g('Grover 1-iter (n=4)', 'racf_schumann_1anc'):.0f}$ with one"),
+        (M, "Grover n=4 ZX 1-anc", f"to ${g('Grover 1-iter (n=4)', 'racf_schumann_1anc'):.0f}$ with a width-adding ancilla"),
         (M, "Cuccaro 3b find_cuts", f"${sci(g('Cuccaro adder 3b (n=8)', 'qiskit_find_cuts_wire_lo'))}$"),
         (M, "Cuccaro 3b ZX 0-anc", f"${pow10(lc('Cuccaro adder 3b (n=8)', 'racf_ufrecht_0anc'))}$"),
         (M, "Cuccaro 3b ZX 1-anc +w", f"${sci(g('Cuccaro adder 3b (n=8)', 'racf_schumann_1anc'))}$"),
@@ -232,19 +232,23 @@ def claims() -> list[tuple[str, str, str]]:
     obs_r = [c["observed_ratio"] for c in zc]
     pred_r = [c["predicted_ratio"] for c in zc]
     inside, points = {}, {}
-    for decomposition in ("parity", "ufrecht"):
+    for decomposition in ("chain", "ufrecht"):
         cells = [r[s] for r in zx["records"] if r["decomposition"] == decomposition for s in ("ideal", "noisy")]
         points[decomposition] = len(cells)
         inside[decomposition] = sum(
             c["observed_rmse_ci95"][0] <= c["predicted_rmse"] <= c["observed_rmse_ci95"][1] for c in cells)
     if sum(inside.values()) != zs["inside_ci"]:
         raise AssertionError("per-cut inside-CI counts disagree with the summary")
-    out.append((M, "parity points inside CI", f"on {inside['parity']} of {points['parity']} points for the parity cut"))
+    out.append((M, "chain points inside CI", f"on {inside['chain']} of {points['chain']} points for the chain cut"))
     out.append((M, "Ufrecht points inside CI", f"and {inside['ufrecht']} of {points['ufrecht']} for the other"))
     out.append((M, "ZX observed ratio range", f"has ${min(obs_r):.2f}$--${max(obs_r):.2f}\\times$ the RMSE"))
     out.append((M, "ZX predicted ratio range", f"(predicted ${min(pred_r):.2f}$--${max(pred_r):.2f}\\times$"))
-    out.append((S, "parity points inside CI (supp.)", f"on all {inside['parity']} points of the parity cut"))
-    out.append((S, "Ufrecht points inside CI (supp.)", f"on {inside['ufrecht']} of the {points['ufrecht']} points"))
+    uc = [c for c in zx["comparisons"] if c["other_plan"] == "ufrecht"]
+    for key, label, prefix in (("observed_ratio", "observed", "has "), ("predicted_ratio", "predicted", "(predicted ")):
+        values = [c[key] for c in uc]
+        out.append((M, f"Ufrecht/chain {label} range", f"{prefix}${min(values):.2f}$--${max(values):.2f}\\times$"))
+    out.append((S, "chain points inside CI (supp.)", f"on {inside['chain']} of the {points['chain']} points of the chain cut"))
+    out.append((S, "Ufrecht points inside CI (supp.)", f"and on {inside['ufrecht']} of {points['ufrecht']} for the other"))
 
     # Supplementary four-qubit finite-shot tables (prose around them)
     mc = load("results/audits/monte_carlo_shots.json")["intro_4q"]

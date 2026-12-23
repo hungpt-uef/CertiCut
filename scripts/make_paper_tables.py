@@ -103,7 +103,7 @@ def hardware_bases_table() -> str:
 \toprule
  & & \multicolumn{{4}}{{c}}{{$\Gamma^*$ primitive}} & $\Gamma^*$ consol. & Regime & \multicolumn{{4}}{{c}}{{$\Gamma^*$ RACF}} & \\
 \cmidrule(lr){{3-6}}\cmidrule(lr){{9-12}}
-Benchmark & $n$ & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ & (4 gate sets) & prim./cons. & 2q QPD & + ZX, 0 anc. & + 1 anc., cap. & + 1 anc., +w & Exec.\\
+Benchmark & $n$ & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ & (4 gate sets) & prim./cons. & 2q QPD & + direct, 0 anc. & + 1 anc., cap. & + 1 anc., +w & Exec.\\
 \midrule
 {body}
 \bottomrule
@@ -172,7 +172,7 @@ def racf_table() -> str:
 \toprule
  & & & & & \multicolumn{{4}}{{c}}{{RACF}} & \\
 \cmidrule(lr){{6-9}}
-Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + ZX, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
+Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + direct, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
  & & & cut finder & & & & (in capacity) & (+1 width) & (2 anc.)\\
 \midrule
 {body}
@@ -225,7 +225,7 @@ def supp_racf_full_table() -> str:
 {{\scriptsize\setlength{{\tabcolsep}}{{2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrrrr@{{}}}}
 \toprule
-Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +ZX 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
+Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +direct 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
 \midrule
 {body}
 \bottomrule
@@ -367,10 +367,10 @@ def zx_shots_table() -> str | None:
     cases = {"CCZ*RZZ": r"$\mathrm{CCZ}\cdot R_{ZZ}$", "Toffoli carry-fanout": "Toffoli carry-fanout"}
     obs = {"Z^n": r"$Z^{\otimes4}$", "X_0 X_{n-1}": "$X_0X_3$"}
     rows = []
-    for case, obs_name, _ in (k for k in rec if k[2] == "parity"):
+    for case, obs_name, _ in (k for k in rec if k[2] == "chain"):
         for setting, label in (("ideal", "ideal"), ("noisy", "noisy")):
             cells = []
-            for decomposition in ("parity", "ufrecht"):
+            for decomposition in ("chain", "ufrecht"):
                 v = rec[(case, obs_name, decomposition)][setting]
                 lo, hi = v["observed_rmse_ci95"]
                 cells.append(f"{v['predicted_rmse']:.4f} & {v['observed_rmse']:.4f} $[{lo:.4f},{hi:.4f}]$")
@@ -380,12 +380,15 @@ def zx_shots_table() -> str | None:
                 f"$[{c['ratio_ci95'][0]:.2f},{c['ratio_ci95'][1]:.2f}]$ & {c['predicted_ratio']:.2f}\\\\"
             )
     body = "\n".join(rows)
+    any_case = next(iter(cmp))
+    two_qubit = cmp[any_case]["other_Gamma"]
+    chain = next(r["Gamma_terms"] for r in d["records"] if r["decomposition"] == "chain")
     return rf"""\begin{{table*}}[!htbp]
-\caption{{Finite-shot run of the ancilla-free direct-cut plans, with $1{{,}}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma=197.99$) divided by the RMSE of the parity-cut plan; $\sqrt{{197.99/16}}=3.52$.}}\label{{tab:s-zx-shots}}
+\caption{{Finite-shot run of the ancilla-free direct-cut plans, with $1{{,}}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma={two_qubit:.2f}$) divided by the RMSE of the chain-cut plan; $\sqrt{{{two_qubit:.2f}/{chain:.2f}}}={math.sqrt(two_qubit / chain):.2f}$.}}\label{{tab:s-zx-shots}}
 \centering{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
 \begin{{tabular}}{{@{{}}lllrrrrrr@{{}}}}
 \toprule
- & & & \multicolumn{{2}}{{c}}{{Parity cut, $\Gamma=16$}} & \multicolumn{{2}}{{c}}{{Ufrecht cut, $\Gamma=20.25$}} & \multicolumn{{2}}{{c}}{{Ratio}}\\
+ & & & \multicolumn{{2}}{{c}}{{Chain cut, $\Gamma={chain:.2f}$}} & \multicolumn{{2}}{{c}}{{Ufrecht cut, $\Gamma=20.25$}} & \multicolumn{{2}}{{c}}{{Ratio}}\\
 \cmidrule(lr){{4-5}}\cmidrule(lr){{6-7}}\cmidrule(lr){{8-9}}
 Case & Observable & Noise & Pred. & Observed [95\% CI] & Pred. & Observed [95\% CI] & Observed [95\% CI] & Pred.\\
 \midrule

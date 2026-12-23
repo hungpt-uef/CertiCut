@@ -19,12 +19,12 @@ For CCP(alpha) and C^3P(alpha) with alpha != pi, the one-ancilla mode also offer
 rewrite (``and_ancilla_realization``): local MCX gates compute each side's AND into a clean ancilla
 and a single CP(alpha) is cut, gamma = 1 + 2 |sin(alpha / 2)|, for gates spanning two fragments.
 
-Both direct modes also offer the ancilla-free parity cut (``parity_cut_gamma``) of any
-multi-controlled phase whose qubits split m | n over two fragments:
-gamma = 1 + |sin(alpha / 2)| (6 - 2^(2 - m) - 2^(2 - n)), e.g. Gamma = 16 for CCZ. It writes the
-gate as a rotation about the product of the two local multi-controlled Z reflections (Mitarai and
-Fujii 2021) and measures each reflection through the parities of its Z-string expansion, so it
-needs mid-circuit measurement but no ancilla and no classical communication.
+Both direct modes also offer the ancilla-free chain cut (``certicut.costs.chain_cut``) of any
+multi-controlled phase whose qubits split m | n over two fragments, e.g. Gamma = 12.52 for CCZ.
+It writes the gate as a rotation about the product of the two local multi-controlled Z
+reflections (Mitarai and Fujii 2021) and builds each signed reflection from a chain of
+conditional measurements and random local unitaries, so it needs no ancilla and no classical
+communication between fragments.
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ from qiskit.transpiler.passes import Collect2qBlocks, ConsolidateBlocks
 
 from qiskit_addon_cutting.qpd import QPDBasis
 
+from certicut.costs.chain_cut import chain_cut_gamma
 from certicut.costs.qpd import qpd_cost
 
 
@@ -82,13 +83,6 @@ def cp_log_overhead(theta: float) -> float:
 def is_pi_phase(alpha: float, tol: float = 1e-9) -> bool:
     """Return True iff alpha == pi (mod 2*pi)."""
     return abs(abs(canonicalize_phase(alpha)) - pi) <= tol
-
-
-def parity_cut_gamma(alpha: float, m: int, n: int) -> float:
-    """1-norm of the ancilla-free parity cut of C^(m+n-1)P(alpha) split into m and n qubits."""
-    if m < 1 or n < 1:
-        raise ValueError("both sides of the cut need at least one qubit")
-    return 1.0 + abs(sin(0.5 * alpha)) * (6.0 - 2.0 ** (2 - m) - 2.0 ** (2 - n))
 
 
 def _edge_key(u: int, v: int) -> tuple[int, int]:
@@ -176,14 +170,14 @@ class CandidateDecomposition:
     """One candidate lowering or direct-cut option for a multi-qubit gate."""
 
     candidate_id: str
-    kind: Literal["2q_lowering", "direct_zx", "and_ancilla", "direct_parity"]
+    kind: Literal["2q_lowering", "direct_zx", "and_ancilla", "direct_chain"]
     edge_log_weights: tuple[tuple[tuple[int, int], float], ...]
     direct_bridge_log_cost: float = 0.0
     ancillas_required: int = 0
     permutation: tuple[int, ...] = ()
     strategy: str = ""
     description: str = ""
-    # direct_parity only: log-cost when one fragment holds j = 1 .. arity-1 of the gate's qubits
+    # direct_chain only: log-cost when one fragment holds j = 1 .. arity-1 of the gate's qubits
     split_log_costs: tuple[float, ...] = ()
 
     def direct_log_cost(self, counts: Sequence[int]) -> float | None:
@@ -194,9 +188,9 @@ class CandidateDecomposition:
         counts = [c for c in counts if c > 0]
         if len(counts) <= 1:
             return 0.0
-        if self.kind in ("and_ancilla", "direct_parity") and len(counts) > 2:
+        if self.kind in ("and_ancilla", "direct_chain") and len(counts) > 2:
             return None
-        if self.kind == "direct_parity":
+        if self.kind == "direct_chain":
             return self.split_log_costs[counts[0] - 1]
         return (len(counts) - 1) * self.direct_bridge_log_cost
 
@@ -431,14 +425,14 @@ def build_candidates_for_gate(
     if direct_cut_mode != "none":
         candidates.append(
             CandidateDecomposition(
-                candidate_id="direct_parity",
-                kind="direct_parity",
+                candidate_id="direct_chain",
+                kind="direct_chain",
                 edge_log_weights=(),
                 ancillas_required=0,
                 permutation=qubits,
-                strategy="direct_parity",
-                description="Ancilla-free parity cut of the multi-controlled phase (two fragments)",
-                split_log_costs=tuple(2.0 * log(parity_cut_gamma(alpha, j, arity - j)) for j in range(1, arity)),
+                strategy="direct_chain",
+                description="Ancilla-free chain cut of the multi-controlled phase (two fragments)",
+                split_log_costs=tuple(2.0 * log(chain_cut_gamma(alpha, j, arity - j)) for j in range(1, arity)),
             )
         )
 

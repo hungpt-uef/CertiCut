@@ -13,6 +13,7 @@ from qiskit import QuantumCircuit
 from qiskit.circuit.library import CXGate, SwapGate, XXPlusYYGate
 from qiskit.quantum_info import Operator, random_unitary
 
+from certicut.costs.chain_cut import chain_cut_gamma
 from certicut.hardware.basis_transpile import (
     ALL_HARDWARE_BASES,
     compile_to_hardware_basis,
@@ -124,14 +125,15 @@ def test_phase1_and_phase2_archived_json_invariants() -> None:
     assert PHASE1_JSON.exists(), "Run scripts/run_racf_benchmark.py first"
     p1 = json.loads(PHASE1_JSON.read_text(encoding="utf-8"))
     by_name1 = {b["name"]: b for b in p1["benchmarks"]}
-    expected_ccp_pi4 = (1.0 + 3.0 * math.sin(math.pi / 8.0)) ** 2  # ancilla-free parity cut
-    # With the ancilla counted against the full fragments, the ancilla-free parity cut remains;
+    expected_ccp_pi4 = chain_cut_gamma(math.pi / 4.0, 2, 1) ** 2  # ancilla-free chain cut
+    # With the ancilla counted against the full fragments, the ancilla-free chain cut remains;
     # with one extra qubit of width the AND-ancilla rewrite cuts a single CP(pi/4).
     assert math.isclose(by_name1["CCP(pi/4)*RZZ"]["racf_schumann_1anc_counted"]["gamma"], expected_ccp_pi4, rel_tol=1e-6)
     assert math.isclose(by_name1["CCP(pi/4)*RZZ"]["racf_schumann_1anc"]["gamma"],
                         (1.0 + 2.0 * math.sin(math.pi / 8.0)) ** 2, rel_tol=1e-6)
     assert math.isclose(by_name1["Toffoli carry-fanout"]["racf_schumann_1anc"]["gamma"], 9.0, rel_tol=1e-6)
-    assert math.isclose(by_name1["Toffoli carry-fanout"]["racf_ufrecht_0anc"]["gamma"], 16.0, rel_tol=1e-6)
+    assert math.isclose(by_name1["Toffoli carry-fanout"]["racf_ufrecht_0anc"]["gamma"],
+                        chain_cut_gamma(math.pi, 2, 1) ** 2, rel_tol=1e-6)
     # Two CCZ (ZX, Gamma=9 each) and one CCP(pi/2) (AND-ancilla rewrite): all three are direct cuts.
     assert by_name1["Ctrl-Draper 2b (n=5)"]["racf_schumann_1anc"]["num_direct_cuts"] == 3
     assert by_name1["Ctrl-Draper 2b (n=5)"]["racf_schumann_1anc"]["num_sw_cut_gates"] == 0

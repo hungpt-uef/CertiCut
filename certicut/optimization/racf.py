@@ -11,7 +11,7 @@ Jointly optimizes:
      with gamma = 3 per bridge cut / 1 clean ancilla, or Ufrecht et al. 2023 ancilla-free), or
    - for CCP/C^3P with another angle, in the one-ancilla mode, an AND-ancilla rewrite that cuts
      a single CP(alpha) (at most one clean ancilla per fragment, gate spanning two fragments), or
-   - in both direct modes, the ancilla-free parity cut of a multi-controlled phase spanning two
+   - in both direct modes, the ancilla-free chain cut of a multi-controlled phase spanning two
      fragments, whose cost depends on how many of the gate's qubits each side holds.
 """
 
@@ -398,7 +398,7 @@ def solve_racf_from_structure(
             max_bridges = min(num_fragments, len(spec.qubits)) - 1
             for d_idx in direct_d_indices:
                 cand = spec.candidates[d_idx]
-                if cand.kind == "direct_parity":
+                if cand.kind == "direct_chain":
                     # w[k, j] = 1 iff fragment k holds exactly j of the gate's qubits
                     arity = len(spec.qubits)
                     w = {
@@ -412,7 +412,7 @@ def solve_racf_from_structure(
                             quicksum(j * w[k, j] for j in range(1, arity + 1))
                             == quicksum(a[q, k] for q in spec.qubits)
                         )
-                    if max_bridges > 1:  # the parity cut joins two fragments only
+                    if max_bridges > 1:  # the chain cut joins two fragments only
                         model.addCons(s_expr <= 1 + (max_bridges - 1) * (1 - x_cand[g_idx, d_idx]))
                     # With two fragments, sizes j and arity - j cost the same, so each side pays half.
                     split_cost = quicksum(

@@ -1,10 +1,13 @@
 """Finite-shot execution of two ancilla-free direct cuts.
 
-1. The parity cut of any multi-controlled phase split m | n (``parity_cut_terms``; cost formula in
-   ``certicut.costs.multi_qubit.parity_cut_gamma``). With R = I - 2|1..1><1..1| the local
+1. The chain cut of any multi-controlled phase split m | n (``chain_cut_terms``; 1-norm in
+   ``certicut.costs.chain_cut.chain_cut_gamma``). With R = I - 2|1..1><1..1| the local
    multi-controlled Z of a side, MCP(alpha) is, up to local phases, exp(i alpha/4 R_A x R_B). That
-   rotation needs the signed maps rho -> {R, rho}/2, obtained by expanding R in Z strings and
-   measuring each string's parity nondestructively (CX ladder, measure, undo).
+   rotation needs the signed maps rho -> {R, rho}/2. Each is built from
+   * a chain of conditional measurements (measure qubit 1; while the outcome is 1, measure the
+     next qubit), weighted -1 when every outcome is 1, conjugated by V = U + 1 with U drawn from a
+     unitary 2-design on the states other than |1..1>, and
+   * random local unitaries that correct what the chain misses (none when the side has one qubit).
 2. The ZX cut of CCZ by Ufrecht et al. (2023), Eq. (28):
 
 The channel of CCZ, cut between a qubit pair (a, b) and a single qubit c, is a signed sum of 16
@@ -18,22 +21,27 @@ products of local operations with 1-norm 4.5 (Gamma = 20.25):
 all outcomes are 1, and +1 otherwise. For the pair this is an AND of two outcomes, not a parity, so
 Qiskit's cutting reconstruction cannot post-process it; the estimator here does. Every weight is
 +-1, so the pooled-variance prediction of ``finite_shot_prediction`` applies unchanged.
+
+Every circuit is simulated exactly by Aer's density-matrix method, and shots are drawn from the
+exact outcome distribution. A term with a random unitary averages over all its choices, which is
+the distribution of one shot with a fresh random choice. The chain's conditional measurements are
+written in deferred form: noiseless gates copy the AND of the first j qubits into record qubits.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from itertools import combinations
+from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
 from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister, transpile
-from qiskit.circuit.library import CCZGate, MCPhaseGate
+from qiskit.circuit.library import CCZGate, MCPhaseGate, UnitaryGate
 from qiskit.quantum_info import Operator, PauliList, Statevector
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel
-from qiskit_aer.primitives import SamplerV2
 
+from certicut.costs.chain_cut import chain_correction, rotation_measure
 from certicut.qiskit_bridge.finite_shot_prediction import (
     FRAGMENT_BASIS,
     CutPlanTerms,
@@ -47,9 +55,9 @@ LABELS = ("a", "b")  # side a holds at least as many of the gate's qubits as sid
 class ZXTerm:
     """One product term: ``a_op`` acts on the gate qubits of side a, ``b_op`` on those of side b.
 
-    An operation is a name (Eq. 28 terms) or, for the parity cut, ``("phase", angle)`` or
-    ``("parity", subset, angle)``: a local multi-controlled phase, preceded for ``parity`` by a
-    nondestructive measurement of the Z string on ``subset``.
+    An operation is a name (Eq. 28 terms) or, for the chain cut, ``("phase", angle)``,
+    ``("chain", angle)`` or ``("weyl", angle)``: a local multi-controlled phase, preceded for
+    ``chain`` by the twirled measurement chain and for ``weyl`` by a random correction unitary.
     """
 
     coefficient: float
@@ -57,30 +65,95 @@ class ZXTerm:
     b_op: str | tuple
 
 
-def parity_cut_terms(alpha: float, m: int, n: int) -> tuple[ZXTerm, ...]:
-    """Terms of the parity cut of MCP(alpha) with m qubits on side a and n on side b."""
-    theta = alpha / 4.0
-    cos_sin = np.cos(theta) * np.sin(theta)
-    corr = alpha / 2.0  # local correction exp(-i theta R) = MCP(alpha / 2), up to phase
-    rot_plus, rot_minus, reflect = ("phase", corr - np.pi / 2), ("phase", corr + np.pi / 2), ("phase", corr + np.pi)
+def chain_cut_terms(alpha: float, m: int, n: int) -> tuple[ZXTerm, ...]:
+    """Terms of the chain cut of MCP(alpha) with m qubits on side a and n on side b."""
+    s = float(np.sin(alpha / 2.0))
+    corr = alpha / 2.0  # local correction exp(-i alpha/4 R) = MCP(alpha / 2), up to phase
 
-    def signed_reflection(size: int) -> list[tuple[float, tuple]]:
-        """{R, rho}/2 = sum of weighted parity maps, from R = I - 2^(1-size) sum_S (-1)^|S| Z_S."""
-        scale = 2.0 ** (1 - size)
-        out = [(1.0 - scale, ("phase", corr))]
-        for r in range(1, size + 1):
-            out += [(scale * (-1.0) ** (r + 1), ("parity", subset, corr)) for subset in combinations(range(size), r)]
-        return out
+    def rotation(phi: float) -> tuple:  # Ad exp(i phi R / 2) after the correction
+        return ("phase", corr - phi)
 
-    terms = [
-        ZXTerm(float(np.cos(theta) ** 2), ("phase", corr), ("phase", corr)),
-        ZXTerm(float(np.sin(theta) ** 2), reflect, reflect),
-    ]
-    for d, op in signed_reflection(m):
-        terms += [ZXTerm(float(cos_sin * d), op, rot_plus), ZXTerm(float(-cos_sin * d), op, rot_minus)]
-    for d, op in signed_reflection(n):
-        terms += [ZXTerm(float(cos_sin * d), rot_plus, op), ZXTerm(float(-cos_sin * d), rot_minus, op)]
-    return tuple(t for t in terms if abs(t.coefficient) > 1e-15)
+    terms = []
+    # C(rho) = i[R, rho] is the difference of the rotations by +pi/2 and -pi/2
+    for sign, phi in ((1.0, np.pi / 2), (-1.0, -np.pi / 2)):
+        half = sign * s / 2.0
+        terms.append(ZXTerm(half, ("chain", corr), rotation(phi)))
+        terms.append(ZXTerm(half, rotation(phi), ("chain", corr)))
+        terms.append(ZXTerm(-half * chain_correction(m), ("weyl", corr), rotation(phi)))
+        terms.append(ZXTerm(-half * chain_correction(n), rotation(phi), ("weyl", corr)))
+    terms += [ZXTerm(w, rotation(phi), rotation(psi)) for w, phi, psi in rotation_measure(float(alpha), m, n)]
+    return tuple(t for t in terms if abs(t.coefficient) > 1e-12)
+
+
+def _weyl_operators(r: int) -> list[np.ndarray]:
+    """X^a Z^b on a qudit of dimension r; the identity comes first."""
+    omega = np.exp(2j * np.pi / r)
+    shift, clock = np.roll(np.eye(r), 1, axis=0), np.diag(omega ** np.arange(r))
+    return [np.linalg.matrix_power(shift, a) @ np.linalg.matrix_power(clock, b) for a in range(r) for b in range(r)]
+
+
+@lru_cache(maxsize=None)
+def qudit_two_design(r: int) -> tuple[np.ndarray, ...]:
+    """Unitary 2-design on a qudit of prime dimension r with r^2 (r^2 - 1) elements (72 for r = 3).
+
+    Weyl operators times Clifford unitaries whose action on the non-identity Weyl operators is
+    regular (Gross, Audenaert and Eisert 2007). Such a subgroup exists for r = 3 and r = 7.
+    """
+    if r == 1:
+        return (np.eye(1, dtype=complex),)
+    if r not in (3, 7):
+        raise NotImplementedError("finite-shot circuits support at most three gate qubits per side")
+    heis = _weyl_operators(r)
+    omega = np.exp(2j * np.pi / r)
+    fourier = np.array([[omega ** (j * k) for k in range(r)] for j in range(r)]) / np.sqrt(r)
+    shear = np.diag([omega ** ((k * (k - 1) // 2) % r) for k in range(r)])
+
+    def action(unitary: np.ndarray) -> tuple[int, int, int, int]:
+        """Matrix over Z_r taking (a, b) of a Weyl operator to that of its conjugate."""
+        columns = []
+        for op in (heis[r], heis[1]):  # X and Z
+            image = unitary @ op @ unitary.conj().T
+            columns.append(divmod(int(np.argmax([abs(np.trace(h.conj().T @ image)) for h in heis])), r))
+        (a, c), (b, d) = columns
+        return (a, b, c, d)
+
+    def times(g: tuple, h: tuple) -> tuple:
+        a, b, c, d = g
+        e, f, x, y = h
+        return ((a * e + b * x) % r, (a * f + b * y) % r, (c * e + d * x) % r, (c * f + d * y) % r)
+
+    elements = {(1, 0, 0, 1): np.eye(r, dtype=complex)}
+    frontier = list(elements.values())
+    while frontier:
+        grown = []
+        for unitary in frontier:
+            for generator in (fourier, shear):
+                candidate = generator @ unitary
+                key = action(candidate)
+                if key not in elements:
+                    elements[key] = candidate
+                    grown.append(candidate)
+        frontier = grown
+
+    def closure(generators: tuple) -> set:
+        group = {(1, 0, 0, 1)}
+        stack = list(group)
+        while stack and len(group) <= r * r - 1:
+            current = stack.pop()
+            for generator in generators:
+                product = times(generator, current)
+                if product not in group:
+                    group.add(product)
+                    stack.append(product)
+        return group
+
+    ordered = sorted(elements)
+    for g in ordered:
+        for h in ordered:
+            group = closure((g, h))
+            if len(group) == r * r - 1 and len({(a, c) for a, _, c, _ in group}) == r * r - 1:
+                return tuple(w @ elements[key] for key in sorted(group) for w in heis)
+    raise RuntimeError(f"no regular Clifford subgroup found for r = {r}")
 
 
 def ufrecht_ccz_terms() -> tuple[ZXTerm, ...]:
@@ -108,14 +181,6 @@ def _apply_phase(qc: QuantumCircuit, angle: float, wires: Sequence[int]) -> None
 def _apply_term_op(qc: QuantumCircuit, op, wires: Sequence[int], creg: ClassicalRegister, offset: int) -> None:
     if isinstance(op, tuple) and op[0] == "phase":
         _apply_phase(qc, op[1], wires)
-    elif isinstance(op, tuple):  # nondestructive parity measurement, then the local phase
-        chosen = [wires[k] for k in op[1]]
-        for q in chosen[:-1]:
-            qc.cx(q, chosen[-1])
-        qc.measure(chosen[-1], creg[offset])
-        for q in reversed(chosen[:-1]):
-            qc.cx(q, chosen[-1])
-        _apply_phase(qc, op[2], wires)
     elif op == "measure":
         for k, q in enumerate(wires):
             qc.measure(q, creg[offset + k])
@@ -131,6 +196,96 @@ def _apply_term_op(qc: QuantumCircuit, op, wires: Sequence[int], creg: Classical
         for letter, q in zip(op, wires):
             if letter == "z":
                 qc.z(q)
+
+
+def _embed(unitary: np.ndarray, all_ones: complex) -> np.ndarray:
+    """``unitary`` on the states other than |1..1>, which gets the phase ``all_ones``."""
+    r = unitary.shape[0]
+    out = np.zeros((r + 1, r + 1), dtype=complex)
+    out[:r, :r] = unitary
+    out[r, r] = all_ones
+    return out
+
+
+@lru_cache(maxsize=None)
+def _twirl_circuit(k: int, index: int, dagger: bool) -> QuantumCircuit:
+    """Basis-gate circuit of V = U + 1 (or V^+) for element ``index`` of the 2-design."""
+    v = _embed(qudit_two_design(2**k - 1)[index], 1.0)
+    qc = QuantumCircuit(k)
+    qc.unitary(v.conj().T if dagger else v, range(k))
+    return transpile(qc, basis_gates=["rz", "sx", "x", "cx"], optimization_level=1, seed_transpiler=0)
+
+
+def _record_gate(controls: int) -> UnitaryGate:
+    """Noiseless multi-controlled X with ``controls`` controls; the last qubit is the target."""
+    size = 2 ** (controls + 1)
+    matrix = np.eye(size)
+    low, high = 2**controls - 1, size - 1  # little-endian: controls all one, target 0 and 1
+    matrix[[low, high]] = matrix[[high, low]]
+    return UnitaryGate(matrix, label=f"record_{controls}")
+
+
+def _variant_ops(op, k: int) -> list:
+    """The equally likely circuits behind one term operation on a side with k gate qubits."""
+    if isinstance(op, tuple) and op[0] == "chain":
+        return [("chain", op[1], i) for i in range(len(qudit_two_design(2**k - 1)))]
+    if isinstance(op, tuple) and op[0] == "weyl":
+        unitaries = _weyl_operators(2**k - 1)[1:]
+        return [("unitary", np.diag([1.0] * (2**k - 1) + [np.exp(1j * op[1])]) @ _embed(w, sign))
+                for w in unitaries for sign in (1.0, -1.0)]
+    return [op]
+
+
+def _fragment_circuit(
+    circuit: QuantumCircuit, gate_index: int, local: dict[int, int], targets: Sequence[int], op, letters: Sequence[str]
+) -> tuple[QuantumCircuit, int]:
+    """One fragment circuit with the term operation in place of the gate; also its sign-bit mask."""
+    width, k = len(local), len(targets)
+    chain = isinstance(op, tuple) and op[0] == "chain"
+    num_records = k if chain else 0
+    num_signs = 1 if chain else (k if op == "measure" else 0)
+    register = QuantumRegister(width + num_records, "q")
+    creg = ClassicalRegister(width + num_signs, "c")
+
+    def fresh() -> QuantumCircuit:
+        return QuantumCircuit(register, creg)
+
+    def lower(part: QuantumCircuit) -> QuantumCircuit:
+        return transpile(part, basis_gates=FRAGMENT_BASIS, optimization_level=0)
+
+    def copy_original(part: QuantumCircuit, instructions) -> None:
+        for inst in instructions:
+            qargs = [circuit.find_bit(q).index for q in inst.qubits]
+            if qargs[0] in local:
+                part.append(inst.operation, [local[q] for q in qargs])
+
+    head, tail = fresh(), fresh()
+    copy_original(head, circuit.data[:gate_index])
+    records = fresh()
+    if chain:
+        _, angle, index = op
+        if k > 1:
+            head.compose(_twirl_circuit(k, index, False), qubits=list(targets), inplace=True)
+        for j in range(1, k + 1):  # record qubit j holds the AND of the first j gate qubits
+            records.append(_record_gate(j), [*targets[:j], width + j - 1])
+        if k > 1:
+            tail.compose(_twirl_circuit(k, index, True), qubits=list(targets), inplace=True)
+        _apply_phase(tail, angle, targets)
+    elif isinstance(op, tuple) and op[0] == "unitary":
+        head.unitary(op[1], list(targets))
+    else:
+        _apply_term_op(head, op, targets, creg, width)
+    copy_original(tail, circuit.data[gate_index + 1 :])
+    for i, letter in enumerate(letters):
+        if letter == "Y":
+            tail.sdg(i)
+        if letter in "XY":
+            tail.h(i)
+        tail.measure(i, creg[i])
+    if chain:
+        tail.measure(width + k - 1, creg[width])
+    qc = lower(head).compose(records).compose(lower(tail))
+    return qc, ((1 << num_signs) - 1) << width
 
 
 def _all_ones_phase(operation) -> float | None:
@@ -183,10 +338,10 @@ def build_zx_plan_terms(
 ) -> CutPlanTerms:
     """Fragment circuits of all terms for a circuit with one crossing gate.
 
-    ``decomposition="ufrecht"`` needs that gate to be a CCZ; ``"parity"`` takes any phase gate on
-    the all-ones state.
+    ``decomposition="ufrecht"`` needs that gate to be a CCZ; ``"chain"`` takes any phase gate on
+    the all-ones state. ``experiments[label][t]`` lists the equally likely circuits of term t.
     """
-    if decomposition not in ("ufrecht", "parity"):
+    if decomposition not in ("ufrecht", "chain"):
         raise ValueError(f"unknown decomposition '{decomposition}'")
     paulis = PauliList([observable])
     if paulis.num_qubits != circuit.num_qubits:
@@ -195,8 +350,8 @@ def build_zx_plan_terms(
     if decomposition == "ufrecht":
         terms = ufrecht_ccz_terms()
     else:
-        terms = parity_cut_terms(alpha, len(gate_wires["a"]), len(gate_wires["b"]))
-    experiments: dict[str, list[QuantumCircuit]] = {}
+        terms = chain_cut_terms(alpha, len(gate_wires["a"]), len(gate_wires["b"]))
+    experiments: dict[str, list[list[QuantumCircuit]]] = {}
     subobservables: dict[str, PauliList] = {}
     weights: dict[str, list[tuple[int, int]]] = {}
     for label in LABELS:
@@ -206,31 +361,19 @@ def build_zx_plan_terms(
         subobservables[label] = PauliList(["".join(reversed(letters))])
         support = sum(1 << i for i, letter in enumerate(letters) if letter != "I")
         experiments[label], weights[label] = [], []
+        targets = [local[q] for q in gate_wires[label]]
+        built: dict = {}
         for term in terms:
             op = term.a_op if label == "a" else term.b_op
-            targets = [local[q] for q in gate_wires[label]]
-            parity = isinstance(op, tuple) and op[0] == "parity"
-            all_ones = op == "measure"
-            num_qpd = 1 if parity else (len(targets) if all_ones else 0)
-            creg = ClassicalRegister(len(wires) + num_qpd, "c")
-            qc = QuantumCircuit(QuantumRegister(len(wires), "q"), creg)
-            for idx, inst in enumerate(circuit.data):
-                if idx == gate_index:
-                    _apply_term_op(qc, op, targets, creg, len(wires))
-                    continue
-                qargs = [circuit.find_bit(q).index for q in inst.qubits]
-                if qargs[0] in local:
-                    qc.append(inst.operation, [local[q] for q in qargs])
-            for i, letter in enumerate(letters):
-                if letter == "Y":
-                    qc.sdg(i)
-                if letter in "XY":
-                    qc.h(i)
-                qc.measure(i, creg[i])
-            experiments[label].append(transpile(qc, basis_gates=FRAGMENT_BASIS, optimization_level=0))
-            qpd_bits = ((1 << num_qpd) - 1) << len(wires)
-            # a parity outcome multiplies the shot by -1; the all-ones measurement does so only if all are 1
-            weights[label].append((support | qpd_bits, 0) if parity else (support, qpd_bits if all_ones else 0))
+            if op not in built:
+                pairs = [
+                    _fragment_circuit(circuit, gate_index, local, targets, variant, letters)
+                    for variant in _variant_ops(op, len(targets))
+                ]
+                built[op] = ([qc for qc, _ in pairs], pairs[0][1])
+            circuits, signs = built[op]
+            experiments[label].append(circuits)
+            weights[label].append((support, signs))
     return CutPlanTerms(
         partition=tuple(int(x) for x in partition),
         observable=observable,
@@ -245,7 +388,7 @@ def build_zx_plan_terms(
 
 
 def _shot_weight(outcome: int, support: int, measure_mask: int) -> int:
-    """+-1 value of one shot: observable parity, times -1 if the P measurement returned all ones."""
+    """+-1 value of one shot: observable parity, times -1 if every sign bit came out 1."""
     value = -1 if bin(outcome & support).count("1") & 1 else 1
     if measure_mask and outcome & measure_mask == measure_mask:
         value = -value
@@ -253,19 +396,27 @@ def _shot_weight(outcome: int, support: int, measure_mask: int) -> int:
 
 
 def exact_zx_expectations(terms: CutPlanTerms, *, noise_model: NoiseModel | None = None) -> np.ndarray:
-    """Exact ``mu_{i,f}`` (shape ``(M, 2)``), ideal or noisy (density matrix, deferred measurement)."""
+    """Exact ``mu_{i,f}`` (shape ``(M, 2)``), ideal or noisy (density matrix, deferred measurement).
+
+    ``mu_{i,f}`` averages over the equally likely circuits of term i on fragment f.
+    """
     sim = AerSimulator(method="density_matrix", noise_model=noise_model)
     mu = np.zeros((terms.num_terms, len(terms.labels)))
     for f, label in enumerate(terms.labels):
-        batch = []
-        for circ in terms.experiments[label]:
-            deferred, sources = _deferred_measurement_circuit(circ)
-            deferred.save_probabilities(sources, label="probs")  # every bit is measured, in bit order
-            batch.append(deferred)
-        result = sim.run(batch).result()
-        for i, (support, mask) in enumerate(terms.extra["weights"][label]):
-            probs = np.asarray(result.data(i)["probs"], dtype=float)
-            mu[i, f] = sum(probs[k] * _shot_weight(int(k), support, mask) for k in np.flatnonzero(probs > 1e-15))
+        done: dict[int, float] = {}
+        for i, circuits in enumerate(terms.experiments[label]):
+            if id(circuits) not in done:
+                batch = []
+                for circ in circuits:
+                    deferred, sources = _deferred_measurement_circuit(circ)
+                    deferred.save_probabilities(sources, label="probs")  # every bit is measured, in bit order
+                    batch.append(deferred)
+                result = sim.run(batch).result()
+                support, mask = terms.extra["weights"][label][i]
+                total = sum(np.asarray(result.data(j)["probs"], dtype=float) for j in range(len(batch)))
+                values = np.array([_shot_weight(k, support, mask) for k in range(total.size)])
+                done[id(circuits)] = float(total @ values) / len(batch)
+            mu[i, f] = done[id(circuits)]
     return mu
 
 
@@ -276,31 +427,25 @@ def run_zx_mc_trials(
     trial_seed_sequences: Sequence[np.random.SeedSequence],
     noise_model: NoiseModel | None = None,
 ) -> np.ndarray:
-    """Pooled multinomial QPD Monte Carlo, one estimate per trial (same protocol as ``run_mc_trials``).
+    """Pooled multinomial QPD Monte Carlo, one estimate per trial (same estimator as ``run_mc_trials``).
 
-    Each trial spawns one stream for the multinomial draw and one per fragment; every fragment
-    circuit is its own Aer job with its own seed.
+    Each trial spawns one stream for the multinomial draw and one per fragment. A fragment's shots
+    for one term are independent +-1 values with the exact mean ``mu``, so their sum is binomial.
     """
     gamma = terms.gamma
     probs = np.abs(terms.coefficients) / gamma
     sign = np.sign(terms.coefficients)
-    options = {"backend_options": {"noise_model": noise_model}} if noise_model is not None else None
+    mu = exact_zx_expectations(terms, noise_model=noise_model)
+    plus = np.clip((1.0 + mu) / 2.0, 0.0, 1.0)
     estimates = []
     for seed in trial_seed_sequences:
         children = seed.spawn(1 + len(terms.labels))
-        counts = np.random.default_rng(children[0]).multinomial(n_mc, probs)
+        counts = np.random.default_rng(children[0]).multinomial(n_mc, probs / probs.sum())
         active = np.flatnonzero(counts > 0)
         product = sign[active] * gamma * counts[active] / n_mc
-        for f, label in enumerate(terms.labels):
-            words = children[1 + f].generate_state(len(active), dtype=np.uint32) % np.uint32(2**31 - 1)
-            means = np.empty(len(active))
-            for k, (t, word) in enumerate(zip(active, words)):
-                sampler = SamplerV2(seed=int(word), options=options)
-                data = sampler.run([(terms.experiments[label][t], None, int(counts[t]))]).result()[0].data
-                support, mask = terms.extra["weights"][label][t]
-                tally = data.c.get_int_counts()
-                means[k] = sum(n * _shot_weight(o, support, mask) for o, n in tally.items()) / counts[t]
-            product = product * means
+        for f in range(len(terms.labels)):
+            rng = np.random.default_rng(children[1 + f])
+            product = product * (2.0 * rng.binomial(counts[active], plus[active, f]) / counts[active] - 1.0)
         estimates.append(float(product.sum()))
     return np.asarray(estimates)
 
@@ -308,8 +453,9 @@ def run_zx_mc_trials(
 __all__ = [
     "ZXTerm",
     "build_zx_plan_terms",
+    "chain_cut_terms",
     "exact_zx_expectations",
-    "parity_cut_terms",
+    "qudit_two_design",
     "run_zx_mc_trials",
     "ufrecht_ccz_terms",
 ]

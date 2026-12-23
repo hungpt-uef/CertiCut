@@ -10,7 +10,7 @@ Under the independent gate-level quasiprobability-decomposition (QPD) model of Q
 - set-level regret ($\Delta$, $\Delta^{\max}$) between representations and a scale-invariant $\ell_1$ stability certificate;
 - two-qubit block consolidation with Weyl-formula cost checks;
 - executable four-qubit circuits on which no tested compiler pass removes the representation dependence;
-- **representation-aware cut finding (RACF)**, which chooses each multi-qubit gate's decomposition (Sleator–Weinfurter orderings, ancilla-free or one-ancilla ZX cuts, an ancilla-free parity cut of multi-controlled phases, and an ancilla rewrite for controlled phases with other angles) jointly with the partition (`certicut/optimization/racf.py`);
+- **representation-aware cut finding (RACF)**, which chooses each multi-qubit gate's decomposition (Sleator–Weinfurter orderings, ancilla-free or one-ancilla ZX cuts, an ancilla-free chain cut of multi-controlled phases, and an ancilla rewrite for controlled phases with other angles) jointly with the partition (`certicut/optimization/racf.py`);
 - benchmarks on four hardware gate sets, finite-shot QPD simulations, and a QAOA amortization experiment.
 
 ## Quick start
@@ -35,7 +35,7 @@ py -3.11 -m venv .venv
 | `scripts/run_racf_phase2_supplement.py` | Supplementary regime counts and per-gate-set `find_cuts` |
 | `scripts/run_racf_benchmark.py` | Table IV and the full supplementary RACF table |
 | `scripts/run_racf_phase3_finite_shot.py` | Fig. 4: predicted vs observed RMSE |
-| `scripts/run_racf_zx_finite_shot.py` | Supplement: finite-shot run of the ancilla-free direct cuts (parity cut and Ufrecht et al.) |
+| `scripts/run_racf_zx_finite_shot.py` | Supplement: finite-shot run of the ancilla-free direct cuts (chain cut and Ufrecht et al.) |
 | `scripts/run_stability_amortization.py` | Table V and Fig. 5: stability-certificate amortization |
 | `scripts/run_normalization_limits_benchmark.py` | Table II and Fig. 3: CCP and Toffoli counterexamples across eight pipelines |
 | `scripts/run_locc_wire_cut_check.py` | LOCC wire-cut enumeration |
