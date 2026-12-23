@@ -125,6 +125,7 @@ scripts/*
 !scripts/run_finite_shot_seed_check.py
 !scripts/check_paper_numbers.py
 !scripts/audit_references_live.py
+!scripts/verify_conditioned_ccz_cut.py
 
 # Local submission deliverables
 submission/

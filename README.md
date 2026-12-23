@@ -36,6 +36,7 @@ py -3.11 -m venv .venv
 | `scripts/run_racf_benchmark.py` | Table IV and the full supplementary RACF table |
 | `scripts/run_racf_phase3_finite_shot.py` | Fig. 4: predicted vs observed RMSE |
 | `scripts/run_racf_zx_finite_shot.py` | Supplement: finite-shot run of the ancilla-free direct cuts (chain cut and Ufrecht et al.) |
+| `scripts/verify_conditioned_ccz_cut.py` | Sect. V-B: checks the numerical CCZ cut with conditioned gates (overhead 11.75) |
 | `scripts/run_stability_amortization.py` | Table V and Fig. 5: stability-certificate amortization |
 | `scripts/run_normalization_limits_benchmark.py` | Table II and Fig. 3: CCP and Toffoli counterexamples across eight pipelines |
 | `scripts/run_locc_wire_cut_check.py` | LOCC wire-cut enumeration |

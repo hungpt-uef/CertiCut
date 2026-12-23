@@ -239,20 +239,20 @@ def claims() -> list[tuple[str, str, str]]:
             c["observed_rmse_ci95"][0] <= c["predicted_rmse"] <= c["observed_rmse_ci95"][1] for c in cells)
     if sum(inside.values()) != zs["inside_ci"]:
         raise AssertionError("per-cut inside-CI counts disagree with the summary")
-    out.append((M, "chain points inside CI", f"on {inside['chain']} of {points['chain']} points for the chain cut"))
-    out.append((M, "Ufrecht points inside CI", f"and {inside['ufrecht']} of {points['ufrecht']} for the other"))
+    out.append((M, "chain points inside CI", f"on {inside['chain']} of {points['chain']} points for each cut"))
+    out.append((M, "Ufrecht points inside CI", f"on {inside['ufrecht']} of {points['ufrecht']} points for each cut"))
     out.append((M, "ZX observed ratio range", f"has ${min(obs_r):.2f}$--${max(obs_r):.2f}\\times$ the RMSE"))
     out.append((M, "ZX predicted ratio range", f"(predicted ${min(pred_r):.2f}$--${max(pred_r):.2f}\\times$"))
     uc = [c for c in zx["comparisons"] if c["other_plan"] == "ufrecht"]
     for key, label, prefix in (("observed_ratio", "observed", "has "), ("predicted_ratio", "predicted", "(predicted ")):
         values = [c[key] for c in uc]
         out.append((M, f"Ufrecht/chain {label} range", f"{prefix}${min(values):.2f}$--${max(values):.2f}\\times$"))
-    out.append((S, "chain points inside CI (supp.)", f"on {inside['chain']} of the {points['chain']} points of the chain cut"))
-    out.append((S, "Ufrecht points inside CI (supp.)", f"and on {inside['ufrecht']} of {points['ufrecht']} for the other"))
+    out.append((S, "chain points inside CI (supp.)", f"on {inside['chain']} of {points['chain']} points for each cut"))
+    out.append((S, "Ufrecht points inside CI (supp.)", f"on {inside['ufrecht']} of {points['ufrecht']} points for each cut"))
 
     # Supplementary four-qubit finite-shot tables (prose around them)
     mc = load("results/audits/monte_carlo_shots.json")["intro_4q"]
-    out.append((S, "native P1 ZZZZ empirical", f"empirical ${mc['records']['native_P1']['rmse'][0]:.4f}$ "
+    out.append((S, "native P1 ZZZZ empirical", f"observed value is ${mc['records']['native_P1']['rmse'][0]:.4f}$ "
                 f"($\\mathrm{{Ratio}}={mc['ratios']['native_P1_over_P0']['ZZZZ']['ratio']:.3f}$ natively)"))
     gen = load("results/audits/taxonomy_and_scaling_benchmark.json")["generic_state_and_noise"]
     nat = gen["generic_intro_4q"]["ratios"]["native_P1_over_P0"]
@@ -261,9 +261,10 @@ def claims() -> list[tuple[str, str, str]]:
     out.append((S, "generic native ZZZZ", f"ratio is ${nat['ZZZZ']['ratio']:.3f}$ $[{lo:.3f},{hi:.3f}]$"))
     out.append((S, "generic native XIII", f"native ${nat['XIII']['ratio']:.3f}\\times$ on $XIII$"))
     out.append((S, "generic expanded", f"expanded ${exp['ZZZZ']['ratio']:.3f}\\times$ and ${exp['XIII']['ratio']:.3f}\\times$"))
+    wording = {"ideal": "without noise", "noisy": "with noise"}
     for key, label in (("generic_ccp_ideal", "ideal"), ("generic_ccp_depolarizing_p2q_0p01", "noisy")):
         r = [v[o]["ratio"] for v in gen[key]["ratios"].values() for o in ("ZZZZ", "XIII")]
-        out.append((S, f"generic CCP {label} range", f"{label} (${min(r):.2f}\\times$--${max(r):.2f}\\times$)"))
+        out.append((S, f"generic CCP {label} range", f"${min(r):.2f}\\times$--${max(r):.2f}\\times$ {wording[label]}"))
 
     # Seed check (main VI-D and Supplementary)
     sc = load("results/racf/finite_shot_seed_check.json")
