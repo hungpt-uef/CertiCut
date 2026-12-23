@@ -114,6 +114,8 @@ scripts/*
 !scripts/run_racf_phase3_finite_shot.py
 !scripts/run_racf_phase2_supplement.py
 !scripts/run_locc_wire_cut_check.py
+!scripts/run_racf_wirecut_check.py
+!scripts/run_racf_zx_finite_shot.py
 !scripts/run_stability_amortization.py
 !scripts/reproduce_all.py
 !scripts/verify_references.py

@@ -81,6 +81,9 @@ def racf_partition_costs(circuit: QuantumCircuit, partitions: np.ndarray, mode: 
         for cand in spec.candidates:
             if cand.kind == "2q_lowering":
                 c_cost = partition_cost_vector(partitions, cand.weight_map())
+            elif cand.kind == "direct_parity":
+                table = np.array([0.0, *cand.split_log_costs, 0.0])
+                c_cost = table[cols.sum(axis=1)]  # gate qubits in fragment 1 (K = 2)
             else:
                 c_cost = (spanned - 1) * cand.direct_bridge_log_cost
             best = np.minimum(best, c_cost)

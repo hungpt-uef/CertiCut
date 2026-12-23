@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{,}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (a slow crawl with tiny late steps, hence its large speedup).}\label{tab:amortization}
+\caption{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{,}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (many very small late steps, hence its large speedup).}\label{tab:amortization}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -15,6 +15,8 @@ $n$ & $p$ & Steps & Cert. & Anch. & Speedup & Cert. & Speedup\\
 20 & 3 & 1000 & 993 & 7 & 55.10 & 979 & 18.25\\
 24 & 2 & 83 & 57 & 26 & 1.46 & 32 & 0.80\\
 24 & 3 & 224 & 147 & 77 & 1.41 & 96 & 0.81\\
+28 & 2 & 293 & 207 & 86 & 1.62 & 170 & 1.05\\
+28 & 3 & 209 & 135 & 74 & 1.41 & 135 & 1.43\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,25 +1,25 @@
 \begin{table*}[t]
-\caption{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Every column of a row starts from the same logical circuit, with its multi-qubit gates intact. ``Compiled'' denotes Qiskit level-3 transpilation to $\{R_Z,\sqrt{X},X,\mathrm{CX}\}$ (idle qubits are not assumed to start in $|0\rangle$, so the compiled circuit has the same unitary) followed by two-qubit block consolidation; Qiskit's built-in cut finder (gate and LO wire cuts, width $n/2$; $^\dagger$ not converged; -- not run) and the two-clean-ancilla decomposition of Tamura et al.~\cite{tamura2026} (on the compiled optimum's boundary) run on that compiled circuit. ``Best fixed SW'' is the better of the two Sleator--Weinfurter orderings, each consolidated and optimized separately (four-qubit and modular circuits only). RACF solves both the logical and the compiled circuit and reports the better plan. RACF columns are cumulative: Sleator--Weinfurter candidates only; plus ancilla-free ZX cuts~\cite{ufrecht2023}; plus one-ancilla ZX cuts~\cite{schumann2025zx} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. Values $\Gamma^*\le10^4$ are printed to two decimals; values above $10^4$ are written as $10^x$ (with two exponent decimals where needed to distinguish distinct entries on the same row). Modular circuits have $n=24$.}\label{tab:racf}
+\caption{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Values above $10^4$ are written as $10^x$; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{sec:exp-racf}.}\label{tab:racf}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3.2pt}%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
  & & & & & \multicolumn{4}{c}{RACF} & \\
 \cmidrule(lr){6-9}
-Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + ZX, 0 anc. & + ZX, 1 anc. & + ZX, 1 anc. & Tamura\\
+Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + ZX, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
  & & & cut finder & & & & (in capacity) & (+1 width) & (2 anc.)\\
 \midrule
-$\mathrm{CCP}(\pi/4)\cdot R_{ZZ}$ & 4 & 302.53 & 302.53 & 7.22 & 7.22 & 7.22 & 7.22 & 7.22 & --\\
-$\mathrm{CCZ}\cdot R_{ZZ}$ & 4 & 912.39 & 912.39 & 197.99 & 197.99 & 20.25 & 20.25 & 9.00 & 156.54\\
-Toffoli carry-fanout & 4 & 4{,}248.92 & 4{,}248.92 & 197.99 & 197.99 & 20.25 & 20.25 & 9.00 & 729.00\\
-Modular $\mathrm{CCP}(\pi/4)$ & 24 & 302.53 & -- & 7.22 & 7.22 & 7.22 & 7.22 & 7.22 & --\\
-Modular Toffoli & 24 & 4{,}248.92 & -- & 197.99 & 197.99 & 20.25 & 20.25 & 9.00 & 729.00\\
-$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 6 & $10^{6.0}$ & $10^{4.6}$ & -- & 25.08 & 25.08 & 25.08 & 25.08 & --\\
-$\mathrm{C}^3\mathrm{X}$ bridge & 6 & $10^{6.2}$ & $10^{6.0}$ & -- & 2{,}451.86 & 36.00 & 36.00 & 9.00 & 6{,}561.00\\
+$\mathrm{CCP}(\pi/4)\cdot R_{ZZ}$ & 4 & 302.53 & 302.53 & 7.22 & 7.22 & 4.61 & 4.61 & 3.12 & --\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & 4 & 912.39 & 912.39 & 197.99 & 197.99 & 16.00 & 16.00 & 9.00 & 156.54\\
+Toffoli carry-fanout & 4 & 4{,}248.92 & 4{,}248.92 & 197.99 & 197.99 & 16.00 & 16.00 & 9.00 & 729.00\\
+Modular $\mathrm{CCP}(\pi/4)$ & 24 & 302.53 & -- & 7.22 & 7.22 & 4.61 & 4.61 & 3.12 & --\\
+Modular Toffoli & 24 & 4{,}248.92 & -- & 197.99 & 197.99 & 16.00 & 16.00 & 9.00 & 729.00\\
+$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 6 & $10^{6.0}$ & $10^{4.6}$ & -- & 25.08 & 5.47 & 5.47 & 3.12 & --\\
+$\mathrm{C}^3\mathrm{X}$ bridge & 6 & $10^{6.2}$ & $10^{6.0}$ & -- & 2{,}451.86 & 20.25 & 20.25 & 9.00 & 6{,}561.00\\
 $\mathrm{C}^3\mathrm{X}$ bridge & 8 & 9.00 & -- & -- & 9.00 & 9.00 & 9.00 & 9.00 & 9.00\\
-Cuccaro adder, 3 bits & 8 & $10^{9.2}$ & $10^{4.82}$ & -- & $10^{7.5}$ & $10^{5.5}$ & $10^{5.5}$ & $10^{4.77}$ & $10^{7.6}$\\
-Controlled Draper, 3 bits & 7 & $10^{12.5}$ & $10^{15.0}$\textsuperscript{$\dagger$} & -- & $10^{9.5}$ & $10^{7.5}$ & $10^{6.7}$ & $10^{6.7}$ & --\\
-Grover, 1 iteration & 4 & $10^{19.3}$ & $10^{19.3}$\textsuperscript{$\dagger$} & -- & $10^{8.9}$ & 1{,}296.00 & 1{,}296.00 & 81.00 & 6{,}561.00\\
+Cuccaro adder, 3 bits & 8 & $10^{9.2}$ & $10^{4.82}$ & -- & $10^{7.5}$ & $10^{5.3}$ & $10^{5.3}$ & $10^{4.77}$ & $10^{7.6}$\\
+Controlled Draper, 3 bits & 7 & $10^{12.5}$ & $10^{15.0}$\textsuperscript{$\dagger$} & -- & $10^{9.5}$ & $10^{6.3}$ & $10^{4.9}$ & $10^{4.9}$ & --\\
+Grover, 1 iteration & 4 & $10^{19.3}$ & $10^{19.3}$\textsuperscript{$\dagger$} & -- & $10^{8.9}$ & 625.00 & 625.00 & 81.00 & 6{,}561.00\\
 \bottomrule
 \end{tabular}}
 \end{table*}

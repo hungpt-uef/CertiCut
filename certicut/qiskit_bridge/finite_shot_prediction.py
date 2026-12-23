@@ -309,6 +309,25 @@ def predict_rmse(terms: CutPlanTerms, n_mc: int, *, noisy: bool) -> RMSEPredicti
     return RMSEPrediction(mean=mean, variance=var, bias=bias, rmse=sqrt(max(var, 0.0) + bias**2))
 
 
+# Root entropy of the independent random streams behind the Supplementary finite-shot tables.
+TABLE_SEED_ENTROPY = 20_261_222
+
+
+def run_pubs_independent(
+    pubs: Sequence[tuple], seed_seq: np.random.SeedSequence, *, noise_model: NoiseModel | None = None
+) -> PrimitiveResult:
+    """Run every pub as its own Aer sampler job, seeded by its own word of ``seed_seq``.
+
+    One ``SamplerV2(seed).run(pubs)`` call would share random numbers across the pubs.
+    """
+    options = {"backend_options": {"noise_model": noise_model}} if noise_model is not None else None
+    seeds = seed_seq.generate_state(len(pubs), dtype=np.uint32) % np.uint32(2**31 - 1)
+    return PrimitiveResult(
+        [SamplerV2(seed=int(s), options=options).run([pub]).result()[0] for pub, s in zip(pubs, seeds)],
+        metadata={},
+    )
+
+
 def run_mc_trials(
     terms: CutPlanTerms,
     *,

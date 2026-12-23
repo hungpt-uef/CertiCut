@@ -103,6 +103,29 @@ def claims() -> list[tuple[str, str, str]]:
     out.append((M, "Table II Toffoli carry-fanout",
                 " & ".join(f"{k[f]:,.2f}".replace(",", "{,}") for f in ("Gamma_a", "Gamma_b", "R_a_to_b", "R_b_to_a"))))
 
+    # RACF representation followed by Qiskit's gate + wire finder (Supp. S10, main Limitations)
+    wc = {r["name"]: r for r in load("results/racf/racf_wirecut_check.json")["rows"]}
+    c2, c3, dr = (wc["Cuccaro adder 2b (n=6)"], wc["Cuccaro adder 3b (n=8)"], wc["Controlled Draper core (n=5)"])
+    gw = lambda r, k: r[k]["gamma"]  # noqa: E731
+
+    def sci2(x: float) -> str:
+        e = int(math.floor(math.log10(x)))
+        return f"${x / 10**e:.2f}\\times10^{{{e}}}$"
+
+    out += [
+        (S, "wire proxy Cuccaro 2b racf", sci2(gw(c2, "racf_find_cuts_wire_lo"))),
+        (S, "wire proxy Cuccaro 2b compiled", sci2(gw(c2, "compiled_find_cuts_wire_lo"))),
+        (S, "wire proxy Draper racf", sci2(gw(dr, "racf_find_cuts_wire_lo"))),
+        (S, "wire proxy Draper compiled", sci2(gw(dr, "compiled_find_cuts_wire_lo"))),
+        (S, "wire proxy Cuccaro 3b both", f"{gw(c3, 'racf_find_cuts_wire_lo'):,.0f}".replace(",", "{,}")),
+        (S, "wire proxy Cuccaro 2b factor", f"a factor of ${gw(c2, 'compiled_find_cuts_wire_lo') / gw(c2, 'racf_find_cuts_wire_lo'):.1f}$"),
+        (S, "wire proxy Draper factor", f"a factor of ${gw(dr, 'compiled_find_cuts_wire_lo') / gw(dr, 'racf_find_cuts_wire_lo'):.1f}$"),
+        (M, "wire proxy factors",
+         f"by ${gw(c2, 'compiled_find_cuts_wire_lo') / gw(c2, 'racf_find_cuts_wire_lo'):.1f}\\times$ on the 2-bit Cuccaro adder and "
+         f"${gw(dr, 'compiled_find_cuts_wire_lo') / gw(dr, 'racf_find_cuts_wire_lo'):.1f}\\times$ on a controlled Draper core"),
+    ]
+    assert gw(c3, "racf_find_cuts_wire_lo") == gw(c3, "compiled_find_cuts_wire_lo")
+
     # RACF benchmark (main Table IV discussion)
     b = {x["name"]: x for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]}
     g = lambda n, k: b[n][k]["gamma"]  # noqa: E731
@@ -120,6 +143,10 @@ def claims() -> list[tuple[str, str, str]]:
         (M, "Cuccaro 3b find_cuts", f"${sci(g('Cuccaro adder 3b (n=8)', 'qiskit_find_cuts_wire_lo'))}$"),
         (M, "Cuccaro 3b ZX 0-anc", f"${pow10(lc('Cuccaro adder 3b (n=8)', 'racf_ufrecht_0anc'))}$"),
         (M, "Cuccaro 3b ZX 1-anc +w", f"${sci(g('Cuccaro adder 3b (n=8)', 'racf_schumann_1anc'))}$"),
+        (M, "CCP(pi/4) 1-anc +w", f"and reaches ${g('CCP(pi/4)*RZZ', 'racf_schumann_1anc'):.2f}$. With the ancilla counted"),
+        (M, "C3P bridge rewrite", f"overhead of ${g('C3P(pi/4) bridge (n=6)', 'racf_sw_only_0anc'):.2f}$ to ${g('C3P(pi/4) bridge (n=6)', 'racf_ufrecht_0anc'):.2f}$, "
+         f"and the rewrite to ${g('C3P(pi/4) bridge (n=6)', 'racf_schumann_1anc'):.2f}$"),
+        (M, "Draper 3b 1-anc", f"to ${pow10(lc('Ctrl-Draper 3b (n=7)', 'racf_schumann_1anc_counted'))}$, against ${pow10(lc('Ctrl-Draper 3b (n=7)', 'racf_ufrecht_0anc'))}$ without ancillas"),
     ]
     for n in (5, 6):
         name = f"Grover 1-iter (n={n})"
@@ -185,13 +212,54 @@ def claims() -> list[tuple[str, str, str]]:
         out.append((M, f"MSE ratio {setting}", f"${r.mean():.2f}\\pm{se:.2f}$ {label}"))
     comps = [c for c in fs["comparisons"] if c["sqrt_gamma_ratio"] > 1 + 1e-9]
     excl = sum(c["ratio_ci95"][0] > 1 for c in comps)
-    out.append((M, "comparisons excluding 1", f"excludes~1 in {excl} of them"))
+    assert excl == len(comps)
+    out.append((M, "comparisons excluding 1", f"In all {excl}, the 95\\% interval"))
     out.append((M, "plan comparisons", f"giving {len(comps)} plan comparisons"))
     cc = {(c["case"], c["observable_name"], c["setting"]): c for c in fs["comparisons"]}
     out.append((M, "CCP(pi/4) X0X3 ratio", f"${cc[('CCP(pi/4)*RZZ', 'X_0 X_{n-1}', 'ideal')]['observed_ratio']:.1f}\\times$"))
+    for case, label in (("CCP(pi/4)*RZZ", "CCP(pi/4)"), ("Toffoli carry-fanout", "carry-fanout")):
+        c = cc[(case, "X_0 X_{n-1}", "ideal")]
+        out.append((M, f"{label} X0X3 observed/predicted", f"${c['observed_ratio']:.1f}\\times$"))
+        out.append((M, f"{label} X0X3 predicted", f"(predicted ${c['predicted_ratio']:.1f}\\times$"))
     m8 = cc[("Modular CCP(pi/4) n=8", "Z^n", "ideal")]
     out.append((M, "modular Z^8 ratios", f"predicted ratio is ${m8['predicted_ratio']:.2f}$ and the observed ratio is ${m8['observed_ratio']:.2f}$"))
     out.append((M, "modular Z^8 CI", f"${m8['ratio_ci95'][0]:.2f}$--${m8['ratio_ci95'][1]:.2f}$"))
+
+    # Ancilla-free ZX cut, finite shots
+    zx = load("results/racf/racf_zx_finite_shot.json")
+    zs = zx["summary"]
+    zc = [c for c in zx["comparisons"] if c["other_plan"] == "racf"]
+    obs_r = [c["observed_ratio"] for c in zc]
+    pred_r = [c["predicted_ratio"] for c in zc]
+    inside, points = {}, {}
+    for decomposition in ("parity", "ufrecht"):
+        cells = [r[s] for r in zx["records"] if r["decomposition"] == decomposition for s in ("ideal", "noisy")]
+        points[decomposition] = len(cells)
+        inside[decomposition] = sum(
+            c["observed_rmse_ci95"][0] <= c["predicted_rmse"] <= c["observed_rmse_ci95"][1] for c in cells)
+    if sum(inside.values()) != zs["inside_ci"]:
+        raise AssertionError("per-cut inside-CI counts disagree with the summary")
+    out.append((M, "parity points inside CI", f"on {inside['parity']} of {points['parity']} points for the parity cut"))
+    out.append((M, "Ufrecht points inside CI", f"and {inside['ufrecht']} of {points['ufrecht']} for the other"))
+    out.append((M, "ZX observed ratio range", f"has ${min(obs_r):.2f}$--${max(obs_r):.2f}\\times$ the RMSE"))
+    out.append((M, "ZX predicted ratio range", f"(predicted ${min(pred_r):.2f}$--${max(pred_r):.2f}\\times$"))
+    out.append((S, "parity points inside CI (supp.)", f"on all {inside['parity']} points of the parity cut"))
+    out.append((S, "Ufrecht points inside CI (supp.)", f"on {inside['ufrecht']} of the {points['ufrecht']} points"))
+
+    # Supplementary four-qubit finite-shot tables (prose around them)
+    mc = load("results/audits/monte_carlo_shots.json")["intro_4q"]
+    out.append((S, "native P1 ZZZZ empirical", f"empirical ${mc['records']['native_P1']['rmse'][0]:.4f}$ "
+                f"($\\mathrm{{Ratio}}={mc['ratios']['native_P1_over_P0']['ZZZZ']['ratio']:.3f}$ natively)"))
+    gen = load("results/audits/taxonomy_and_scaling_benchmark.json")["generic_state_and_noise"]
+    nat = gen["generic_intro_4q"]["ratios"]["native_P1_over_P0"]
+    exp = gen["generic_intro_4q"]["ratios"]["expanded_P0_over_P1"]
+    lo, hi = nat["ZZZZ"]["ci95"]
+    out.append((S, "generic native ZZZZ", f"ratio is ${nat['ZZZZ']['ratio']:.3f}$ $[{lo:.3f},{hi:.3f}]$"))
+    out.append((S, "generic native XIII", f"native ${nat['XIII']['ratio']:.3f}\\times$ on $XIII$"))
+    out.append((S, "generic expanded", f"expanded ${exp['ZZZZ']['ratio']:.3f}\\times$ and ${exp['XIII']['ratio']:.3f}\\times$"))
+    for key, label in (("generic_ccp_ideal", "ideal"), ("generic_ccp_depolarizing_p2q_0p01", "noisy")):
+        r = [v[o]["ratio"] for v in gen[key]["ratios"].values() for o in ("ZZZZ", "XIII")]
+        out.append((S, f"generic CCP {label} range", f"{label} (${min(r):.2f}\\times$--${max(r):.2f}\\times$)"))
 
     # Seed check (main VI-D and Supplementary)
     sc = load("results/racf/finite_shot_seed_check.json")
@@ -199,7 +267,7 @@ def claims() -> list[tuple[str, str, str]]:
     out.append((S, "classical MSE ratio", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
     old = load("results/racf/racf_phase3_finite_shot_seeds0-99.json")
     r0 = np.array([np.mean(np.square(x["ideal"]["errors"])) / x["ideal"]["predicted_rmse"] ** 2 for x in old["records"]])
-    out.append((M, "earlier run ideal ratio", f"noise-free ratio of ${r0.mean():.2f}$"))
+    out.append((S, "earlier run ideal ratio", f"noise-free mean MSE ratio of ${r0.mean():.3f}$"))
     out.append((S, "earlier run inside CI", f"on {old['summary']['inside_ci']} of {old['summary']['num_points']} points"))
     out.append((S, "classical min-max", f"{cs['min']:.3f}"))
     out.append((S, "classical max", f"{cs['max']:.3f}"))
@@ -217,12 +285,17 @@ def claims() -> list[tuple[str, str, str]]:
     sp = [r["cert"]["speedup"] for r in runs]
     steps = sum(r["steps"] for r in runs)
     cert = sum(r["cert"]["certified_steps"] for r in runs)
+    shares = [r["cert"]["certified_steps"] / r["steps"] for r in runs]
+    (cut,) = [r for r in runs if not r["converged"]]
     out += [
         (M, "median speedup", f"median speedup is ${median(sp):.1f}\\times$"),
         (M, "speedup range", f"from ${min(sp):.1f}\\times$ to ${max(sp):.1f}\\times$"),
         (M, "total steps", f"have {steps:,} optimizer steps"),
         (M, "certified steps", f"on {cert:,} of them"),
         (M, "re-solved steps", f"other {steps - cert} steps"),
+        (M, "certified range", f"at {100 * min(shares):.0f}--{100 * max(shares):.0f}\\% of the optimizer steps"),
+        (M, "share without truncated run", f"${100 * (cert - cut['cert']['certified_steps']) / (steps - cut['steps']):.0f}\\%$ of the steps are certified "
+                                          f"({cert - cut['cert']['certified_steps']} of {thou(steps - cut['steps'])})"),
     ]
     return out
 

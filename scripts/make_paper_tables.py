@@ -96,7 +96,7 @@ def hardware_bases_table() -> str:
             rows.append("\\midrule")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$, exact). Every circuit is compiled with the same Qiskit level-3 transpilation pipeline (fixed seed~0) and differs only in the native entangler. Primitive costs score each native two-qubit gate separately; consolidated costs score maximal two-qubit blocks. Values $\Gamma^*\le10^4$ are printed to two decimals; values above the $10^4$ executability threshold are written as $10^x$. ``Regime'' gives the cross-gate-set regime before/after consolidation (Sect.~\ref{{sec:set-regret}}). RACF columns are cumulative: pure two-qubit QPD; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. ``Exec.'' gives the fewest ancilla resources that reach $\Gamma^*\le10^4$: 0 ancillas, 1 ancilla within capacity, 1 ancilla as extra width (1+w), or no. Upper block: circuits with two-qubit gates only; lower block: circuits with multi-qubit gates.}}\label{{tab:hardware-bases}}
+\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$, exact). Values above $10^4$ are written as $10^x$. Columns are defined in Sect.~\ref{{sec:exp-bases}}.}}\label{{tab:hardware-bases}}
 \centering
 {{\scriptsize\setlength{{\tabcolsep}}{{2.6pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrcrrrrc@{{}}}}
@@ -165,14 +165,14 @@ def racf_table() -> str:
         rows.append(f"{label} & {b['n']} & " + " & ".join(_racf_row_cells(b)) + "\\\\")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Every column of a row starts from the same logical circuit, with its multi-qubit gates intact. ``Compiled'' denotes Qiskit level-3 transpilation to $\{{R_Z,\sqrt{{X}},X,\mathrm{{CX}}\}}$ (idle qubits are not assumed to start in $|0\rangle$, so the compiled circuit has the same unitary) followed by two-qubit block consolidation; Qiskit's built-in cut finder (gate and LO wire cuts, width $n/2$; $^\dagger$ not converged; -- not run) and the two-clean-ancilla decomposition of Tamura et al.~\cite{{tamura2026}} (on the compiled optimum's boundary) run on that compiled circuit. ``Best fixed SW'' is the better of the two Sleator--Weinfurter orderings, each consolidated and optimized separately (four-qubit and modular circuits only). RACF solves both the logical and the compiled circuit and reports the better plan. RACF columns are cumulative: Sleator--Weinfurter candidates only; plus ancilla-free ZX cuts~\cite{{ufrecht2023}}; plus one-ancilla ZX cuts~\cite{{schumann2025zx}} with the ancilla counted against the fragment capacity; and with the ancilla as one extra qubit of width. Values $\Gamma^*\le10^4$ are printed to two decimals; values above $10^4$ are written as $10^x$ (with two exponent decimals where needed to distinguish distinct entries on the same row). Modular circuits have $n=24$.}}\label{{tab:racf}}
+\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Values above $10^4$ are written as $10^x$; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{{sec:exp-racf}}.}}\label{{tab:racf}}
 \centering
 {{\footnotesize\setlength{{\tabcolsep}}{{3.2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrr@{{}}}}
 \toprule
  & & & & & \multicolumn{{4}}{{c}}{{RACF}} & \\
 \cmidrule(lr){{6-9}}
-Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + ZX, 0 anc. & + ZX, 1 anc. & + ZX, 1 anc. & Tamura\\
+Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + ZX, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
  & & & cut finder & & & & (in capacity) & (+1 width) & (2 anc.)\\
 \midrule
 {body}
@@ -220,7 +220,7 @@ def supp_racf_full_table() -> str:
         )
     body = "\n".join(rows)
     return rf"""\begin{{table}}[!htbp]
-\caption{{Full RACF benchmark (balanced $K=2$, exact). Columns and number formatting as in main-text Table~\mref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ZX ancilla against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:s-racf-full}}
+\caption{{Full RACF benchmark (balanced $K=2$, exact). Columns and number formatting as in main-text Table~\mref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ancillas against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:s-racf-full}}
 \centering
 {{\scriptsize\setlength{{\tabcolsep}}{{2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrrrr@{{}}}}
@@ -340,7 +340,7 @@ def amortization_table() -> str | None:
         )
     body = "\n".join(rows)
     return rf"""\begin{{table}}[t]
-\caption{{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{{,}}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (a slow crawl with tiny late steps, hence its large speedup).}}\label{{tab:amortization}}
+\caption{{Amortizing the stability certificate along COBYLA trajectories of weighted QAOA on random 3-regular graphs (balanced $K=2$). ``Cert.'' counts steps certified without a solve, ``Anch.'' the steps that needed a new anchor solve. Speedup is total solver time of re-solving every step divided by the time of the certified policy, including margin solves. Every certified step was checked against a fresh MIP solve; none was wrong. COBYLA used an initial step of $0.2$ and at most 1{{,}}000 evaluations. Every run converged except $n=20$, $p=3$, which stopped at the limit (many very small late steps, hence its large speedup).}}\label{{tab:amortization}}
 \centering
 \footnotesize
 \setlength{{\tabcolsep}}{{3.5pt}}
@@ -357,12 +357,54 @@ $n$ & $p$ & Steps & Cert. & Anch. & Speedup & Cert. & Speedup\\
 """
 
 
+def zx_shots_table() -> str | None:
+    p = RACF / "racf_zx_finite_shot.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    cmp = {(c["case"], c["observable_name"], c["setting"]): c for c in d["comparisons"] if c["other_plan"] == "racf"}
+    rec = {(r["case"], r["observable_name"], r["decomposition"]): r for r in d["records"]}
+    cases = {"CCZ*RZZ": r"$\mathrm{CCZ}\cdot R_{ZZ}$", "Toffoli carry-fanout": "Toffoli carry-fanout"}
+    obs = {"Z^n": r"$Z^{\otimes4}$", "X_0 X_{n-1}": "$X_0X_3$"}
+    rows = []
+    for case, obs_name, _ in (k for k in rec if k[2] == "parity"):
+        for setting, label in (("ideal", "ideal"), ("noisy", "noisy")):
+            cells = []
+            for decomposition in ("parity", "ufrecht"):
+                v = rec[(case, obs_name, decomposition)][setting]
+                lo, hi = v["observed_rmse_ci95"]
+                cells.append(f"{v['predicted_rmse']:.4f} & {v['observed_rmse']:.4f} $[{lo:.4f},{hi:.4f}]$")
+            c = cmp[(case, obs_name, setting)]
+            rows.append(
+                f"{cases[case]} & {obs[obs_name]} & {label} & {' & '.join(cells)} & {c['observed_ratio']:.2f} "
+                f"$[{c['ratio_ci95'][0]:.2f},{c['ratio_ci95'][1]:.2f}]$ & {c['predicted_ratio']:.2f}\\\\"
+            )
+    body = "\n".join(rows)
+    return rf"""\begin{{table*}}[!htbp]
+\caption{{Finite-shot run of the ancilla-free direct-cut plans, with $1{{,}}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma=197.99$) divided by the RMSE of the parity-cut plan; $\sqrt{{197.99/16}}=3.52$.}}\label{{tab:s-zx-shots}}
+\centering{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
+\begin{{tabular}}{{@{{}}lllrrrrrr@{{}}}}
+\toprule
+ & & & \multicolumn{{2}}{{c}}{{Parity cut, $\Gamma=16$}} & \multicolumn{{2}}{{c}}{{Ufrecht cut, $\Gamma=20.25$}} & \multicolumn{{2}}{{c}}{{Ratio}}\\
+\cmidrule(lr){{4-5}}\cmidrule(lr){{6-7}}\cmidrule(lr){{8-9}}
+Case & Observable & Noise & Pred. & Observed [95\% CI] & Pred. & Observed [95\% CI] & Observed [95\% CI] & Pred.\\
+\midrule
+{body}
+\bottomrule
+\end{{tabular}}}}
+\end{{table*}}
+"""
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tab_hardware_bases.tex").write_text(hardware_bases_table(), encoding="utf-8")
     (OUT / "tab_racf_multiqubit.tex").write_text(racf_table(), encoding="utf-8")
     (OUT / "tab_s_racf_full.tex").write_text(supp_racf_full_table(), encoding="utf-8")
     (OUT / "tab_s_phase2.tex").write_text(supp_phase2_tables(), encoding="utf-8")
+    zx = zx_shots_table()
+    if zx:
+        (OUT / "tab_s_zx_shots.tex").write_text(zx, encoding="utf-8")
     am = amortization_table()
     if am:
         (OUT / "tab_amortization.tex").write_text(am, encoding="utf-8")

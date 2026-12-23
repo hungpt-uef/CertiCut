@@ -236,7 +236,7 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--maxiter", type=int, default=1000,
                     help="COBYLA evaluation limit; the paper reports how many runs reached it")
-    ap.add_argument("--sizes", type=int, nargs="+", default=None, help="override the exact-trajectory sizes")
+    ap.add_argument("--sizes", type=int, nargs="*", default=None, help="override the exact-trajectory sizes")
     ap.add_argument("--exact-28", action="store_true",
                     help="optimize the n=28 angles on the 28-qubit statevector instead of transferring n=24 angles")
     ap.add_argument("--out", type=str, default=None, help="output directory (default results/stability)")
@@ -250,7 +250,7 @@ def main() -> None:
     if args.figure_only:
         make_figure(json.loads((OUT_DIR / "amortization.json").read_text(encoding="utf-8")))
         return
-    sizes = tuple(args.sizes) if args.sizes else ((16,) if args.quick else (16, 20, 24))
+    sizes = tuple(args.sizes) if args.sizes is not None else ((16,) if args.quick else (16, 20, 24))
     ps = (2,) if args.quick else (2, 3)
     runs = []
     trajectories: dict[tuple[int, int], dict[str, Any]] = {}
@@ -337,6 +337,10 @@ def make_figure(data: dict[str, Any]) -> None:
     axes[1].axhline(1.0, color="k", lw=0.8)
     axes[1].axhline(2.0, color="k", lw=0.6, ls="--")
     axes[1].set_ylabel(r"speedup ($\times$)")
+    axes[1].set_yscale("log")
+    axes[1].set_ylim(0.5, 80)
+    axes[1].set_yticks([0.5, 1, 2, 5, 10, 20, 50], ["0.5", "1", "2", "5", "10", "20", "50"])
+    axes[1].minorticks_off()
     axes[1].set_xticks(x, labels)
     axes[1].set_xlabel(r"$n$ / $p$")
     for ax in axes:

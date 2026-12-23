@@ -5,7 +5,7 @@ import numpy as np
 D=Path(__file__).resolve().parents[1]/'results/upgrade_2026'
 rows=json.loads((D/'exact_term_shots.json').read_text())
 lines=['# Follow-up: exact QPD terms and official find_cuts','',
-'100 trials per plan, seeds 0--99; 4096 total fragment shots/trial; all QPD terms enumerated.',
+'100 trials per plan, independent random streams; 4096 total fragment shots/trial; all QPD terms enumerated.',
 'Allocation: one shot minimum per fragment experiment, remaining shots proportional to |coefficient|, largest-remainder rounding. This is not a variance-optimal allocation for products of fragment estimators.',
 'Two observable groups are included; exact fragment-shot budgets are checked.', '',
 '| Representation | Allocation | Observable | RMSE P0 | RMSE P1 | Ratio | Paired bootstrap 95% interval |',

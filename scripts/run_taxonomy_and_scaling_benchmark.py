@@ -40,7 +40,6 @@ from qiskit.transpiler.passes import (
 )
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel, depolarizing_error
-from qiskit_aer.primitives import SamplerV2
 from qiskit_addon_cutting import (
     cut_gates,
     generate_cutting_experiments,
@@ -63,6 +62,7 @@ if str(ROOT / "scripts") not in sys.path:
 from certicut.circuits.ingestion import _decompose_to_two_qubits, ingest_mqt_pair
 from certicut.graph.interaction import InteractionGraph, build_interaction_graph
 from certicut.optimization.k_partition import solve_scip_k_partition
+from certicut.qiskit_bridge.finite_shot_prediction import TABLE_SEED_ENTROPY, run_pubs_independent
 from run_e12_representation_placement_regret import (
     _enumerate_partitions_general,
     _near_balanced_capacities,
@@ -491,7 +491,7 @@ def run_wire_lo_find_cuts() -> dict[str, Any]:
     return out
 
 
-def _run_mc_trials(qc: QuantumCircuit, partition: tuple[int, ...], *, noise_model: NoiseModel | None = None, label_name: str = "") -> dict[str, Any]:
+def _run_mc_trials(qc: QuantumCircuit, partition: tuple[int, ...], *, stream_key: tuple[int, ...], noise_model: NoiseModel | None = None, label_name: str = "") -> dict[str, Any]:
     cuts = [
         i for i, inst in enumerate(qc.data)
         if len(inst.qubits) == 2 and len({partition[qc.find_bit(q).index] for q in inst.qubits}) == 2
@@ -509,8 +509,10 @@ def _run_mc_trials(qc: QuantumCircuit, partition: tuple[int, ...], *, noise_mode
 
     trial_counts = []
     ever_active: set[int] = set()
-    for seed in range(N_TRIALS):
-        rng = np.random.default_rng(10000 + seed)
+    point = np.random.SeedSequence(TABLE_SEED_ENTROPY, spawn_key=stream_key)
+    trial_streams = [trial.spawn(1 + len(exps)) for trial in point.spawn(N_TRIALS)]
+    for trial in range(N_TRIALS):
+        rng = np.random.default_rng(trial_streams[trial][0])
         cnts = rng.multinomial(N_MC, probs)
         trial_counts.append(cnts)
         ever_active.update(np.flatnonzero(cnts > 0).tolist())
@@ -524,17 +526,15 @@ def _run_mc_trials(qc: QuantumCircuit, partition: tuple[int, ...], *, noise_mode
             transpiled_map[(lbl, idx)] = cqc
 
     estimates = []
-    backend_opts = {"noise_model": noise_model} if noise_model is not None else {}
-    for seed in range(N_TRIALS):
-        cnts = trial_counts[seed]
+    for trial in range(N_TRIALS):
+        cnts = trial_counts[trial]
         active = np.flatnonzero(cnts > 0)
         sampled_coeffs = [(float(sgn_c[t] * gamma * cnts[t] / N_MC), WeightType.EXACT) for t in active]
-        sampler = SamplerV2(seed=seed, options={"backend_options": backend_opts}) if noise_model is not None else SamplerV2(seed=seed)
         results = {}
-        for lbl, grp in exps.items():
+        for f, (lbl, grp) in enumerate(exps.items()):
             m = len(grp) // n_terms
             pubs = [(transpiled_map[(lbl, int(t) * m + j)], None, int(cnts[t])) for t in active for j in range(m)]
-            results[lbl] = sampler.run(pubs).result()
+            results[lbl] = run_pubs_independent(pubs, trial_streams[trial][1 + f], noise_model=noise_model)
         est = [float(v) for v in reconstruct_expectation_values(results, sampled_coeffs, prob.subobservables)]
         estimates.append(est)
 
@@ -594,7 +594,7 @@ def run_generic_state_and_noise() -> dict[str, Any]:
             qc.cx(0, 1); qc.rz(np.pi / 16, 1); qc.cx(0, 1)
         qc.cx(1, 2); qc.rzz(np.pi / 16, 2, 3)
         for pi, part in enumerate(((0, 1, 1, 0), (0, 0, 1, 1))):
-            gen_intro[f"{rep}_P{pi}"] = _run_mc_trials(qc, part, label_name=f"gen_intro_{rep}_P{pi}")
+            gen_intro[f"{rep}_P{pi}"] = _run_mc_trials(qc, part, stream_key=(3, len(gen_intro)), label_name=f"gen_intro_{rep}_P{pi}")
 
     gen_intro_ratios = {
         "native_P1_over_P0": _paired_ci(gen_intro["native_P1"], gen_intro["native_P0"]),
@@ -613,8 +613,8 @@ def run_generic_state_and_noise() -> dict[str, Any]:
         qc.cp(np.pi / 8, b, c); qc.cx(a, b); qc.cp(-np.pi / 8, b, c); qc.cx(a, b); qc.cp(np.pi / 8, a, c)
         qc.rzz(np.pi / 16, 2, 3)
         for pname, part in [("P_A_star", (0, 0, 1, 1)), ("P_B_star", (0, 1, 1, 0))]:
-            gen_ccp_ideal[f"{rep}_{pname}"] = _run_mc_trials(qc, part, label_name=f"gen_ccp_ideal_{rep}_{pname}")
-            gen_ccp_noisy[f"{rep}_{pname}"] = _run_mc_trials(qc, part, noise_model=nm, label_name=f"gen_ccp_noisy_{rep}_{pname}")
+            gen_ccp_ideal[f"{rep}_{pname}"] = _run_mc_trials(qc, part, stream_key=(4, len(gen_ccp_ideal)), label_name=f"gen_ccp_ideal_{rep}_{pname}")
+            gen_ccp_noisy[f"{rep}_{pname}"] = _run_mc_trials(qc, part, stream_key=(5, len(gen_ccp_noisy)), noise_model=nm, label_name=f"gen_ccp_noisy_{rep}_{pname}")
 
     return {
         "exact_pooled_shot_native_P1_zzzz_rmse": exact_p1_zzzz,
@@ -771,6 +771,13 @@ def run_grover_symmetric_baseline_check() -> dict[str, Any]:
 
 
 def main() -> None:
+    if sys.argv[1:] == ["--finite-shot-only"]:
+        # Refresh only the finite-shot section; the timing records of the other sections stay untouched.
+        payload = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        payload["generic_state_and_noise"] = run_generic_state_and_noise()
+        OUT_PATH.write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
+        print("Wrote", OUT_PATH, flush=True)
+        return
     payload = {
         "three_regime_and_scip": run_three_regime_and_scip_runtime(),
         "wire_lo_find_cuts": run_wire_lo_find_cuts(),

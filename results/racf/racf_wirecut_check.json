@@ -1,0 +1,204 @@
+{
+  "rows": [
+    {
+      "name": "Cuccaro adder 2b (n=6)",
+      "n": 6,
+      "width": 3,
+      "compiled_gate_only_mip": 162480148.5385209,
+      "compiled_find_cuts_gate_only": {
+        "gamma": 162480148.5385213,
+        "minimum_reached": false,
+        "cuts": 9,
+        "wire_cuts": 0,
+        "gate_cuts": 9
+      },
+      "compiled_find_cuts_wire_lo": {
+        "gamma": 589824.0000000002,
+        "minimum_reached": true,
+        "cuts": 5,
+        "wire_cuts": 4,
+        "gate_cuts": 1
+      },
+      "racf_find_cuts_gate_only": {
+        "gamma": 28578257.981404014,
+        "minimum_reached": false,
+        "cuts": 9,
+        "wire_cuts": 0,
+        "gate_cuts": 9
+      },
+      "racf_find_cuts_wire_lo": {
+        "gamma": 166175.87521654402,
+        "minimum_reached": true,
+        "cuts": 5,
+        "wire_cuts": 1,
+        "gate_cuts": 4
+      },
+      "racf_realized": {
+        "source": "logical",
+        "racf_gate_only_gamma": 28578257.981403958,
+        "racf_gate_only_log_cost": 17.168156776243173,
+        "unitary_equivalent": true
+      }
+    },
+    {
+      "name": "Cuccaro adder 3b (n=8)",
+      "n": 8,
+      "width": 4,
+      "compiled_gate_only_mip": 1462321336.8466864,
+      "compiled_find_cuts_gate_only": {
+        "gamma": 1462321336.8466923,
+        "minimum_reached": false,
+        "cuts": 10,
+        "wire_cuts": 0,
+        "gate_cuts": 10
+      },
+      "compiled_find_cuts_wire_lo": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0
+      },
+      "racf_find_cuts_gate_only": {
+        "gamma": 3574472086.9870653,
+        "minimum_reached": false,
+        "cuts": 9,
+        "wire_cuts": 0,
+        "gate_cuts": 9
+      },
+      "racf_find_cuts_wire_lo": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0
+      },
+      "racf_realized": {
+        "source": "logical",
+        "racf_gate_only_gamma": 28578257.981403958,
+        "racf_gate_only_log_cost": 17.168156776243173,
+        "unitary_equivalent": true
+      }
+    },
+    {
+      "name": "Grover 1 iteration (n=4)",
+      "n": 4,
+      "width": 2,
+      "compiled_gate_only_mip": 2.076947490749715e+19,
+      "compiled_find_cuts_gate_only": {
+        "gamma": 2.0769474907497128e+19,
+        "minimum_reached": false,
+        "cuts": 22,
+        "wire_cuts": 0,
+        "gate_cuts": 22
+      },
+      "compiled_find_cuts_wire_lo": {
+        "gamma": 2.0769474907497128e+19,
+        "minimum_reached": false,
+        "cuts": 22,
+        "wire_cuts": 0,
+        "gate_cuts": 22
+      },
+      "racf_find_cuts_gate_only": {
+        "gamma": 1.649072249938218e+19,
+        "minimum_reached": false,
+        "cuts": 24,
+        "wire_cuts": 0,
+        "gate_cuts": 24
+      },
+      "racf_find_cuts_wire_lo": {
+        "gamma": 1.649072249938218e+19,
+        "minimum_reached": false,
+        "cuts": 24,
+        "wire_cuts": 0,
+        "gate_cuts": 24
+      },
+      "racf_realized": {
+        "source": "logical",
+        "racf_gate_only_gamma": 769234844.0048146,
+        "racf_gate_only_log_cost": 20.46090686967115,
+        "unitary_equivalent": true
+      }
+    },
+    {
+      "name": "Grover 1 iteration (n=5)",
+      "n": 5,
+      "width": 3,
+      "compiled_gate_only_mip": 2.5997753552835387e+37,
+      "compiled_find_cuts_gate_only": {
+        "gamma": 1.4780882941434782e+38,
+        "minimum_reached": false,
+        "cuts": 40,
+        "wire_cuts": 0,
+        "gate_cuts": 40
+      },
+      "compiled_find_cuts_wire_lo": {
+        "gamma": 1.4780882941434782e+38,
+        "minimum_reached": false,
+        "cuts": 40,
+        "wire_cuts": 0,
+        "gate_cuts": 40
+      },
+      "racf_find_cuts_gate_only": {
+        "gamma": 1.23051735929807e+20,
+        "minimum_reached": false,
+        "cuts": 30,
+        "wire_cuts": 0,
+        "gate_cuts": 30
+      },
+      "racf_find_cuts_wire_lo": {
+        "gamma": 1.23051735929807e+20,
+        "minimum_reached": false,
+        "cuts": 30,
+        "wire_cuts": 0,
+        "gate_cuts": 30
+      },
+      "racf_realized": {
+        "source": "compiled",
+        "racf_gate_only_gamma": 1.2305173592980749e+20,
+        "racf_gate_only_log_cost": 46.25913655814608,
+        "unitary_equivalent": true
+      }
+    },
+    {
+      "name": "Controlled Draper core (n=5)",
+      "n": 5,
+      "width": 3,
+      "compiled_gate_only_mip": 4048499.5128395543,
+      "compiled_find_cuts_gate_only": {
+        "gamma": 56263628.852404095,
+        "minimum_reached": false,
+        "cuts": 9,
+        "wire_cuts": 0,
+        "gate_cuts": 9
+      },
+      "compiled_find_cuts_wire_lo": {
+        "gamma": 137207.44728524066,
+        "minimum_reached": true,
+        "cuts": 6,
+        "wire_cuts": 1,
+        "gate_cuts": 5
+      },
+      "racf_find_cuts_gate_only": {
+        "gamma": 203594.7983882065,
+        "minimum_reached": true,
+        "cuts": 8,
+        "wire_cuts": 0,
+        "gate_cuts": 8
+      },
+      "racf_find_cuts_wire_lo": {
+        "gamma": 16452.52459540146,
+        "minimum_reached": true,
+        "cuts": 6,
+        "wire_cuts": 1,
+        "gate_cuts": 5
+      },
+      "racf_realized": {
+        "source": "logical",
+        "racf_gate_only_gamma": 203594.7983882062,
+        "racf_gate_only_log_cost": 12.223887015140622,
+        "unitary_equivalent": true
+      }
+    }
+  ]
+}

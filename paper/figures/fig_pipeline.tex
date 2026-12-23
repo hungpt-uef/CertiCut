@@ -18,7 +18,7 @@
   flow/.style={-{Stealth[length=2.2mm]},line width=.6pt,draw=ink},
   tag/.style={rounded corners=2pt,font=\sffamily\scriptsize,align=left,inner sep=3pt,text width=36mm},
 ]
-\node[box] (hl) {High-level circuit\\{\scriptsize (CCX, MCP, RZZ, \dots)}};
+\node[box] (hl) {High-level circuit\\{\scriptsize (CCX, CCP, RZZ, \dots)}};
 \node[box,right=8mm of hl] (low) {Lowering to a\\hardware gate set};
 \node[box,right=8mm of low] (cons) {Two-qubit block\\consolidation};
 \node[box,right=8mm of cons] (graph) {Weighted\\interaction graph};

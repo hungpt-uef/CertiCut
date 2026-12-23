@@ -13,6 +13,7 @@ from qiskit.transpiler.passes import Collect2qBlocks, ConsolidateBlocks
 
 from certicut.costs.multi_qubit import (
     MultiQubitGateSpec,
+    and_ancilla_realization,
     append_candidate_to_circuit,
     build_candidates_for_gate,
     extract_racf_structure,
@@ -22,6 +23,11 @@ from certicut.costs.qpd import qpd_cost
 from certicut.optimization.k_partition import solve_scip_k_partition
 from certicut.graph.interaction import build_interaction_graph
 from certicut.optimization.racf import brute_force_racf, solve_racf
+from certicut.qiskit_bridge.finite_shot_prediction import (
+    build_cut_plan_terms,
+    exact_fragment_expectations,
+    expectation_from_mu,
+)
 
 
 def _consolidate(qc: QuantumCircuit) -> QuantumCircuit:
@@ -217,8 +223,10 @@ def test_racf_ccp_pi4_selects_sw_and_is_wire_permutation_invariant() -> None:
     expected_gamma = (1.0 + 2.0 * abs(np.sin(pi / 16.0))) ** 6  # ~7.22126
 
     for qc in (qc_a, qc_b, qc_native):
-        res = solve_racf(qc, num_fragments=2, lower_capacities=(2, 2), upper_capacities=(2, 2), direct_cut_mode="schumann")
-        bf_obj, _, _ = brute_force_racf(qc, num_fragments=2, lower_capacities=(2, 2), upper_capacities=(2, 2), direct_cut_mode="schumann")
+        kwargs = dict(num_fragments=2, lower_capacities=(2, 2), upper_capacities=(2, 2),
+                      direct_cut_mode="none")
+        res = solve_racf(qc, **kwargs)
+        bf_obj, _, _ = brute_force_racf(qc, **kwargs)
         assert res.status == "optimal"
         assert res.objective_log_cost is not None
         assert isclose(res.objective_log_cost, bf_obj, rel_tol=1e-9, abs_tol=1e-9)
@@ -250,10 +258,10 @@ def test_racf_toffoli_switches_to_direct_zx_and_beats_all_fixed_reps() -> None:
         assert res.realized_circuit is not None
         assert Operator(res.realized_circuit).equiv(Operator(qc), atol=1e-8)
 
-    # 2. Ancilla-free Ufrecht mode: picks direct ZX cut -> Gamma = 20.25 (0 ancillas)
+    # 2. Ancilla-free mode: picks the parity cut -> Gamma = 16 (0 ancillas)
     res_u = solve_racf(qc_b, num_fragments=2, lower_capacities=(2, 2), upper_capacities=(2, 2), direct_cut_mode="ufrecht")
     assert res_u.status == "optimal"
-    assert isclose(res_u.gamma, 20.25, rel_tol=1e-9)
+    assert isclose(res_u.gamma, 16.0, rel_tol=1e-9)
     assert res_u.max_ancillas_per_cut == 0
 
     # 3. Pure 2q SW-only mode (0 ancillas, Qiskit 2q-QPD native): recovers Rep A Gamma = 197.99 even from Rep B!
@@ -319,10 +327,11 @@ def test_racf_modular_n12_resolves_opt3_counterexamples() -> None:
     qc_ccp_b = _consolidate(
         transpile(_modular_two_cluster_bridge(12, "ccp_pi4", (1, 2, 0)), optimization_level=3, seed_transpiler=0)
     )
-    res_ccp = solve_racf(qc_ccp_b, num_fragments=2, lower_capacities=(6, 6), upper_capacities=(6, 6), direct_cut_mode="schumann")
+    res_ccp = solve_racf(qc_ccp_b, num_fragments=2, lower_capacities=(6, 6), upper_capacities=(6, 6), direct_cut_mode="schumann",
+                         count_ancillas_in_capacity=True)
     assert res_ccp.status == "optimal"
     assert res_ccp.num_lifted_gates == 1
-    assert isclose(res_ccp.gamma, (1.0 + 2.0 * abs(np.sin(pi / 16.0))) ** 6, rel_tol=1e-5)
+    assert isclose(res_ccp.gamma, (1.0 + 3.0 * np.sin(pi / 8.0)) ** 2, rel_tol=1e-5)  # parity cut
 
     qc_tof_b = _consolidate(
         transpile(_modular_two_cluster_bridge(12, "toffoli", (1, 2, 0)), optimization_level=3, seed_transpiler=0)
@@ -386,3 +395,114 @@ def test_ancilla_counted_capacity_matches_brute_force(caps, gate) -> None:
     if upper == (2, 2):
         # Both fragments are full, so no ancilla-assisted direct cut fits.
         assert tight.max_ancillas_per_cut == 0
+
+
+# ---------------------------------------------------------------------------
+# AND-ancilla candidate for C^kP(alpha) with alpha != pi (arbitrary-angle direct cut)
+# ---------------------------------------------------------------------------
+
+def _and_gamma(alpha: float) -> float:
+    return (1.0 + 2.0 * abs(np.sin(alpha / 2.0))) ** 2
+
+
+@pytest.mark.parametrize("alpha", [pi / 4.0, -pi / 3.0])
+@pytest.mark.parametrize("side_a,side_b", [((0, 1), (2,)), ((1,), (2, 0)), ((0, 1, 2), (3,)), ((0, 3), (1, 2))])
+def test_and_ancilla_realization_is_the_controlled_phase(alpha, side_a, side_b) -> None:
+    n = len(side_a) + len(side_b)
+    qc, ancillas = and_ancilla_realization(alpha, n, side_a, side_b)
+    assert len(ancillas) == sum(len(side) >= 2 for side in (side_a, side_b))
+    target = QuantumCircuit(n + len(ancillas))
+    target.mcp(alpha, list(range(n - 1)), n - 1)
+    # Ancillas start in |0> and must return to |0>: compare on that input subspace only.
+    keep = 2**n
+    assert np.allclose(Operator(qc).data[:, :keep], Operator(target).data[:, :keep], atol=1e-9)
+    crossing = [inst for inst in qc.data if inst.operation.name == "cp"]
+    assert len(crossing) == 1
+
+
+def test_and_candidate_only_for_non_pi_phases_in_the_ancilla_mode() -> None:
+    def kinds(kind: str, alpha: float, mode: str) -> list[str]:
+        arity = 3 if kind in ("ccp", "ccz") else 4
+        cands = build_candidates_for_gate(kind, tuple(range(arity)), alpha, direct_cut_mode=mode)
+        return [c.kind for c in cands]
+
+    for kind in ("ccp", "c3p"):
+        assert kinds(kind, pi / 4.0, "schumann").count("and_ancilla") == 1
+        assert "and_ancilla" not in kinds(kind, pi / 4.0, "none")
+        assert "and_ancilla" not in kinds(kind, pi / 4.0, "ufrecht")
+    for kind in ("ccz", "c3z"):
+        assert "and_ancilla" not in kinds(kind, pi, "schumann")
+    (cand,) = [c for c in build_candidates_for_gate("ccp", (0, 1, 2), pi / 4.0) if c.kind == "and_ancilla"]
+    assert isclose(exp(cand.direct_bridge_log_cost), _and_gamma(pi / 4.0), rel_tol=1e-12)
+    assert cand.ancillas_required == 1
+
+
+@pytest.mark.parametrize("counted", [False, True])
+def test_ccp_pi4_with_one_ancilla(counted) -> None:
+    qc = QuantumCircuit(4)
+    qc.mcp(pi / 4.0, [0, 1], 2)
+    qc.rzz(pi / 16.0, 2, 3)
+    kwargs = dict(num_fragments=2, lower_capacities=(2, 2), upper_capacities=(2, 2),
+                  direct_cut_mode="schumann", count_ancillas_in_capacity=counted)
+    res = solve_racf(qc, **kwargs)
+    bf_obj, _, _ = brute_force_racf(qc, **kwargs)
+    assert isclose(res.objective_log_cost, bf_obj, abs_tol=1e-6)
+    if counted:
+        # Both fragments are full, so the ancilla does not fit: the ancilla-free parity cut remains.
+        assert res.gamma == pytest.approx((1.0 + 3.0 * np.sin(pi / 8.0)) ** 2, abs=1e-6)
+        assert res.max_ancillas_per_cut == 0
+    else:
+        assert res.gamma == pytest.approx(_and_gamma(pi / 4.0), rel=1e-9)
+        assert res.selections[0].candidate_kind == "and_ancilla"
+        assert res.max_ancillas_per_cut == 1
+        assert res.num_direct_cuts == 1
+
+
+@pytest.mark.parametrize("upper,usable", [((3, 3), True), ((3, 2), False)])
+def test_two_sided_and_needs_a_free_slot_in_both_fragments(upper, usable) -> None:
+    """A 2+2 split of C^3P needs one ancilla per fragment; 3+1 is excluded by the capacities."""
+    qc = QuantumCircuit(4)
+    qc.mcp(pi / 4.0, [0, 1, 2], 3)
+    kwargs = dict(num_fragments=2, lower_capacities=(2, 2), upper_capacities=upper,
+                  direct_cut_mode="schumann", count_ancillas_in_capacity=True)
+    res = solve_racf(qc, **kwargs)
+    bf_obj, _, _ = brute_force_racf(qc, **kwargs)
+    assert isclose(res.objective_log_cost, bf_obj, abs_tol=1e-6)
+    if usable:
+        assert res.gamma == pytest.approx(_and_gamma(pi / 4.0), rel=1e-9)
+        assert res.max_ancillas_per_cut == 2
+    else:
+        assert res.max_ancillas_per_cut == 0
+        assert res.gamma > _and_gamma(pi / 4.0) + 1.0
+
+
+def test_and_candidate_is_not_used_across_three_fragments() -> None:
+    qc = QuantumCircuit(3)
+    qc.mcp(pi / 4.0, [0, 1], 2)
+    kwargs = dict(num_fragments=3, lower_capacities=(1, 1, 1), upper_capacities=(1, 1, 1),
+                  direct_cut_mode="schumann")
+    res = solve_racf(qc, **kwargs)
+    bf_obj, _, _ = brute_force_racf(qc, **kwargs)
+    assert isclose(res.objective_log_cost, bf_obj, abs_tol=1e-6)
+    assert res.selections[0].candidate_kind == "2q_lowering"
+    assert res.gamma > _and_gamma(pi / 4.0) + 1.0
+
+
+def test_and_candidate_is_executable_with_qpd_gate_cutting() -> None:
+    """Cutting the single CP of the realization reproduces the uncut value with Gamma = (1+2 sin(a/2))^2."""
+    alpha = pi / 4.0
+    qc = QuantumCircuit(3)
+    qc.h([0, 1, 2])
+    gate, ancillas = and_ancilla_realization(alpha, 3, (0, 1), (2,))
+    full = QuantumCircuit(gate.num_qubits)
+    full.compose(qc, qubits=[0, 1, 2], inplace=True)
+    full.compose(gate, inplace=True)
+    full.ry(0.4, 2)
+    # The local MCX gates are lowered; the single crossing gate stays a CP.
+    full = transpile(full, basis_gates=["cp", "cx", "h", "ry", "rz", "sx", "x", "p", "u"], optimization_level=0)
+    partition = [0, 0, 1] + [0] * len(ancillas)
+    for observable in ("IXIX", "IIXI", "IZXX"):
+        terms = build_cut_plan_terms(full, partition, observable)
+        mu = exact_fragment_expectations(terms)
+        assert expectation_from_mu(terms.coefficients, mu) == pytest.approx(terms.reference, abs=1e-9)
+        assert terms.Gamma == pytest.approx(_and_gamma(alpha), rel=1e-9)

@@ -11,6 +11,8 @@ Validation: every certified step was checked against a fresh MIP optimum.
 | 20 | 3 | exact COBYLA | 1000 | 993 (99%) | 7 | 55.10× | 979 (98%) | 18.25× | 0 |
 | 24 | 2 | exact COBYLA | 83 | 57 (69%) | 26 | 1.46× | 32 (39%) | 0.80× | 0 |
 | 24 | 3 | exact COBYLA | 224 | 147 (66%) | 77 | 1.41× | 96 (43%) | 0.81× | 0 |
+| 28 | 2 | exact COBYLA | 293 | 207 (71%) | 86 | 1.62× | 170 (58%) | 1.05× | 0 |
+| 28 | 3 | exact COBYLA | 209 | 135 (65%) | 74 | 1.41× | 135 (65%) | 1.43× | 0 |
 
-Median speedup (scale-invariant certificate): 4.25×; range 1.41×–55.10×.
+Median speedup (scale-invariant certificate): 1.84×; range 1.41×–55.10×.
 Decision rule from the revision plan: if the benefit is below 2×, Proposition 1 is presented as an auxiliary tool and removed from the abstract.

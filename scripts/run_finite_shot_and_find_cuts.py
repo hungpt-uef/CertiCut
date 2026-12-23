@@ -1,12 +1,14 @@
 """Standard unbiased QPD Monte Carlo finite-shot validation (NO 1-shot-per-subcircuit floor).
 
 Evaluates matched total fragment shot budget (N_MC = 1,365 QPD draws x 3 fragment circuits/draw
-= 4,095 total fragment shots per trial, 100 trials with seeds 0..99) on:
+= 4,095 total fragment shots per trial, 100 trials) on:
 1. The introductory four-qubit witness (native vs expanded, P0 vs P1) — direct control against
    the full-term 4,096-shot experiment in exact_term_shots.json to isolate the shot-floor effect.
 2. The executable four-qubit Sleator-Weinfurter multi-qubit witness CCP(pi/4)_{0,1,2} * RZZ(pi/16)_{2,3}
    (Rep A vs Rep B, P_A* vs P_B*) — verifying real finite-shot RMSE penalties in both transfer
    directions on a witness that survives two-qubit consolidation, commutation passes, and opt-level 3.
+
+Every case, trial, and fragment job has its own random stream (NumPy seed-sequence spawning).
 
 Output: results/audits/monte_carlo_shots.json
 """
@@ -26,7 +28,6 @@ if str(ROOT) not in sys.path:
 
 from qiskit import QuantumCircuit, transpile
 from qiskit.quantum_info import PauliList, Statevector
-from qiskit_aer.primitives import SamplerV2
 from qiskit_addon_cutting import (
     cut_gates,
     generate_cutting_experiments,
@@ -35,13 +36,15 @@ from qiskit_addon_cutting import (
 )
 from qiskit_addon_cutting.qpd import WeightType
 
+from certicut.qiskit_bridge.finite_shot_prediction import TABLE_SEED_ENTROPY, run_pubs_independent
+
 OUT_PATH = ROOT / "results" / "audits" / "monte_carlo_shots.json"
 N_MC = 1365
 N_TRIALS = 100
 OBS = PauliList(["ZZZZ", "XIII"])
 
 
-def run_mc_case(qc: QuantumCircuit, partition: tuple[int, ...], label_name: str) -> dict:
+def run_mc_case(qc: QuantumCircuit, partition: tuple[int, ...], label_name: str, stream_key: tuple[int, ...]) -> dict:
     t0 = time.perf_counter()
     cuts = [
         i for i, inst in enumerate(qc.data)
@@ -63,8 +66,10 @@ def run_mc_case(qc: QuantumCircuit, partition: tuple[int, ...], label_name: str)
     # Pre-draw multinomial QPD term counts for all 100 trials so we only transpile sampled circuits
     trial_counts = []
     ever_active: set[int] = set()
-    for seed in range(N_TRIALS):
-        rng = np.random.default_rng(10000 + seed)
+    point = np.random.SeedSequence(TABLE_SEED_ENTROPY, spawn_key=stream_key)
+    trial_streams = [trial.spawn(1 + len(experiments)) for trial in point.spawn(N_TRIALS)]
+    for trial in range(N_TRIALS):
+        rng = np.random.default_rng(trial_streams[trial][0])
         cnts = rng.multinomial(N_MC, probs)
         trial_counts.append(cnts)
         ever_active.update(np.flatnonzero(cnts > 0).tolist())
@@ -81,21 +86,20 @@ def run_mc_case(qc: QuantumCircuit, partition: tuple[int, ...], label_name: str)
 
     estimates = []
     mean_active_terms = []
-    for seed in range(N_TRIALS):
-        cnts = trial_counts[seed]
+    for trial in range(N_TRIALS):
+        cnts = trial_counts[trial]
         active = np.flatnonzero(cnts > 0)
         mean_active_terms.append(len(active))
         sampled_coeffs = [(float(sgn_c[t] * gamma * cnts[t] / N_MC), WeightType.EXACT) for t in active]
-        sampler = SamplerV2(seed=seed)
         results = {}
-        for label, group in experiments.items():
+        for f, (label, group) in enumerate(experiments.items()):
             m = len(group) // n_terms
             pubs = [
                 (transpiled_map[(label, int(t) * m + j)], None, int(cnts[t]))
                 for t in active
                 for j in range(m)
             ]
-            results[label] = sampler.run(pubs).result()
+            results[label] = run_pubs_independent(pubs, trial_streams[trial][1 + f])
         est = [float(v) for v in reconstruct_expectation_values(results, sampled_coeffs, problem.subobservables)]
         estimates.append(est)
 
@@ -112,6 +116,7 @@ def run_mc_case(qc: QuantumCircuit, partition: tuple[int, ...], label_name: str)
     )
     return {
         "label": label_name,
+        "stream_key": list(stream_key),
         "partition": list(partition),
         "n_terms": n_terms,
         "mean_active_terms_per_trial": float(np.mean(mean_active_terms)),
@@ -160,7 +165,7 @@ def main() -> None:
             qc.cx(0, 1); qc.rz(np.pi / 16, 1); qc.cx(0, 1)
         qc.cx(1, 2); qc.rzz(np.pi / 16, 2, 3)
         for pi, part in enumerate(((0, 1, 1, 0), (0, 0, 1, 1))):
-            intro_records[f"{rep}_P{pi}"] = run_mc_case(qc, part, f"intro_{rep}_P{pi}")
+            intro_records[f"{rep}_P{pi}"] = run_mc_case(qc, part, f"intro_{rep}_P{pi}", (1, len(intro_records)))
 
     intro_ratios = {
         "native_P0_over_P1": paired_bootstrap_ratios(intro_records["native_P0"], intro_records["native_P1"]),
@@ -180,7 +185,7 @@ def main() -> None:
         qc.cp(np.pi / 8, a, c)
         qc.rzz(np.pi / 16, 2, 3)
         for pname, part in [("P_A_star", (0, 0, 1, 1)), ("P_B_star", (0, 1, 1, 0))]:
-            ccp_records[f"{rep}_{pname}"] = run_mc_case(qc, part, f"ccp_{rep}_{pname}")
+            ccp_records[f"{rep}_{pname}"] = run_mc_case(qc, part, f"ccp_{rep}_{pname}", (2, len(ccp_records)))
 
     ccp_ratios = {
         "rep_A_transfer_PB_over_PA": paired_bootstrap_ratios(ccp_records["rep_A_P_B_star"], ccp_records["rep_A_P_A_star"]),
@@ -188,7 +193,7 @@ def main() -> None:
     }
 
     payload = {
-        "protocol": "Standard unbiased QPD Monte Carlo importance sampling (multinomial draws proportional to |a_t|/gamma, zero shots on unsampled terms, exact Qiskit reconstruct_expectation_values on sampled subset); 100 trials seeds 0..99; N_MC=1365 (4095 total fragment shots/trial); bootstrap 10000 resamples seed 2026.",
+        "protocol": "Standard unbiased QPD Monte Carlo importance sampling (multinomial draws proportional to |a_t|/gamma, zero shots on unsampled terms, exact Qiskit reconstruct_expectation_values on sampled subset); 100 trials; independent SeedSequence stream per case, trial, and fragment job (entropy 20261222); N_MC=1365 (4095 total fragment shots/trial); bootstrap 10000 resamples seed 2026.",
         "intro_4q": {"records": intro_records, "ratios": intro_ratios},
         "ccp_pi4_4q": {"records": ccp_records, "ratios": ccp_ratios},
     }

@@ -8,7 +8,11 @@ Jointly optimizes:
    - a 2-qubit lowering orientation (6 full-S_3 SW orientations for 3q, S_4-symmetric
      recursive SW family for 4q, or consolidated Qiskit lowering for arity >= 5), or
    - a direct ZX-calculus multi-controlled cut prior to lowering (Schumann et al. 2025
-     with gamma = 3 per bridge cut / 1 clean ancilla, or Ufrecht et al. 2023 ancilla-free).
+     with gamma = 3 per bridge cut / 1 clean ancilla, or Ufrecht et al. 2023 ancilla-free), or
+   - for CCP/C^3P with another angle, in the one-ancilla mode, an AND-ancilla rewrite that cuts
+     a single CP(alpha) (at most one clean ancilla per fragment, gate spanning two fragments), or
+   - in both direct modes, the ancilla-free parity cut of a multi-controlled phase spanning two
+     fragments, whose cost depends on how many of the gate's qubits each side holds.
 """
 
 from __future__ import annotations
@@ -94,6 +98,18 @@ class RACFResult:
         return data
 
 
+def _and_host_fragments(qubits: Sequence[int], partition: Sequence[int]) -> set[int]:
+    """Fragments that hold two or more qubits of the gate, hence need an AND ancilla."""
+    labels = [partition[q] for q in qubits]
+    return {k for k in set(labels) if labels.count(k) >= 2}
+
+
+def _gate_counts(qubits: Sequence[int], partition: Sequence[int]) -> list[int]:
+    """Number of the gate's qubits in each fragment it touches."""
+    labels = [partition[q] for q in qubits]
+    return [labels.count(k) for k in sorted(set(labels))]
+
+
 def _safe_gamma(objective_log_cost: float) -> float | None:
     return None if objective_log_cost > log(sys.float_info.max) else exp(objective_log_cost)
 
@@ -160,10 +176,14 @@ def evaluate_racf_solution(
             mq_2q_cost += gate_cost
             ancillas = 0
         else:
-            bridges = max(0, spanned - 1)
-            gate_cost = bridges * cand.direct_bridge_log_cost
+            cost = cand.direct_log_cost(_gate_counts(spec.qubits, partition))
+            if cost is None:
+                raise ValueError(f"the {cand.kind} candidate only spans two fragments")
+            gate_cost = cost
             mq_direct_cost += gate_cost
-            ancillas = cand.ancillas_required if bridges > 0 else 0
+            ancillas = cand.ancillas_required if spanned > 1 else 0
+            if cand.kind == "and_ancilla":
+                ancillas = len(_and_host_fragments(spec.qubits, partition)) if spanned > 1 else 0
 
         selections.append(
             RACFSelection(
@@ -221,7 +241,8 @@ def solve_racf_from_structure(
     them in one of the fragments the gate spans, and that fragment must have ``A`` free slots:
     ``load_k + A <= upper_k``.  Ancillas are assumed to be reset and reused between gates, so the
     constraint is per gate rather than cumulative.  This makes ancilla-assisted plans comparable
-    with ancilla-free baselines at the same maximum fragment width.
+    with ancilla-free baselines at the same maximum fragment width.  The AND-ancilla candidate
+    needs one free slot in every fragment that holds two or more qubits of the gate.
     """
     n = structure.num_qubits
     lower, upper = _capacities(n, num_fragments, lower_capacities, upper_capacities)
@@ -331,7 +352,7 @@ def solve_racf_from_structure(
         model.addCons(quicksum(x_cand[g_idx, d_idx] for d_idx in range(len(spec.candidates))) == 1)
 
         direct_d_indices = [
-            d_idx for d_idx, c in enumerate(spec.candidates) if c.kind == "direct_zx"
+            d_idx for d_idx, c in enumerate(spec.candidates) if c.kind != "2q_lowering"
         ]
         two_q_d_indices = [
             d_idx for d_idx, c in enumerate(spec.candidates) if c.kind == "2q_lowering"
@@ -377,11 +398,49 @@ def solve_racf_from_structure(
             max_bridges = min(num_fragments, len(spec.qubits)) - 1
             for d_idx in direct_d_indices:
                 cand = spec.candidates[d_idx]
+                if cand.kind == "direct_parity":
+                    # w[k, j] = 1 iff fragment k holds exactly j of the gate's qubits
+                    arity = len(spec.qubits)
+                    w = {
+                        (k, j): model.addVar(vtype="B", name=f"w_{g_idx}_{k}_{j}")
+                        for k in range(num_fragments)
+                        for j in range(arity + 1)
+                    }
+                    for k in range(num_fragments):
+                        model.addCons(quicksum(w[k, j] for j in range(arity + 1)) == 1)
+                        model.addCons(
+                            quicksum(j * w[k, j] for j in range(1, arity + 1))
+                            == quicksum(a[q, k] for q in spec.qubits)
+                        )
+                    if max_bridges > 1:  # the parity cut joins two fragments only
+                        model.addCons(s_expr <= 1 + (max_bridges - 1) * (1 - x_cand[g_idx, d_idx]))
+                    # With two fragments, sizes j and arity - j cost the same, so each side pays half.
+                    split_cost = quicksum(
+                        0.5 * cand.split_log_costs[j - 1] * w[k, j]
+                        for k in range(num_fragments)
+                        for j in range(1, arity)
+                    )
+                    big_m = num_fragments * max(cand.split_log_costs)
+                    v_var = model.addVar(vtype="C", lb=0.0, name=f"v_{g_idx}_{d_idx}")
+                    model.addCons(v_var >= split_cost - big_m * (1 - x_cand[g_idx, d_idx]))
+                    obj_terms.append(v_var)
+                    continue
                 v_var = model.addVar(vtype="C", lb=0.0, ub=float(max_bridges), name=f"v_{g_idx}_{d_idx}")
                 model.addCons(v_var >= s_expr - max_bridges * (1 - x_cand[g_idx, d_idx]))
                 obj_terms.append(cand.direct_bridge_log_cost * v_var)
                 anc = int(cand.ancillas_required)
-                if count_ancillas_in_capacity and anc > 0 and max_bridges > 0:
+                if cand.kind == "and_ancilla":
+                    if max_bridges > 1:  # one cut CP can only join two fragments
+                        model.addCons(s_expr <= 1 + (max_bridges - 1) * (1 - x_cand[g_idx, d_idx]))
+                    if count_ancillas_in_capacity:
+                        for k in range(num_fragments):
+                            h = model.addVar(vtype="B", name=f"hand_{g_idx}_{d_idx}_{k}")
+                            for pos, q in enumerate(spec.qubits):
+                                for q2 in spec.qubits[pos + 1 :]:
+                                    # h = 1 if selected, cut, and fragment k holds both q and q2
+                                    model.addCons(h >= x_cand[g_idx, d_idx] + s_expr + a[q, k] + a[q2, k] - 3)
+                            model.addCons(quicksum(a[q, k] for q in range(n)) + anc * h <= upper[k])
+                elif count_ancillas_in_capacity and anc > 0 and max_bridges > 0:
                     # c = 1 iff candidate d is selected AND the gate spans >= 2 fragments
                     c_var = model.addVar(vtype="B", name=f"c_{g_idx}_{d_idx}")
                     model.addCons(c_var >= x_cand[g_idx, d_idx] + s_expr * (1.0 / max_bridges) - 1)
@@ -465,7 +524,7 @@ def solve_racf_from_structure(
     realized = build_realized_circuit(structure, selected_indices) if build_realized else None
     post_cons = _post_consolidation_cost(realized, partition) if realized is not None else None
     num_direct_cuts = sum(
-        1 for sel in selections if sel.candidate_kind == "direct_zx" and sel.spanned_fragments > 1
+        1 for sel in selections if sel.candidate_kind != "2q_lowering" and sel.spanned_fragments > 1
     )
     max_ancillas = max((sel.ancillas_used for sel in selections), default=0)
 
@@ -616,14 +675,20 @@ def brute_force_racf(
                     c_cost = sum(w for (u, v), w in cand.edge_log_weights if part[u] != part[v])
                 else:
                     anc = int(cand.ancillas_required)
-                    if (
+                    c_cost = cand.direct_log_cost(_gate_counts(spec.qubits, part))
+                    if c_cost is None:
+                        continue
+                    if cand.kind == "and_ancilla":
+                        hosts = _and_host_fragments(spec.qubits, part) if spanned > 1 else set()
+                        if count_ancillas_in_capacity and any(loads[k] + anc > upper[k] for k in hosts):
+                            continue
+                    elif (
                         count_ancillas_in_capacity
                         and spanned > 1
                         and anc > 0
                         and not any(loads[k] + anc <= upper[k] for k in spanned_set)
                     ):
                         continue
-                    c_cost = max(0, spanned - 1) * cand.direct_bridge_log_cost
                 if c_cost < best_g_cost:
                     best_g_cost = c_cost
                     best_d_idx = d_idx

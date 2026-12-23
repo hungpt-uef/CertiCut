@@ -1,19 +1,19 @@
 # Follow-up: exact QPD terms and official find_cuts
 
-100 trials per plan, seeds 0--99; 4096 total fragment shots/trial; all QPD terms enumerated.
+100 trials per plan, independent random streams; 4096 total fragment shots/trial; all QPD terms enumerated.
 Allocation: one shot minimum per fragment experiment, remaining shots proportional to |coefficient|, largest-remainder rounding. This is not a variance-optimal allocation for products of fragment estimators.
 Two observable groups are included; exact fragment-shot budgets are checked.
 
 | Representation | Allocation | Observable | RMSE P0 | RMSE P1 | Ratio | Paired bootstrap 95% interval |
 |---|---|---|---:|---:|---:|---|
-| native | uniform | ZZZZ | 0.105797 | 0.018519 | 5.713 | [4.686, 6.876] |
-| native | uniform | XIII | 0.026569 | 0.048832 | 0.544 | [0.461, 0.646] |
-| native | coefficient | ZZZZ | 0.031318 | 0.018519 | 1.691 | [1.393, 2.069] |
-| native | coefficient | XIII | 0.027706 | 0.048832 | 0.567 | [0.467, 0.688] |
-| expanded | uniform | ZZZZ | 0.381948 | 0.018519 | 20.624 | [16.843, 25.009] |
-| expanded | uniform | XIII | 0.364317 | 0.048832 | 7.461 | [6.139, 9.099] |
-| expanded | coefficient | ZZZZ | 0.209922 | 0.018519 | 11.335 | [9.223, 13.966] |
-| expanded | coefficient | XIII | 0.261237 | 0.048832 | 5.350 | [4.325, 6.572] |
+| native | uniform | ZZZZ | 0.096532 | 0.016885 | 5.717 | [4.814, 6.786] |
+| native | uniform | XIII | 0.039251 | 0.054179 | 0.724 | [0.602, 0.864] |
+| native | coefficient | ZZZZ | 0.028381 | 0.016885 | 1.681 | [1.386, 2.028] |
+| native | coefficient | XIII | 0.030030 | 0.054179 | 0.554 | [0.466, 0.658] |
+| expanded | uniform | ZZZZ | 0.362481 | 0.019552 | 18.539 | [15.245, 22.678] |
+| expanded | uniform | XIII | 0.341494 | 0.056117 | 6.085 | [5.195, 7.157] |
+| expanded | coefficient | ZZZZ | 0.230349 | 0.019552 | 11.781 | [9.848, 14.190] |
+| expanded | coefficient | XIII | 0.224838 | 0.056117 | 4.007 | [3.301, 4.817] |
 
 ## Official find_cuts
 Gate cuts only, width <=7, seed 0, max_backjumps=10000, max_gamma=infinity.

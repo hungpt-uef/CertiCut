@@ -336,7 +336,11 @@ def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> No
         for rk in ratio_keys:
             for obs in ("ZZZZ", "XIII"):
                 stat = gn[sec_key]["ratios"][rk][obs]
-                assert stat["ratio"] > 1.0
+                if (sec_key, rk, obs) == ("generic_intro_4q", "native_P1_over_P0", "ZZZZ"):
+                    # The one row below 1: the exact pooled-variance prediction is also below 1 (about 0.83).
+                    assert stat["ci95"][1] < 1.0
+                else:
+                    assert stat["ci95"][0] > 1.0
                 assert f"{stat['ratio']:.3f}" in tex
 
     # 4. Scalable modular two-cluster circuits n in {12, 16, 20, 24}
@@ -371,7 +375,7 @@ def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
     cited = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     assert cited == bib_keys
-    assert len(bib_keys) == 50
+    assert len(bib_keys) == 51
     for req_cite in ("sleator1995", "barenco1995", "quartz2022", "qweaver2026", "liu2026sace",
                      "brandhofer2024", "ufrecht2023", "schumann2025zx", "frohler2026", "tamura2026"):
         assert req_cite in cited, f"Missing required citation: {req_cite}"

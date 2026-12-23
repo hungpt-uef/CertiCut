@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from qiskit import QuantumCircuit, transpile
 from qiskit.quantum_info import PauliList, Statevector
-from qiskit_aer.primitives import SamplerV2
 from qiskit_addon_cutting import cut_gates, partition_problem, generate_cutting_experiments, reconstruct_expectation_values
 from spike_block_regrouping import consolidate, ingest_mqt_pair
+from certicut.qiskit_bridge.finite_shot_prediction import TABLE_SEED_ENTROPY, run_pubs_independent
 D = ROOT/'results/upgrade_2026'
 
 
@@ -31,8 +31,8 @@ def allocate(weights, budget):
 
 def shots():
     out = D/'exact_term_shots.json'
-    records = json.loads(out.read_text()) if out.exists() else []
-    for representation in ('native','expanded'):
+    records = []
+    for ri, representation in enumerate(('native','expanded')):
         circuit = QuantumCircuit(4)
         circuit.h(range(4)); circuit.ry(.37,0); circuit.ry(.61,2)
         if representation == 'native': circuit.rzz(np.pi/16,0,1)
@@ -52,18 +52,18 @@ def shots():
                 weights.extend(np.repeat([abs(c[0]) for c in coeffs],len(group)//len(coeffs)))
             reference=[float(Statevector.from_instruction(circuit).expectation_value(o).real) for o in obs]
             for policy in ('uniform','coefficient'):
-                if any(r['representation']==representation and r['plan']==pi and r['policy']==policy for r in records): continue
                 counts=allocate(np.ones(len(weights)) if policy=='uniform' else weights,4096)
                 values=[]
-                for seed in range(100):
-                    sampler=SamplerV2(seed=seed)
+                # One stream per (representation, plan): the two policies coincide on P1.
+                point=np.random.SeedSequence(TABLE_SEED_ENTROPY,spawn_key=(6,ri,pi))
+                for trial in point.spawn(100):
                     results={}; offset=0
-                    for label,group in groups.items():
-                        results[label]=sampler.run([(qc,None,int(n)) for qc,n in zip(group,counts[offset:offset+len(group)])]).result()
+                    for (label,group),stream in zip(groups.items(),trial.spawn(len(groups))):
+                        results[label]=run_pubs_independent([(qc,None,int(n)) for qc,n in zip(group,counts[offset:offset+len(group)])],stream)
                         offset+=len(group)
                     values.append([float(v) for v in reconstruct_expectation_values(results,coeffs,problem.subobservables)])
                 errors=np.asarray(values)-reference
-                r={'representation':representation,'plan':pi,'policy':policy,'qpd_sampling':'exact_all_terms','term_count':len(coeffs),'fragment_experiments':len(weights),'budget':4096,'seeds':list(range(100)),'shots':counts.tolist(),'coefficients':[float(c[0]) for c in coeffs],'reference':reference,'estimates':values,'rmse':np.sqrt(np.mean(errors**2,axis=0)).tolist(),'bias':np.mean(errors,axis=0).tolist()}
+                r={'representation':representation,'plan':pi,'policy':policy,'qpd_sampling':'exact_all_terms','term_count':len(coeffs),'fragment_experiments':len(weights),'budget':4096,'trials':100,'seed_entropy':TABLE_SEED_ENTROPY,'spawn_key':[6,ri,pi],'shots':counts.tolist(),'coefficients':[float(c[0]) for c in coeffs],'reference':reference,'estimates':values,'rmse':np.sqrt(np.mean(errors**2,axis=0)).tolist(),'bias':np.mean(errors,axis=0).tolist()}
                 records.append(r);out.write_text(json.dumps(records,indent=2))
                 print(representation,pi,policy,r['rmse'],flush=True)
 
