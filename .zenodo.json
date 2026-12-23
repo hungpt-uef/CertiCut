@@ -1,6 +1,6 @@
 {
   "title": "CertiCut: Representation-Aware Circuit Cutting (Software and Reproducibility Archive)",
-  "description": "Open-source software, data, and manuscript sources accompanying 'Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It'. Includes exact capacitated partition MIPs, set-level regret and scale-invariant stability certificates, two-qubit block consolidation checks, representation-aware cut finding (RACF) with Sleator-Weinfurter and ZX-calculus candidates, a four-hardware-gate-set benchmark, finite-shot QPD simulations with predicted-versus-observed RMSE, a QAOA amortization experiment, the automated pytest suite, and scripts/reproduce_all.py, which regenerates every table and figure from a clean clone.",
+  "description": "Open-source software, data, and manuscript sources accompanying 'Representation-Aware Circuit Cutting: Limits of Local Normalization and Cheaper Cuts for Multi-Controlled Gates'. Includes exact capacitated partition MIPs, set-level regret and scale-invariant stability certificates, two-qubit block consolidation checks, representation-aware cut finding (RACF) with Sleator-Weinfurter and ZX-calculus candidates, a four-hardware-gate-set benchmark, finite-shot QPD simulations with predicted-versus-observed RMSE, a QAOA amortization experiment, the automated pytest suite, and scripts/reproduce_all.py, which regenerates every table and figure from a clean clone.",
   "upload_type": "software",
   "version": "4.0.0",
   "license": "MIT",

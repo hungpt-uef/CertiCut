@@ -14,7 +14,7 @@ identifiers:
 license: MIT
 preferred-citation:
   type: generic
-  title: "Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It"
+  title: "Representation-Aware Circuit Cutting: Limits of Local Normalization and Cheaper Cuts for Multi-Controlled Gates"
   authors:
     - family-names: "Phung"
       given-names: "Trong Hung"

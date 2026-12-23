@@ -196,7 +196,7 @@ def main() -> None:
     manifest = {
         "manifest_schema": "certicut-release-v4",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "manuscript_title": "Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It",
+        "manuscript_title": "Representation-Aware Circuit Cutting: Limits of Local Normalization and Cheaper Cuts for Multi-Controlled Gates",
         "source_git_commit": git_head(),
         "source_tree_clean": not bool(git_status_porcelain()),
         "source_tree_changes": git_status_porcelain(),

@@ -1,6 +1,6 @@
 # CertiCut
 
-Code, benchmark data, and manuscript sources for **Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It** (Trong Hung Phung).
+Code, benchmark data, and manuscript sources for **Representation-Aware Circuit Cutting: Limits of Local Normalization and Cheaper Cuts for Multi-Controlled Gates** (Trong Hung Phung).
 
 ## Overview
 

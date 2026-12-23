@@ -2,7 +2,7 @@
 
 This release accompanies the manuscript
 
-> **Representation-Aware Circuit Cutting: When Compiler Normalization Fails and How to Fix It**
+> **Representation-Aware Circuit Cutting: Limits of Local Normalization and Cheaper Cuts for Multi-Controlled Gates**
 > Trong Hung Phung (2026)
 
 Concept DOI (resolves to the latest release): `10.5281/zenodo.21991465`

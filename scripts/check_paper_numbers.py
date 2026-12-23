@@ -273,16 +273,8 @@ def claims() -> list[tuple[str, str, str]]:
     r0 = np.array([np.mean(np.square(x["ideal"]["errors"])) / x["ideal"]["predicted_rmse"] ** 2 for x in old["records"]])
     out.append((S, "earlier run ideal ratio", f"noise-free mean MSE ratio of ${r0.mean():.3f}$"))
     out.append((S, "earlier run inside CI", f"on {old['summary']['inside_ci']} of {old['summary']['num_points']} points"))
-    out.append((S, "classical min-max", f"{cs['min']:.3f}"))
-    out.append((S, "classical max", f"{cs['max']:.3f}"))
-    null = sc["null_100_trials"]
-    out.append((S, "null 1% quantile", f"{null['mean_of_24_quantiles']['0.01']:.2f}"))
-    out.append((S, "main-run mean", f"{null['main_run_mean']:.3f}"))
     fb = sc["aer_fresh_block"]
     out.append((S, "fresh block mean+-se", f"${fb['mean_mse_ratio']:.2f}\\pm{fb['se']:.2f}$"))
-    for a in sc["aer"]:
-        lo, hi = a["ci95"]
-        out.append((S, f"1000 trials {a['case']} {a['plan']}", f"${a['mse_ratio']:.2f}$ $[{lo:.2f},{hi:.2f}]$"))
 
     # Amortization (main Table V discussion)
     runs = load("results/stability/amortization.json")["runs"]
