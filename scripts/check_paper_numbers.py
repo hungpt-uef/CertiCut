@@ -126,6 +126,26 @@ def claims() -> list[tuple[str, str, str]]:
     ]
     assert gw(c3, "racf_find_cuts_wire_lo") == gw(c3, "compiled_find_cuts_wire_lo")
 
+    # Qiskit's gate + wire finder on the four-qubit orderings (Supp. S10)
+    wl = load("results/audits/taxonomy_and_scaling_benchmark.json")["wire_lo_find_cuts"]
+    runs = [wl[c][r] for c in ("ccp_pi4", "toffoli_carry_fanout") for r in ("rep_A", "rep_B")]
+    assert all(r["minimum_reached"] and r["wire_cuts"] == 0 for r in runs)
+    fa, fb, ta, tb = (f"{r['sampling_overhead']:,.2f}".replace(",", "{,}") for r in runs)
+    out.append((S, "finder on four-qubit orderings",
+                f"${fa}$ and ${fb}$ for orderings $A$ and $B$ of the first circuit, and ${ta}$ and ${tb}$ for the second"))
+
+    # MIP value against the cost of the rebuilt, consolidated circuit (main V-C)
+    plans = [
+        x[f"racf_sw_only_0anc_{src}_input"]
+        for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]
+        for src in ("logical", "compiled")
+        if x.get(f"racf_sw_only_0anc_{src}_input", {}).get("post_consolidation_log_cost") is not None
+    ]
+    gaps = [p["log_cost"] - p["post_consolidation_log_cost"] for p in plans]
+    assert min(gaps) > -1e-6 and len(gaps) - sum(d > 1e-6 for d in gaps) == 22 and sum(d > 1e-6 for d in gaps) == 4
+    out += [(M, "rebuilt plans", f"we built {len(gaps)} plans without direct cuts ({len(gaps) // 2} circuits"),
+            (M, "rebuilt plans, largest gap", f"by a factor of at most ${math.exp(max(gaps)):.1f}$")]
+
     # RACF benchmark (main Table IV discussion)
     b = {x["name"]: x for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]}
     g = lambda n, k: b[n][k]["gamma"]  # noqa: E731
