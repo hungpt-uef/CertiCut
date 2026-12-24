@@ -26,6 +26,8 @@ Every circuit is simulated exactly by Aer's density-matrix method, and shots are
 exact outcome distribution. A term with a random unitary averages over all its choices, which is
 the distribution of one shot with a fresh random choice. The chain's conditional measurements are
 written in deferred form: noiseless gates copy the AND of the first j qubits into record qubits.
+With ``dynamic=True`` they are real mid-circuit measurements inside nested ``if_test`` blocks and use
+no extra qubit; ``run_dynamic_trials`` samples those circuits shot by shot.
 """
 
 from __future__ import annotations
@@ -236,14 +238,24 @@ def _variant_ops(op, k: int) -> list:
     return [op]
 
 
+def _measure_chain(qc: QuantumCircuit, creg: ClassicalRegister, targets: Sequence[int], offset: int) -> None:
+    """Measure targets[0]; while the outcome is 1, measure the next target. Unused bits stay 0."""
+    qc.measure(targets[0], creg[offset])
+    if len(targets) > 1:
+        with qc.if_test((creg[offset], 1)):
+            _measure_chain(qc, creg, targets[1:], offset + 1)
+
+
 def _fragment_circuit(
-    circuit: QuantumCircuit, gate_index: int, local: dict[int, int], targets: Sequence[int], op, letters: Sequence[str]
+    circuit: QuantumCircuit, gate_index: int, local: dict[int, int], targets: Sequence[int], op, letters: Sequence[str],
+    dynamic: bool = False,
 ) -> tuple[QuantumCircuit, int]:
     """One fragment circuit with the term operation in place of the gate; also its sign-bit mask."""
     width, k = len(local), len(targets)
     chain = isinstance(op, tuple) and op[0] == "chain"
-    num_records = k if chain else 0
-    num_signs = 1 if chain else (k if op == "measure" else 0)
+    deferred_chain = chain and not dynamic
+    num_records = k if deferred_chain else 0
+    num_signs = 1 if deferred_chain else (k if chain or op == "measure" else 0)
     register = QuantumRegister(width + num_records, "q")
     creg = ClassicalRegister(width + num_signs, "c")
 
@@ -266,8 +278,11 @@ def _fragment_circuit(
         _, angle, index = op
         if k > 1:
             head.compose(_twirl_circuit(k, index, False), qubits=list(targets), inplace=True)
-        for j in range(1, k + 1):  # record qubit j holds the AND of the first j gate qubits
-            records.append(_record_gate(j), [*targets[:j], width + j - 1])
+        if dynamic:
+            _measure_chain(records, creg, targets, width)
+        else:
+            for j in range(1, k + 1):  # record qubit j holds the AND of the first j gate qubits
+                records.append(_record_gate(j), [*targets[:j], width + j - 1])
         if k > 1:
             tail.compose(_twirl_circuit(k, index, True), qubits=list(targets), inplace=True)
         _apply_phase(tail, angle, targets)
@@ -282,9 +297,11 @@ def _fragment_circuit(
         if letter in "XY":
             tail.h(i)
         tail.measure(i, creg[i])
-    if chain:
+    if deferred_chain:
         tail.measure(width + k - 1, creg[width])
     qc = lower(head).compose(records).compose(lower(tail))
+    if chain and dynamic:  # the last chain bit is 1 only if every outcome was 1
+        return qc, 1 << (width + k - 1)
     return qc, ((1 << num_signs) - 1) << width
 
 
@@ -334,12 +351,13 @@ def _split_circuit(circuit: QuantumCircuit, partition: Sequence[int], decomposit
 
 
 def build_zx_plan_terms(
-    circuit: QuantumCircuit, partition: Sequence[int], observable: str, *, decomposition: str = "ufrecht"
+    circuit: QuantumCircuit, partition: Sequence[int], observable: str, *, decomposition: str = "ufrecht", dynamic: bool = False
 ) -> CutPlanTerms:
     """Fragment circuits of all terms for a circuit with one crossing gate.
 
     ``decomposition="ufrecht"`` needs that gate to be a CCZ; ``"chain"`` takes any phase gate on
-    the all-ones state. ``experiments[label][t]`` lists the equally likely circuits of term t.
+    the all-ones state. ``dynamic`` keeps the chain's conditional measurements as ``if_test`` blocks;
+    those circuits can be sampled but not passed to ``exact_zx_expectations``. ``experiments[label][t]`` lists the equally likely circuits of term t.
     """
     if decomposition not in ("ufrecht", "chain"):
         raise ValueError(f"unknown decomposition '{decomposition}'")
@@ -367,7 +385,7 @@ def build_zx_plan_terms(
             op = term.a_op if label == "a" else term.b_op
             if op not in built:
                 pairs = [
-                    _fragment_circuit(circuit, gate_index, local, targets, variant, letters)
+                    _fragment_circuit(circuit, gate_index, local, targets, variant, letters, dynamic)
                     for variant in _variant_ops(op, len(targets))
                 ]
                 built[op] = ([qc for qc, _ in pairs], pairs[0][1])
@@ -450,12 +468,52 @@ def run_zx_mc_trials(
     return np.asarray(estimates)
 
 
+def run_dynamic_trials(
+    terms: CutPlanTerms,
+    *,
+    n_mc: int,
+    trials: int,
+    seed: np.random.SeedSequence,
+    noise_model: NoiseModel | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Same estimator as ``run_zx_mc_trials``, with every shot executed by Aer.
+
+    Each shot of a term draws one of its equally likely circuits. All shots of a circuit run in one
+    job with its own seed and are then dealt to the trials. Returns the estimates and, per term and
+    fragment, the pooled sample mean and the number of shots.
+    """
+    sim = AerSimulator(method="density_matrix" if noise_model else "statevector", noise_model=noise_model,
+                       max_parallel_threads=1)
+    gamma = terms.gamma
+    probs = np.abs(terms.coefficients) / gamma
+    rng = np.random.default_rng(seed)
+    counts = rng.multinomial(n_mc, probs / probs.sum(), size=trials)  # (trial, term)
+    product = np.sign(terms.coefficients) * gamma * counts / n_mc
+    means = np.zeros((terms.num_terms, len(terms.labels)))
+    for f, label in enumerate(terms.labels):
+        for i, circuits in enumerate(terms.experiments[label]):
+            support, mask = terms.extra["weights"][label][i]
+            choice = rng.integers(len(circuits), size=int(counts[:, i].sum()))
+            values = np.zeros(choice.size)
+            for v in np.unique(choice):
+                where = np.flatnonzero(choice == v)
+                memory = sim.run(circuits[v], shots=where.size, memory=True,
+                                 seed_simulator=int(rng.integers(2**31))).result().get_memory()
+                weight = {bits: _shot_weight(int(bits, 2), support, mask) for bits in set(memory)}
+                values[where] = [weight[bits] for bits in memory]
+            sums = np.bincount(np.repeat(np.arange(trials), counts[:, i]), weights=values, minlength=trials)
+            product[:, i] *= sums / np.maximum(counts[:, i], 1)
+            means[i, f] = values.mean() if values.size else 0.0
+    return product.sum(axis=1), means, counts.sum(axis=0)
+
+
 __all__ = [
     "ZXTerm",
     "build_zx_plan_terms",
     "chain_cut_terms",
     "exact_zx_expectations",
     "qudit_two_design",
+    "run_dynamic_trials",
     "run_zx_mc_trials",
     "ufrecht_ccz_terms",
 ]

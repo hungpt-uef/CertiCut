@@ -1,0 +1,801 @@
+{
+  "single_gate": {
+    "2+1": {
+      "min_ratio": 1.1301379443771922,
+      "ratio_at_pi": 2.092236907223539,
+      "angles": 315
+    },
+    "3+1": {
+      "min_ratio": 1.5848246259423724,
+      "ratio_at_pi": 2.9684811287442487,
+      "angles": 315
+    },
+    "2+2": {
+      "min_ratio": 1.4026671032717366,
+      "ratio_at_pi": 3.6265122009032007,
+      "angles": 315
+    }
+  },
+  "benchmarks": [
+    {
+      "name": "CCP(pi/4)*RZZ",
+      "n": 4,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 1.3805953942203533,
+        "direct_only": 1.3805953942203533,
+        "lowered_only": 1.9766021906040105,
+        "two_stage": 2.039462791088355
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "CCP(pi/2)*RZZ",
+      "n": 4,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.0672068585327974,
+        "direct_only": 2.0672068585327974,
+        "lowered_only": 3.410151144945192,
+        "two_stage": 2.7260742554007993
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "CCZ*RZZ",
+      "n": 4,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.5275538844857257,
+        "direct_only": 2.5275538844857257,
+        "lowered_only": 5.288241522117257,
+        "two_stage": 3.1864212813537276
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "Toffoli carry-fanout",
+      "n": 4,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.5275538844857257,
+        "direct_only": 2.5275538844857257,
+        "lowered_only": 5.288241522117257,
+        "two_stage": 4.724778461821945
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "Modular CCP(pi/4) n=12",
+      "n": 12,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 1.3805953942203533,
+        "direct_only": 1.3805953942203533,
+        "lowered_only": 1.9766021906040105,
+        "two_stage": 2.039462791088355
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Modular CCP(pi/4) n=12",
+      "n": 12,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 17.577796618689757,
+        "direct_only": 17.577796618689757,
+        "lowered_only": 17.577796618689757,
+        "two_stage": 17.577796618689757
+      },
+      "gates_cut": 0,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Modular Toffoli n=12",
+      "n": 12,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.5275538844857257,
+        "direct_only": 2.5275538844857257,
+        "lowered_only": 5.288241522117257,
+        "two_stage": 4.724778461821945
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Modular Toffoli n=12",
+      "n": 12,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 17.577796618689757,
+        "direct_only": 17.577796618689757,
+        "lowered_only": 17.577796618689757,
+        "two_stage": 17.577796618689757
+      },
+      "gates_cut": 0,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "C3P(pi/4) bridge n=6",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 1.4531154936591484,
+        "direct_only": 1.4531154936591484,
+        "lowered_only": 3.2222037217704047,
+        "two_stage": 2.11198289052715
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "C3P(pi/4) bridge n=6",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.246087924423322,
+        "direct_only": 2.246087924423322,
+        "lowered_only": 3.8810711186384066,
+        "two_stage": 2.246087924423322
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "C3P(pi/4) bridge n=8",
+      "n": 8,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 0.6588673968680018,
+        "direct_only": 0.6588673968680018,
+        "lowered_only": 0.6588673968680018,
+        "two_stage": 0.6588673968680018
+      },
+      "gates_cut": 0,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "C3P(pi/4) bridge n=8",
+      "n": 8,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 3.6503400709953677,
+        "direct_only": 3.6503400709953677,
+        "lowered_only": 5.419428299106624,
+        "two_stage": 4.30920746786337
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 4
+    },
+    {
+      "name": "C3X bridge n=6",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.6291561108623913,
+        "direct_only": 2.6291561108623913,
+        "lowered_only": 7.804600299617631,
+        "two_stage": 7.0236052655348304
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "C3X bridge n=6",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 5.018241815962256,
+        "direct_only": 5.018241815962256,
+        "lowered_only": 12.427678012171794,
+        "two_stage": 5.018241815962256
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "C3X bridge n=8",
+      "n": 8,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 2.1972245773362196,
+        "direct_only": 2.1972245773362196,
+        "lowered_only": 2.1972245773362196,
+        "two_stage": 2.1972245773362196
+      },
+      "gates_cut": 0,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "C3X bridge n=8",
+      "n": 8,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 4.826380688198611,
+        "direct_only": 4.826380688198611,
+        "lowered_only": 10.001824876953851,
+        "two_stage": 9.22082984287105
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 8
+    },
+    {
+      "name": "Cuccaro adder 2b",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 4,
+      "log_cost": {
+        "joint": 11.64678150098011,
+        "direct_only": 11.64678150098011,
+        "lowered_only": 17.168156776243173,
+        "two_stage": 11.64678150098011
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 2b",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 4,
+      "log_cost": {
+        "joint": 23.29356300196022,
+        "direct_only": 23.29356300196022,
+        "lowered_only": 34.336313552486345,
+        "two_stage": 23.293563001960223
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 3b",
+      "n": 8,
+      "K": 2,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 11.64678150098011,
+        "direct_only": 11.64678150098011,
+        "lowered_only": 17.168156776243173,
+        "two_stage": 13.84400607831633
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 3b",
+      "n": 8,
+      "K": 3,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 23.01874206089129,
+        "direct_only": 23.01874206089129,
+        "lowered_only": 30.351504240260493,
+        "two_stage": 23.01874206089129
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 4b",
+      "n": 10,
+      "K": 2,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 11.64678150098011,
+        "direct_only": 11.64678150098011,
+        "lowered_only": 17.168156776243173,
+        "two_stage": 11.64678150098011
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 4b",
+      "n": 10,
+      "K": 3,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 23.293563001960223,
+        "direct_only": 23.293563001960223,
+        "lowered_only": 34.336313552486345,
+        "two_stage": 23.293563001960223
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 5b",
+      "n": 12,
+      "K": 2,
+      "multi_qubit_gates": 10,
+      "log_cost": {
+        "joint": 11.64678150098011,
+        "direct_only": 11.64678150098011,
+        "lowered_only": 17.168156776243173,
+        "two_stage": 13.84400607831633
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Cuccaro adder 5b",
+      "n": 12,
+      "K": 3,
+      "multi_qubit_gates": 10,
+      "log_cost": {
+        "joint": 23.29356300196022,
+        "direct_only": 23.29356300196022,
+        "lowered_only": 34.336313552486345,
+        "two_stage": 25.49078757929644
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Controlled Draper 2b",
+      "n": 5,
+      "K": 2,
+      "multi_qubit_gates": 3,
+      "log_cost": {
+        "joint": 7.122314627504249,
+        "direct_only": 7.122314627504249,
+        "lowered_only": 12.223887015140622,
+        "two_stage": 8.120255091096695
+      },
+      "gates_cut": 3,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Controlled Draper 3b",
+      "n": 7,
+      "K": 2,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 13.097670764743125,
+        "direct_only": 13.097670764743125,
+        "lowered_only": 21.762164824492015,
+        "two_stage": 14.301838466432903
+      },
+      "gates_cut": 6,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Controlled Draper 3b",
+      "n": 7,
+      "K": 3,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 18.896599209451423,
+        "direct_only": 18.896599209451423,
+        "lowered_only": 30.460557491554464,
+        "two_stage": 18.896599209451423
+      },
+      "gates_cut": 6,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Controlled Draper 4b",
+      "n": 9,
+      "K": 2,
+      "multi_qubit_gates": 10,
+      "log_cost": {
+        "joint": 19.900731488834232,
+        "direct_only": 19.900731488834232,
+        "lowered_only": 31.71564314423221,
+        "two_stage": 21.248265828136994
+      },
+      "gates_cut": 10,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Controlled Draper 4b",
+      "n": 9,
+      "K": 3,
+      "multi_qubit_gates": 10,
+      "log_cost": {
+        "joint": 30.506150429897907,
+        "direct_only": 30.506150429897907,
+        "lowered_only": 47.92180420488617,
+        "two_stage": 32.77958452652803
+      },
+      "gates_cut": 10,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Grover n=4",
+      "n": 4,
+      "K": 2,
+      "multi_qubit_gates": 2,
+      "log_cost": {
+        "joint": 5.642034477252071,
+        "direct_only": 5.642034477252071,
+        "lowered_only": 20.46090686967115,
+        "two_stage": 5.642034477252071
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "Grover n=5",
+      "n": 5,
+      "K": 2,
+      "multi_qubit_gates": 2,
+      "log_cost": {
+        "joint": 5.810093729867059,
+        "direct_only": 5.810093729867059,
+        "lowered_only": 86.15107348026025,
+        "two_stage": 5.810093729867059
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Grover n=6",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 2,
+      "log_cost": {
+        "joint": 5.969475630516304,
+        "direct_only": 5.969475630516304,
+        "lowered_only": 167.03825250275187,
+        "two_stage": 5.969475630516304
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "Grover n=6",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 2,
+      "log_cost": {
+        "joint": 14.33407575382444,
+        "direct_only": 14.33407575382444,
+        "lowered_only": 226.77344642977826,
+        "two_stage": 14.33407575382444
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "Constructed: three iSWAP pairs + CCP(pi/4)",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 5.27241569233098,
+        "direct_only": 5.27241569233098,
+        "lowered_only": 5.8684224887146375,
+        "two_stage": 5.27241569233098
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 4
+    },
+    {
+      "name": "Constructed: three iSWAP pairs + CCP(pi/4)",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 1,
+      "log_cost": {
+        "joint": 6.37105134527645,
+        "direct_only": 9.164235990441606,
+        "lowered_only": 6.37105134527645,
+        "two_stage": 6.37105134527645
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 1,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: VBE adder 2b",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 4,
+      "log_cost": {
+        "joint": 4.724778461821945,
+        "direct_only": 4.724778461821945,
+        "lowered_only": 7.485466099453477,
+        "two_stage": 4.724778461821945
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: VBE adder 2b",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 4,
+      "log_cost": {
+        "joint": 12.307440115279123,
+        "direct_only": 12.307440115279123,
+        "lowered_only": 23.350190665805247,
+        "two_stage": 16.70188926995156
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "hardware: VBE adder 3b",
+      "n": 9,
+      "K": 2,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 9.779886230793396,
+        "direct_only": 9.779886230793396,
+        "lowered_only": 18.06194914368799,
+        "two_stage": 11.977110808129616
+      },
+      "gates_cut": 3,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "hardware: VBE adder 3b",
+      "n": 9,
+      "K": 3,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 11.977110808129616,
+        "direct_only": 11.977110808129616,
+        "lowered_only": 20.25917372102421,
+        "two_stage": 11.977110808129616
+      },
+      "gates_cut": 3,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT qwalk n=5",
+      "n": 5,
+      "K": 2,
+      "multi_qubit_gates": 18,
+      "log_cost": {
+        "joint": 33.205217854775526,
+        "direct_only": 33.205217854775526,
+        "lowered_only": 193.2133695043534,
+        "two_stage": 61.5538886257072
+      },
+      "gates_cut": 12,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT qwalk n=6",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 24,
+      "log_cost": {
+        "joint": 51.11364474632443,
+        "direct_only": 51.11364474632443,
+        "lowered_only": 694.3281270126089,
+        "two_stage": 51.11364474632443
+      },
+      "gates_cut": 18,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT qwalk n=6",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 24,
+      "log_cost": {
+        "joint": 118.09588126161721,
+        "direct_only": 118.09588126161721,
+        "lowered_only": 1025.3694004633996,
+        "two_stage": 131.27922872563454
+      },
+      "gates_cut": 24,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT grover n=5",
+      "n": 5,
+      "K": 2,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 16.602608927387763,
+        "direct_only": 16.602608927387763,
+        "lowered_only": 152.64041111924325,
+        "two_stage": 16.602608927387763
+      },
+      "gates_cut": 6,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 2
+    },
+    {
+      "name": "hardware: MQT grover n=6",
+      "n": 6,
+      "K": 2,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 23.559138720766725,
+        "direct_only": 23.559138720766725,
+        "lowered_only": 452.72063265500236,
+        "two_stage": 23.559138720766725
+      },
+      "gates_cut": 8,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT grover n=6",
+      "n": 6,
+      "K": 3,
+      "multi_qubit_gates": 8,
+      "log_cost": {
+        "joint": 57.33630301529775,
+        "direct_only": 57.33630301529775,
+        "lowered_only": 612.6175529213787,
+        "two_stage": 57.33630301529775
+      },
+      "gates_cut": 8,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT vbe_ripple_carry_adder n=7",
+      "n": 7,
+      "K": 2,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 4.724778461821945,
+        "direct_only": 4.724778461821945,
+        "lowered_only": 7.485466099453477,
+        "two_stage": 4.724778461821945
+      },
+      "gates_cut": 1,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT vbe_ripple_carry_adder n=7",
+      "n": 7,
+      "K": 3,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 16.70188926995156,
+        "direct_only": 16.70188926995156,
+        "lowered_only": 27.744639820477687,
+        "two_stage": 16.70188926995156
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT full_adder n=8",
+      "n": 8,
+      "K": 2,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 11.64678150098011,
+        "direct_only": 11.64678150098011,
+        "lowered_only": 17.168156776243173,
+        "two_stage": 13.84400607831633
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT full_adder n=8",
+      "n": 8,
+      "K": 3,
+      "multi_qubit_gates": 6,
+      "log_cost": {
+        "joint": 23.01874206089129,
+        "direct_only": 23.01874206089129,
+        "lowered_only": 30.351504240260493,
+        "two_stage": 23.01874206089129
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT half_adder n=7",
+      "n": 7,
+      "K": 2,
+      "multi_qubit_gates": 5,
+      "log_cost": {
+        "joint": 9.44955692364389,
+        "direct_only": 9.44955692364389,
+        "lowered_only": 14.970932198906954,
+        "two_stage": 16.041230655652548
+      },
+      "gates_cut": 2,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT half_adder n=7",
+      "n": 7,
+      "K": 3,
+      "multi_qubit_gates": 5,
+      "log_cost": {
+        "joint": 14.504664692615343,
+        "direct_only": 14.504664692615343,
+        "lowered_only": 24.653622875696648,
+        "two_stage": 16.371559962802056
+      },
+      "gates_cut": 4,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    },
+    {
+      "name": "hardware: MQT hrs_cumulative_multiplier n=5",
+      "n": 5,
+      "K": 2,
+      "multi_qubit_gates": 17,
+      "log_cost": {
+        "joint": 32.349960922603245,
+        "direct_only": 32.349960922603245,
+        "lowered_only": 62.7175249365501,
+        "two_stage": 32.604080710458845
+      },
+      "gates_cut": 11,
+      "gates_cut_by_lowering": 0,
+      "compiled_optima": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Cuts of $\mathrm{CCZ}$ with two of its qubits in one fragment. ``Adaptive'' means that earlier outcomes decide which qubit is measured next. All cuts use mid-circuit measurements, and none needs classical communication between the fragments. The two searches are numerical.}\label{tab:ccz-cuts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcll@{}}
+\toprule
+Cut & $\Gamma$ & Ancillas & Measurements & Also needs\\
+\midrule
+Ufrecht et al.~\cite{ufrecht2023} & 20.25 & 0 & fixed & --\\
+Chain, all measured & 14.97 & 0 & fixed & random unitaries\\
+Chain (Prop.~\ref{prop:chain-cut}) & 12.52 & 0 & adaptive & random unitaries\\
+Two-round search & 12.03 & 0 & adaptive & random unitaries,\\
+ & & & & gate between rounds\\
+Wider search & 11.75 & 0 & adaptive & random unitaries,\\
+ & & & & cond.\ gates, resets\\
+Schumann et al.~\cite{schumann2025zx} & 9 & 1 & of the ancilla & ancilla reset\\
+Lower bound & 9 & any & any & \\
+\bottomrule
+\end{tabular}
+\end{table}

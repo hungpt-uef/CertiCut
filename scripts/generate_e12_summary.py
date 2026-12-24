@@ -111,7 +111,7 @@ def main() -> None:
             encoding="utf-8",
         )
     else:
-        # The TQE manuscript reports E12 in supplement Table S3 instead of inline rows.
+        # The TQE manuscript only summarizes E12, so these rows are not included in it.
         print("note: no generated-row markers in paper/certicut.tex; wrote", TABLE.relative_to(ROOT))
     print(json.dumps(summary, indent=2))
 

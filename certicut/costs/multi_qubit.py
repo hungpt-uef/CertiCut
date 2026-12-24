@@ -793,6 +793,9 @@ class RACFCircuitStructure:
     background_edge_weights: dict[tuple[int, int], float]
     multi_qubit_gates: tuple[MultiQubitGateSpec, ...]
     timeline: tuple[tuple[str, int], ...]
+    # Pairs of nodes that are consecutive segments of one wire (``racf_wire``): while such a pair is
+    # uncut, both nodes share one device qubit and count once in the fragment width.
+    wire_links: tuple[tuple[int, int], ...] = ()
 
     @property
     def num_qubits(self) -> int:

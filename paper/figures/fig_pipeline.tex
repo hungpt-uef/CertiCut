@@ -1,47 +1,200 @@
 % Compile: pdflatex -interaction=nonstopmode -halt-on-error fig_pipeline.tex
-\documentclass[tikz,border=2pt]{standalone}
+% Every number is recomputed and compared by tests/test_pipeline_figure.py.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
 \usepackage{amsmath,amssymb}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[scaled=.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}
+\usetikzlibrary{arrows.meta,calc}
 
-\definecolor{natblue}{HTML}{1F4E79}
-\definecolor{natfill}{HTML}{EBF2F9}
-\definecolor{expred}{HTML}{B33A2B}
-\definecolor{expfill}{HTML}{FBECE9}
-\definecolor{okgreen}{HTML}{2E6B3A}
-\definecolor{okfill}{HTML}{E9F3EA}
-\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{ink}{HTML}{18212B}
+\definecolor{muted}{HTML}{66717D}
+\definecolor{hair}{HTML}{C9D0D7}
+\definecolor{cellbg}{HTML}{4A6C8C}
+\definecolor{fragA}{HTML}{1D5FA6}
+\definecolor{fragB}{HTML}{D2691E}
+\definecolor{std}{HTML}{B3261E}
+\definecolor{racf}{HTML}{12743B}
+\definecolor{sil}{HTML}{1C2B3D}
+\definecolor{silhi}{HTML}{4D6A88}
+\definecolor{pcb}{HTML}{E4E8EC}
+\definecolor{pcbside}{HTML}{AEB7C0}
+\definecolor{gold}{HTML}{D9A441}
+\definecolor{golddk}{HTML}{9C6F1E}
+\definecolor{metal}{HTML}{B9CBDC}
+
+\newcommand{\fs}{\fontsize{8}{9.4}\selectfont}
+\newcommand{\fx}{\fontsize{7}{8.2}\selectfont}
+\newcommand{\fh}{\fontsize{9}{10.5}\selectfont}
 
 \begin{document}
-\begin{tikzpicture}[
-  font=\sffamily\small,
-  box/.style={draw=ink,rounded corners=2pt,fill=white,minimum height=11mm,text width=25mm,align=center,line width=.5pt},
-  flow/.style={-{Stealth[length=2.2mm]},line width=.6pt,draw=ink},
-  tag/.style={rounded corners=2pt,font=\sffamily\scriptsize,align=left,inner sep=3pt,text width=36mm},
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,text=ink,font=\fs},
+  wire/.style={draw=ink!80,line width=.5pt},
+  thinwire/.style={draw=ink!55,line width=.35pt},
+  gate/.style={draw=ink,fill=white,line width=.5pt,minimum width=4.4mm,minimum height=4.4mm,font=\fs},
+  head/.style={anchor=base west,font=\fh\bfseries},
+  iso/.style={cm={.62,.31,-.62,.31,(0,0)}},
 ]
-\node[box] (hl) {High-level circuit\\{\scriptsize (CCX, CCP, RZZ, \dots)}};
-\node[box,right=8mm of hl] (low) {Lowering to a\\hardware gate set};
-\node[box,right=8mm of low] (cons) {Two-qubit block\\consolidation};
-\node[box,right=8mm of cons] (graph) {Weighted\\interaction graph};
-\node[box,right=8mm of graph] (cut) {Cut finder\\{\scriptsize (MIP / Qiskit search)}};
-\draw[flow] (hl) -- (low);
-\draw[flow] (low) -- (cons);
-\draw[flow] (cons) -- (graph);
-\draw[flow] (graph) -- (cut);
+\newcommand{\cx}[3]{% x, y control, y target
+  \draw[draw=ink,line width=.55pt] (#1,#2)--(#1,#3);
+  \fill[ink] (#1,#2) circle (.72);
+  \draw[draw=ink,fill=white,line width=.55pt] (#1,#3) circle (1.45);
+  \draw[draw=ink,line width=.55pt] (#1-1.45,#3)--(#1+1.45,#3) (#1,#3-1.45)--(#1,#3+1.45);}
+\newcommand{\meter}[2]{%
+  \node[gate,minimum width=5mm] at (#1,#2) {};
+  \draw[draw=ink,line width=.5pt] (#1-1.5,#2-.9) arc[start angle=180,end angle=0,radius=1.5];
+  \draw[draw=ink,line width=.5pt] (#1,#2-.9)--(#1+1.2,#2+1.3);}
 
-\node[tag,draw=expred!70,fill=expfill,below=5.5mm of low] (t1)
-  {\textbf{Primitive sensitivity}\\CZ, ECR, $\sqrt{\mathrm{iSWAP}}$, RZZ give different weights (Sect.~VI)};
-\node[tag,draw=okgreen!70,fill=okfill,below=5.5mm of cons,xshift=4mm] (t2)
-  {\textbf{Removed} for two-qubit circuits (Prop.~2, Sect.~VI)};
-\node[tag,draw=expred!70,fill=expfill,below=5.5mm of graph,xshift=8mm] (t3)
-  {\textbf{Multi-qubit sensitivity}\\survives every tested local pass (Thm.~1)};
-\draw[densely dotted,draw=expred!80,line width=.55pt] (t1.north) -- (low.south);
-\draw[densely dotted,draw=okgreen!80,line width=.55pt] (t2.north -| cons.south) -- (cons.south);
-\draw[densely dotted,draw=expred!80,line width=.55pt] (t3.north -| graph.south) -- (graph.south);
+% ----------------------------------------------------------------- section heads
+\foreach \xa/\xb/\n/\t in {0/29/(a)/Input circuit,36/117/(b)/Search all decompositions and partitions together,125/181/(c)/Run on two small devices}{
+  \draw[hair,line width=.5pt] (\xa,-3.2)--(\xb,-3.2);
+  \node[head] at (\xa,-1.2) {\n\hspace{1mm}\t};}
 
-% RACF bypass
-\coordinate (a) at ($(hl.north)+(0,4mm)$);
-\coordinate (b) at ($(cut.north)+(0,4mm)$);
-\draw[-{Stealth[length=2.4mm]},line width=1.1pt,draw=okgreen] (hl.north) -- (a) -- node[above,font=\sffamily\small,text=okgreen]
-  {\textbf{RACF}: choose each multi-qubit decomposition jointly with the partition (Sect.~V)} (b) -- (cut.north);
+% ----------------------------------------------------------------- 1 input
+\fill[ink!8,rounded corners=1mm] (9.2,-22.4) rectangle (17.2,-46.6);
+\foreach \y/\q in {-26/0,-34.5/1,-43/2,-51.5/3}{
+  \node[anchor=east] at (4,\y) {$q_{\q}$};
+  \draw[wire] (5.4,\y)--(29,\y);}
+\cx{13.2}{-26}{-43}\fill[ink] (13.2,-34.5) circle (.72);
+\cx{22.8}{-43}{-51.5}
+\node[text=muted] at (13.2,-18.8) {Toffoli};
+
+% ----------------------------------------------------------------- 2 joint table
+\newcommand{\row}[4]{% y, name, second line, colour
+  \node[anchor=base west,font=\fs\bfseries,text=#4] at (62.5,#1+.2) {#2};
+  \node[anchor=base west,font=\fx,text=muted] at (62.5,#1-2.9) {#3};}
+\newcommand{\threewires}[1]{\foreach \d in {2.3,0,-2.3}{\draw[thinwire] (36,#1+\d)--(59,#1+\d);}}
+\newcommand{\mcx}[3]{% x, y control, y target
+  \draw[ink,line width=.4pt] (#1,#2)--(#1,#3);\fill[ink] (#1,#2) circle (.45);
+  \draw[ink,fill=white,line width=.4pt] (#1,#3) circle (.85);
+  \draw[ink,line width=.4pt] (#1-.85,#3)--(#1+.85,#3) (#1,#3-.85)--(#1,#3+.85);}
+\newcommand{\mcp}[3]{\draw[ink,line width=.4pt] (#1,#2)--(#1,#3);\fill[ink] (#1,#2) circle (.45) (#1,#3) circle (.45);}
+\newcommand{\cell}[5]{% x, y, shade, text colour, value
+  \fill[cellbg!#3!white,rounded corners=.5mm] (#1-5.6,#2-3.7) rectangle (#1+5.6,#2+3.7);
+  \node[text=#4] at (#1,#2) {#5};}
+% partition heads
+\foreach \x/\a/\b/\c/\d in {87.5/A/A/B/B,99.5/A/B/A/B,111.5/A/B/B/A}{
+  \foreach \f/\dx/\q in {\a/-4.05/0,\b/-1.35/1,\c/1.35/2,\d/4.05/3}{
+    \fill[frag\f] (\x+\dx,-8.6) circle (1.2);
+    \node[text=white,font=\fontsize{5.5}{6}\selectfont\bfseries] at (\x+\dx,-8.6) {\q};}}
+\fill[fragA] (37.2,-8.6) circle (1.2);\node[anchor=west,font=\fx,text=muted] at (39.4,-8.6) {device 1};
+\fill[fragB] (52.2,-8.6) circle (1.2);\node[anchor=west,font=\fx,text=muted] at (54.4,-8.6) {device 2};
+% compiled
+\threewires{-16.5}
+\mcx{39}{-16.5}{-18.8}\mcx{42.4}{-14.2}{-18.8}\mcx{45.8}{-16.5}{-18.8}\mcx{49.2}{-14.2}{-18.8}\mcx{52.6}{-14.2}{-16.5}\mcx{56}{-14.2}{-16.5}
+\row{-16.5}{Compiled}{standard pipeline}{std}
+\cell{87.5}{-16.5}{38}{ink}{6{,}561}\cell{99.5}{-16.5}{36}{std}{\textbf{4{,}249}}\cell{111.5}{-16.5}{36}{std}{\textbf{4{,}249}}
+% orderings
+\threewires{-27.5}\mcp{40}{-27.5}{-29.8}\mcx{43.8}{-25.2}{-27.5}\mcp{47.6}{-27.5}{-29.8}\mcx{51.4}{-25.2}{-27.5}\mcp{55.2}{-25.2}{-29.8}
+\threewires{-36.5}\mcp{40}{-34.2}{-38.8}\mcx{43.8}{-36.5}{-38.8}\mcp{47.6}{-34.2}{-38.8}\mcx{51.4}{-36.5}{-38.8}\mcp{55.2}{-34.2}{-36.5}
+\threewires{-45.5}\mcp{40}{-45.5}{-47.8}\mcx{43.8}{-43.2}{-47.8}\mcp{47.6}{-45.5}{-47.8}\mcx{51.4}{-43.2}{-47.8}\mcp{55.2}{-43.2}{-45.5}
+\row{-27.5}{Ordering \textit{A}}{two-qubit gates}{ink}
+\cell{87.5}{-27.5}{15}{ink}{198}\cell{99.5}{-27.5}{46}{ink}{24{,}765}\cell{111.5}{-27.5}{36}{ink}{4{,}249}
+\row{-36.5}{Ordering \textit{B}}{two-qubit gates}{ink}
+\cell{87.5}{-36.5}{33}{ink}{2{,}752}\cell{99.5}{-36.5}{36}{ink}{4{,}249}\cell{111.5}{-36.5}{30}{ink}{1{,}782}
+\row{-45.5}{Ordering \textit{C}}{two-qubit gates}{ink}
+\cell{87.5}{-45.5}{33}{ink}{2{,}752}\cell{99.5}{-45.5}{30}{ink}{1{,}782}\cell{111.5}{-45.5}{36}{ink}{4{,}249}
+% direct cuts: the gate stays whole and is cut between q1 and q2
+\newcommand{\direct}[2]{\threewires{#1}
+  \draw[#2,line width=1pt] (47.5,#1+2.3)--(47.5,#1-2.3);
+  \foreach \d in {2.3,0,-2.3}{\fill[#2] (47.5,#1+\d) circle (.8);}
+  \draw[#2,line width=.8pt,dash pattern=on 1.6pt off 1.2pt] (38,#1-1.15)--(57,#1-1.15);}
+\direct{-56.5}{muted}
+\row{-56.5}{ZX cut}{whole gate}{ink}
+\cell{87.5}{-56.5}{4}{ink}{20.25}\cell{99.5}{-56.5}{14}{ink}{182}\cell{111.5}{-56.5}{14}{ink}{182}
+\direct{-65.5}{racf}
+\row{-65.5}{Chain cut}{whole gate, new}{racf}
+\cell{99.5}{-65.5}{11}{ink}{113}\cell{111.5}{-65.5}{11}{ink}{113}
+\fill[racf,rounded corners=.8mm] (81.4,-69.7) rectangle (93.6,-61.3);
+\node[text=white,font=\fontsize{10.5}{12}\selectfont\bfseries] at (87.5,-65.5) {12.52};
+% path from the chosen cell to the devices
+\draw[racf,line width=1.3pt,rounded corners=1.2mm,-{Stealth[length=2.8mm,width=2.4mm]}] (87.5,-69.7)--(87.5,-72.6)--(121,-72.6)--(121,-33)--(126,-33);
+\draw[ink!70,line width=1.3pt,-{Stealth[length=2.8mm,width=2.4mm]}] (30,-38.8)--(34.6,-38.8);
+
+% ----------------------------------------------------------------- 3 devices
+\newcommand{\xmon}[3]{% iso position, colour
+  \shade[inner color=#3!95!white,outer color=sil,opacity=.75] (#1,#2) circle (3.1);
+  \fill[sil!60!black] (#1-2.5,#2-.75) rectangle (#1+2.5,#2+.75) (#1-.75,#2-2.5) rectangle (#1+.75,#2+2.5);
+  \fill[white!80!#3] (#1-2.15,#2-.42) rectangle (#1+2.15,#2+.42) (#1-.42,#2-2.15) rectangle (#1+.42,#2+2.15);}
+\newcommand{\meander}[4]{% iso start x, y, direction (+1/-1) along y, length unit
+  \draw[metal,line width=.45pt,line join=round,rounded corners=.12mm] (#1,#2)
+    --++(0,#3*.7)--++(1.3,0)--++(0,#3*.7)--++(-2.6,0)--++(0,#3*.7)--++(2.6,0)--++(0,#3*.7)--++(-1.3,0)--++(0,#3*#4);}
+\newcommand{\device}[5]{% x, y, colour, left label, right label
+\begin{scope}[shift={(#1,#2)}]
+  % soft shadow
+  \foreach \k/\o in {1.10/.05,1.05/.06,1.0/.08}{
+    \begin{scope}[shift={(.6,-2.9)}]\begin{scope}[iso]\fill[black,opacity=\o,rounded corners=1mm] (-11*\k,-11*\k) rectangle (11*\k,11*\k);\end{scope}\end{scope}}
+  % carrier board
+  \begin{scope}[shift={(0,-1.5)}]\begin{scope}[iso]\fill[pcbside,rounded corners=.8mm] (-11,-11) rectangle (11,11);\end{scope}\end{scope}
+  \fill[pcbside] (-13.2,-1.5) rectangle (13.2,0);
+  \begin{scope}[iso]
+    \shade[left color=pcb,right color=white,shading angle=30,rounded corners=.8mm] (-11,-11) rectangle (11,11);
+    \draw[pcbside,line width=.3pt,rounded corners=.8mm] (-11,-11) rectangle (11,11);
+    \foreach \p in {-6,-4,...,6}{
+      \fill[gold] (\p-.45,-10.4) rectangle (\p+.45,-8.7) (\p-.45,8.7) rectangle (\p+.45,10.4)
+                  (-10.4,\p-.45) rectangle (-8.7,\p+.45) (8.7,\p-.45) rectangle (10.4,\p+.45);}
+    \foreach \sx in {-9.6,9.6}{\foreach \sy in {-9.6,9.6}{\fill[white] (\sx,\sy) circle (.75);\draw[golddk,line width=.35pt] (\sx,\sy) circle (.75);}}
+  \end{scope}
+  % silicon die: side walls, then the top face
+  \path[iso] (-7.6,-7.6) coordinate (F) (7.6,-7.6) coordinate (R) (-7.6,7.6) coordinate (L);
+  \fill[sil!65!black] (L)--(F)--($(F)+(0,1.1)$)--($(L)+(0,1.1)$)--cycle;
+  \fill[sil!85!black] (R)--(F)--($(F)+(0,1.1)$)--($(R)+(0,1.1)$)--cycle;
+  \begin{scope}[shift={(0,1.1)}]
+    \begin{scope}[iso]
+      \shade[left color=sil,right color=silhi,shading angle=135] (-7.6,-7.6) rectangle (7.6,7.6);
+      \draw[metal!55!sil,line width=.3pt] (-7.2,-7.2) rectangle (7.2,7.2);
+      % coupling bus between the two qubits
+      \draw[metal,line width=.5pt,rounded corners=.12mm] (-1.3,0)--(-1,0)--(-1,1.3)--(-.5,1.3)--(-.5,-1.3)--(0,-1.3)--(0,1.3)--(.5,1.3)--(.5,-1.3)--(1,-1.3)--(1,0)--(1.3,0);
+      \xmon{-3.8}{0}{#3}\xmon{3.8}{0}{#3}
+      % readout resonators and drive lines
+      \meander{-3.8}{2.6}{1}{.9}\meander{3.8}{2.6}{1}{.9}
+      \draw[metal,line width=.4pt] (-3.8,-2.7)--(-3.8,-4)--(-4,-4.4)--(-4,-6.2) (3.8,-2.7)--(3.8,-4)--(4,-4.4)--(4,-6.2);
+      \draw[metal,line width=.4pt] (-6.1,0)--(-6.5,0) (6.1,0)--(6.5,0);
+      \foreach \p in {-6,-4,...,6}{
+        \fill[gold] (\p-.35,-7) rectangle (\p+.35,-6.2) (\p-.35,6.2) rectangle (\p+.35,7)
+                    (-7,\p-.35) rectangle (-6.2,\p+.35) (6.2,\p-.35) rectangle (7,\p+.35);}
+      \foreach \p in {-6,-4,...,6}{
+        \path (\p,-6.6) coordinate (a\p) (-6.6,\p) coordinate (b\p) (\p,6.6) coordinate (c\p) (6.6,\p) coordinate (d\p);}
+    \end{scope}
+  \end{scope}
+  \begin{scope}[iso]
+    \foreach \p in {-6,-4,...,6}{
+      \path (\p,-9.5) coordinate (A\p) (-9.5,\p) coordinate (B\p) (\p,9.5) coordinate (C\p) (9.5,\p) coordinate (D\p);}
+  \end{scope}
+  % wire bonds
+  \foreach \p in {-6,-4,...,6}{
+    \draw[gold!80!white,line width=.3pt] (a\p) .. controls ($(a\p)+(.4,1.1)$) and ($(A\p)+(-.2,1.3)$) .. (A\p);
+    \draw[gold!80!white,line width=.3pt] (b\p) .. controls ($(b\p)+(-.4,1.1)$) and ($(B\p)+(.2,1.3)$) .. (B\p);
+    \draw[gold!80!white,line width=.3pt] (c\p) .. controls ($(c\p)+(-.4,1.1)$) and ($(C\p)+(.2,1.3)$) .. (C\p);
+    \draw[gold!80!white,line width=.3pt] (d\p) .. controls ($(d\p)+(.4,1.1)$) and ($(D\p)+(-.2,1.3)$) .. (D\p);}
+\end{scope}}
+\device{139.5}{-19}{fragA}{}{}
+\device{139.5}{-47}{fragB}{}{}
+\node[font=\fs\bfseries,text=fragA,anchor=west] at (125,-8.6) {Device 1};
+\node[font=\fs\bfseries,text=fragB,anchor=west] at (125,-37.2) {Device 2};
+
+% fragment circuits
+\foreach \y/\q in {-15/0,-23/1,-43/2,-51/3}{\draw[wire] (159,\y)--(181,\y);\node[anchor=east] at (158.2,\y) {$q_{\q}$};}
+\node[gate,minimum height=12.6mm] at (161.8,-19) {$U$};
+\draw[ink,double,double distance=.7pt,line width=.4pt,-{Stealth[length=1.6mm,width=1.7mm]}] (167.6,-17)--(167.6,-23)--(169.8,-23);
+\meter{167.6}{-15}\meter{172.4}{-23}
+\node[font=\fx,anchor=west] at (169,-19) {if 1};
+\node[gate,minimum height=12.6mm] at (178,-19) {$U^\dagger$};
+\node[gate] at (162.8,-43) {$H$};\node[gate,minimum width=5mm] at (168.6,-43) {$Z^b$};\node[gate] at (174.2,-43) {$H$};
+\cx{178.6}{-43}{-51}
+\draw[racf,line width=1pt,dash pattern=on 2.4pt off 1.6pt] (128,-33)--(181,-33);
+\node[fill=white,inner sep=1mm,font=\fx,text=racf] at (160,-33) {chain cut: 10 signed terms};
+
+% result
+\draw[hair,line width=.5pt] (125,-60.6)--(181,-60.6);
+\node[anchor=base west,font=\fx,text=muted] at (125,-64.6) {Overhead $\Gamma$, compiled};
+\node[anchor=base west,font=\fontsize{13}{14}\selectfont\bfseries,text=std] at (125,-70.6) {4{,}249};
+\draw[ink!70,line width=1.1pt,-{Stealth[length=2.6mm,width=2.2mm]}] (142.4,-68.9)--(151.4,-68.9);
+\node[anchor=base west,font=\fx,text=muted] at (154.5,-64.6) {RACF};
+\node[anchor=base west,font=\fontsize{13}{14}\selectfont\bfseries,text=racf] at (154.5,-70.6) {12.52};
+\node[anchor=base east,font=\fs\bfseries,text=racf] at (181,-70.6) {339\texttimes\ lower};
 \end{tikzpicture}
 \end{document}

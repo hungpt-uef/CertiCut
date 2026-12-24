@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "seed": 111,
+      "longest_gap": 123,
+      "channel_error": 6.676589868267918e-16,
+      "m": 2,
+      "n": 1,
+      "alpha_over_pi": 1.0,
+      "chain_gamma": 3.5387619779773454,
+      "found_gamma": 3.538761977977345,
+      "moment_residual": 3.552713678800501e-15,
+      "terms": 10,
+      "last_round_max": 1.0000007898985201,
+      "converged": true,
+      "runtime_s": 201.4377875328064,
+      "found_gamma_per_seed": [
+        3.5387619779773463,
+        3.538761977977345
+      ]
+    },
+    {
+      "seed": 12,
+      "longest_gap": 147,
+      "channel_error": 2.6645389833323207e-15,
+      "m": 2,
+      "n": 1,
+      "alpha_over_pi": 0.9,
+      "chain_gamma": 3.5082961056139133,
+      "found_gamma": 3.5077128029563416,
+      "moment_residual": 1.9539925233402755e-14,
+      "terms": 17,
+      "last_round_max": 1.0000008498229136,
+      "converged": false,
+      "runtime_s": 281.44570541381836,
+      "found_gamma_per_seed": [
+        3.5077128029563416,
+        3.507713189367194
+      ]
+    },
+    {
+      "seed": 13,
+      "longest_gap": 141,
+      "channel_error": 5.1070721807752365e-15,
+      "m": 2,
+      "n": 1,
+      "alpha_over_pi": 0.75,
+      "chain_gamma": 3.3502576683597476,
+      "found_gamma": 3.3452337610340837,
+      "moment_residual": 3.197442310920451e-14,
+      "terms": 17,
+      "last_round_max": 1.0000007328354936,
+      "converged": false,
+      "runtime_s": 280.08558082580566,
+      "found_gamma_per_seed": [
+        3.3452337610340837,
+        3.3452410483020367
+      ]
+    },
+    {
+      "seed": 14,
+      "longest_gap": 34,
+      "channel_error": 2.877518391132393e-14,
+      "m": 2,
+      "n": 1,
+      "alpha_over_pi": 0.5,
+      "chain_gamma": 2.811177484671269,
+      "found_gamma": 2.791953570449321,
+      "moment_residual": 5.329070518200751e-15,
+      "terms": 17,
+      "last_round_max": 1.0000021336966403,
+      "converged": false,
+      "runtime_s": 283.0591139793396,
+      "found_gamma_per_seed": [
+        2.791953570449321,
+        2.7925936623068006
+      ]
+    },
+    {
+      "seed": 115,
+      "longest_gap": 171,
+      "channel_error": 2.358113704304626e-13,
+      "m": 2,
+      "n": 1,
+      "alpha_over_pi": 0.25,
+      "chain_gamma": 1.994309144949704,
+      "found_gamma": 1.965598259330382,
+      "moment_residual": 8.881784197001252e-15,
+      "terms": 17,
+      "last_round_max": 1.0010510942596809,
+      "converged": false,
+      "runtime_s": 283.4066972732544,
+      "found_gamma_per_seed": [
+        1.965834520582481,
+        1.965598259330382
+      ]
+    },
+    {
+      "seed": 16,
+      "longest_gap": 95,
+      "channel_error": 1.0880185669931831e-14,
+      "m": 3,
+      "n": 1,
+      "alpha_over_pi": 1.0,
+      "chain_gamma": 3.723179678328364,
+      "found_gamma": 3.5891833489255243,
+      "moment_residual": 9.769962616701378e-15,
+      "terms": 17,
+      "last_round_max": 1.0000190522312087,
+      "converged": false,
+      "runtime_s": 284.43657064437866,
+      "found_gamma_per_seed": [
+        3.5891833489255243,
+        3.5892768421173336
+      ]
+    },
+    {
+      "seed": 17,
+      "longest_gap": 434,
+      "channel_error": 3.108624468950438e-14,
+      "m": 2,
+      "n": 2,
+      "alpha_over_pi": 1.0,
+      "chain_gamma": 4.098039215983516,
+      "found_gamma": 3.9678143256609384,
+      "moment_residual": 5.826450433232822e-13,
+      "terms": 21,
+      "last_round_max": 1.0000006838883995,
+      "converged": false,
+      "runtime_s": 284.6901617050171,
+      "found_gamma_per_seed": [
+        3.9678143256609384,
+        3.9777645114498106
+      ]
+    }
+  ],
+  "longest_gap": 434,
+  "ccz_dual_check": {
+    "dual_value": 3.538761977977345,
+    "starts": 15363,
+    "maximum": 1.0000000000000029
+  }
+}

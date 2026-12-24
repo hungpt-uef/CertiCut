@@ -332,10 +332,10 @@ def run_benchmark_entry(
         entry["qiskit_find_cuts_wire_lo"] = fc
 
     # Three RACF modes: SW-only (0 anc), SW+Ufrecht (0 anc), SW+Schumann (1 clean anc).
-    # The candidate library is the same as in Table III: each mode is solved on the logical
+    # The candidate library is the same as in Table IV: each mode is solved on the logical
     # circuit and on the compiled circuit (lifted, so Qiskit's own two-qubit blocks stay in the
     # library as candidates), and the better plan is reported.  This makes the "Compiled"
-    # column a member of the library, so Proposition 3 covers it.
+    # column a member of the library, so the dominance proposition covers it.
     compiled_raw = transpile(base_src, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0,
                              qubits_initially_zero=False)
     # The compiled circuit joins the library only if it is a lowering of the same unitary.  With

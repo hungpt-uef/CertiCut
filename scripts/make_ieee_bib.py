@@ -3,7 +3,7 @@
 IEEEtran.bst ignores the ``doi`` and ``eprint`` fields. This script adds, for every entry,
 ``url = {https://doi.org/<doi>}`` (when no url is present) and, for arXiv preprints without a
 ``howpublished`` field, ``howpublished = {arXiv:<id> [<class>]}``. references.bib stays the
-single source of truth; the supplement uses it directly with natbib.
+single source of truth.
 """
 
 from __future__ import annotations

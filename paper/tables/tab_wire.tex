@@ -1,0 +1,51 @@
+\begin{table*}[!t]
+\caption{Overhead $\Gamma^*$ when wire cuts ($\Gamma=16$ each) join the search, with at most four fragments of the given width. In parentheses: number of wire cuts in the plan. Bold: ancilla-free RACF improves by cutting wires. $^\dagger$ not proven optimal within the time limit. ``Compiled'' applies the same MIP to the compiled circuit without lifting.}\label{tab:wire}
+\centering
+{\scriptsize\renewcommand{\arraystretch}{0.84}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{RACF} & Compiled\\
+\cmidrule(lr){4-6}
+Circuit & $n$ & Width & Gate cuts only & Gate + wire & Gate + wire, 1 anc. & Gate + wire\\
+\midrule
+Heisenberg ladder & 8 & 4 & 267.50 & 267.50 & 267.50 & 267.50\\
+TFIM grid & 8 & 4 & 142.89 & 142.89 & 142.89 & 142.89\\
+Heisenberg ladder & 12 & 6 & 1{,}468.47 & 1{,}468.47 & 1{,}468.47 & 1{,}468.47\\
+TFIM grid & 12 & 6 & 475.88 & 475.88 & 475.88 & 475.88\\
+Weighted QAOA, $p=2$ & 8 & 4 & 914.37 & 914.37 & 914.37 & 914.37\\
+Weighted QAOA, $p=3$ & 8 & 4 & 2{,}002.49 & 2{,}002.49 & 2{,}002.49 & 2{,}002.49\\
+Weighted QAOA, $p=2$ & 12 & 6 & 234.06 & 234.06 & 234.06 & 234.06\\
+Weighted QAOA, $p=3$ & 12 & 6 & $10^{4.5}$ & $10^{4.5}$ & $10^{4.5}$ & $10^{4.5}$\\
+Cuccaro adder, 2 bits & 6 & 3 & $10^{5.1}$ & $\mathbf{10^{4.2}}$ (1) & $10^{4.2}$ (1) & $10^{5.8}$ (4)\\
+VBE adder, 2 bits & 6 & 3 & 112.71 & 112.71 & 112.71 & 729.00\\
+Cuccaro adder, 3 bits & 8 & 4 & $10^{5.1}$ & $\mathbf{10^{4.8}}$ (4) & $10^{4.8}$ (4) & $10^{4.8}$ (4)\\
+VBE adder, 3 bits & 9 & 5 & $10^{4.2}$ & $10^{4.2}$\textsuperscript{$\dagger$} & 6{,}561.00\textsuperscript{$\dagger$} & $10^{4.8}$ (4)\\
+MQT quantum walk & 5 & 3 & $10^{14.4}$ & $10^{14.4}$\textsuperscript{$\dagger$} & $10^{11.5}$\textsuperscript{$\dagger$} & $10^{108.3}$\textsuperscript{$\dagger$}\\
+MQT quantum walk & 6 & 3 & $10^{22.2}$ & $10^{22.2}$\textsuperscript{$\dagger$} & $10^{22.2}$\textsuperscript{$\dagger$} & $10^{343.6}$\textsuperscript{$\dagger$}\\
+MQT Grover & 5 & 3 & $10^{7.2}$ & $10^{7.2}$\textsuperscript{$\dagger$} & $10^{5.7}$\textsuperscript{$\dagger$} & $10^{74.3}$\textsuperscript{$\dagger$}\\
+MQT Grover & 6 & 3 & $10^{10.2}$ & $10^{10.2}$\textsuperscript{$\dagger$} & $10^{10.2}$\textsuperscript{$\dagger$} & $10^{197.0}$\textsuperscript{$\dagger$}\\
+MQT VBE ripple adder & 7 & 4 & 112.71 & 112.71 & 81.00 & 729.00\\
+MQT full adder & 8 & 4 & $10^{5.1}$ & $\mathbf{10^{4.8}}$ (4) & $10^{4.8}$ (4) & $10^{4.8}$ (4)\\
+MQT half adder & 7 & 4 & $10^{4.1}$ & $10^{4.1}$ & 6{,}561.00 & $10^{8.8}$ (1)\\
+MQT HRS multiplier & 5 & 3 & $10^{14.0}$ & $\mathbf{10^{13.4}}$ (2)\textsuperscript{$\dagger$} & $10^{12.4}$\textsuperscript{$\dagger$} & $10^{37.8}$\textsuperscript{$\dagger$}\\
+$\mathrm{CCP}(\pi/4)\cdot R_{ZZ}$ & 4 & 2 & 3.98 & 3.98 & 3.98 & 302.53\\
+$\mathrm{CCP}(\pi/2)\cdot R_{ZZ}$ & 4 & 2 & 7.90 & 7.90 & 7.90 & 487.86\\
+$\mathrm{CCZ}\cdot R_{ZZ}$ & 4 & 2 & 12.52 & 12.52 & 12.52 & 912.39\\
+Toffoli carry-fanout & 4 & 2 & 12.52 & 12.52 & 12.52 & 4{,}248.92\\
+Modular $\mathrm{CCP}(\pi/4)$ & 12 & 6 & 3.98 & 3.98 & 3.98 & 256.00 (2)\\
+Modular Toffoli & 12 & 6 & 12.52 & 12.52 & 12.52 & 256.00 (2)\\
+$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 6 & 3 & 4.28 & 4.28 & 4.28 & $10^{4.6}$ (2)\\
+$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 8 & 4 & 1.93 & 1.93 & 1.93 & 1.93\\
+$\mathrm{C}^3\mathrm{X}$ bridge & 6 & 3 & 13.86 & 13.86 & 13.86 & $10^{6.0}$ (1)\\
+$\mathrm{C}^3\mathrm{X}$ bridge & 8 & 4 & 9.00 & 9.00 & 9.00 & 9.00\\
+Cuccaro adder, 4 bits & 10 & 5 & $10^{5.1}$ & $\mathbf{10^{4.2}}$ (1) & $10^{4.2}$ (1) & $10^{5.8}$ (4)\\
+Cuccaro adder, 5 bits & 12 & 6 & $10^{5.1}$ & $\mathbf{10^{4.8}}$ (4) & $10^{4.8}$ (4) & $10^{4.8}$ (4)\\
+Controlled Draper, 2 bits & 5 & 3 & 1{,}239.32 & 1{,}239.32 & 472.10 & $10^{5.1}$ (1)\\
+Controlled Draper, 3 bits & 7 & 4 & $10^{5.7}$ & $\mathbf{10^{5.4}}$ (1) & $10^{4.9}$ & $10^{7.8}$ (1)\\
+Controlled Draper, 4 bits & 9 & 5 & $10^{8.64}$ & $\mathbf{10^{8.59}}$ (1)\textsuperscript{$\dagger$} & $10^{7.4}$\textsuperscript{$\dagger$} & $10^{13.5}$ (5)\textsuperscript{$\dagger$}\\
+Grover & 4 & 2 & 282.04 & 282.04 & 282.04\textsuperscript{$\dagger$} & $10^{19.3}$\\
+Grover & 5 & 3 & 333.65 & 333.65\textsuperscript{$\dagger$} & 81.00\textsuperscript{$\dagger$} & $10^{37.4}$\textsuperscript{$\dagger$}\\
+Grover & 6 & 3 & 391.30 & 391.30\textsuperscript{$\dagger$} & 391.30\textsuperscript{$\dagger$} & $10^{72.5}$\textsuperscript{$\dagger$}\\
+\bottomrule
+\end{tabular}}
+\end{table*}

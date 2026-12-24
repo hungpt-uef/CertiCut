@@ -10,7 +10,8 @@ where tau is the smallest total variation of a signed measure over pairs of loca
     E[(1, cos phi, sin phi)^T (1, cos psi, sin psi)] = [[1, kappa, s c_m], [kappa, 1, 0], [s c_n, 0, 0]].
 
 tau has a closed form when m = 1 or n = 1; otherwise it is a linear program solved by column
-generation with exact pricing. The terms themselves are built in
+generation with exact pricing. With ``adaptive=False`` every gate qubit is measured in every shot, so
+no measurement depends on an earlier outcome; only the correction changes, to c_m = (r - 1)/r. The terms themselves are built in
 ``certicut.qiskit_bridge.zx_cut.chain_cut_terms``.
 """
 
@@ -25,12 +26,15 @@ from scipy.optimize import linprog, minimize_scalar
 RotationMeasure = tuple[tuple[float, float, float], ...]  # (weight, phi, psi)
 
 
-def chain_correction(k: int) -> float:
-    """c_k = 2(r - 1)/(3r) with r = 2^k - 1: the weight of the unitary correction to the chain."""
+def chain_correction(k: int, adaptive: bool = True) -> float:
+    """c_k = 2(r - 1)/(3r) with r = 2^k - 1: the weight of the unitary correction to the chain.
+
+    (r - 1)/r if all k qubits are always measured (``adaptive=False``).
+    """
     if k < 1:
         raise ValueError("both sides of the cut need at least one qubit")
     r = 2**k - 1
-    return 2.0 * (r - 1) / (3.0 * r)
+    return (2.0 / 3.0 if adaptive else 1.0) * (r - 1) / r
 
 
 def _single_qubit_side_measure(s: float, kappa: float, c: float) -> list[tuple[float, float, float]]:
@@ -103,10 +107,10 @@ def _linear_program_measure(s: float, kappa: float, c_m: float, c_n: float) -> l
 
 
 @lru_cache(maxsize=None)
-def rotation_measure(alpha: float, m: int, n: int, method: str = "auto") -> RotationMeasure:
+def rotation_measure(alpha: float, m: int, n: int, method: str = "auto", adaptive: bool = True) -> RotationMeasure:
     """Signed measure over (phi on the m side, psi on the n side); ``method="lp"`` forces the program."""
     s, kappa = sin(alpha / 2.0), cos(alpha / 2.0)
-    c_m, c_n = chain_correction(m), chain_correction(n)
+    c_m, c_n = chain_correction(m, adaptive), chain_correction(n, adaptive)
     if method == "auto" and n == 1:
         out = _single_qubit_side_measure(s, kappa, c_m)
     elif method == "auto" and m == 1:
@@ -118,7 +122,8 @@ def rotation_measure(alpha: float, m: int, n: int, method: str = "auto") -> Rota
     return tuple((w, phi, psi) for w, phi, psi in out if abs(w) > 1e-12)
 
 
-def chain_cut_gamma(alpha: float, m: int, n: int) -> float:
+def chain_cut_gamma(alpha: float, m: int, n: int, adaptive: bool = True) -> float:
     """1-norm of the chain cut; Gamma = gamma^2."""
-    weights = 2.0 + chain_correction(m) + chain_correction(n)
-    return abs(sin(alpha / 2.0)) * weights + sum(abs(w) for w, _, _ in rotation_measure(alpha, m, n))
+    weights = 2.0 + chain_correction(m, adaptive) + chain_correction(n, adaptive)
+    measure = rotation_measure(alpha, m, n, adaptive=adaptive)
+    return abs(sin(alpha / 2.0)) * weights + sum(abs(w) for w, _, _ in measure)

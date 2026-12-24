@@ -126,6 +126,12 @@ scripts/*
 !scripts/check_paper_numbers.py
 !scripts/audit_references_live.py
 !scripts/verify_conditioned_ccz_cut.py
+!scripts/run_chain_cut_dynamic.py
+!scripts/run_racf_ablation.py
+!scripts/run_racf_wire_mip.py
+!scripts/run_chain_cut_optimality.py
+!scripts/run_chain_cut_readout.py
+!scripts/run_ccz_multi_round_cut.py
 
 # Local submission deliverables
 submission/

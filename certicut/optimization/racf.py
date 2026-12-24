@@ -234,6 +234,7 @@ def solve_racf_from_structure(
     feasibility_tolerance: float | None = None,
     build_realized: bool = True,
     count_ancillas_in_capacity: bool = False,
+    objective_limit: float | None = None,
 ) -> RACFResult:
     """Solve the exact joint RACF MIP on a pre-extracted ``RACFCircuitStructure``.
 
@@ -243,6 +244,9 @@ def solve_racf_from_structure(
     constraint is per gate rather than cumulative.  This makes ancilla-assisted plans comparable
     with ancilla-free baselines at the same maximum fragment width.  The AND-ancilla candidate
     needs one free slot in every fragment that holds two or more qubits of the gate.
+
+    ``objective_limit`` discards plans whose log-cost exceeds it; status "infeasible" then means that
+    no plan reaches the limit.
     """
     n = structure.num_qubits
     lower, upper = _capacities(n, num_fragments, lower_capacities, upper_capacities)
@@ -250,7 +254,7 @@ def solve_racf_from_structure(
         raise ValueError("time_limit_s must be nonnegative")
     if feasibility_tolerance is not None and feasibility_tolerance <= 0:
         raise ValueError("feasibility_tolerance must be positive")
-    if sum(lower) > n or sum(upper) < n:
+    if not structure.wire_links and (sum(lower) > n or sum(upper) < n):
         return RACFResult(
             status="infeasible",
             num_fragments=num_fragments,
@@ -298,6 +302,8 @@ def solve_racf_from_structure(
         model.setRealParam("numerics/feastol", feasibility_tolerance)
     if time_limit_s is not None:
         model.setRealParam("limits/time", time_limit_s)
+    if objective_limit is not None:
+        model.setObjlimit(objective_limit)
 
     # 1. Partition assignment variables a[i, k]
     a = {
@@ -307,10 +313,6 @@ def solve_racf_from_structure(
     }
     for q in range(n):
         model.addCons(quicksum(a[q, k] for k in range(num_fragments)) == 1)
-    for k in range(num_fragments):
-        load = quicksum(a[q, k] for q in range(n))
-        model.addCons(load >= lower[k])
-        model.addCons(load <= upper[k])
 
     # Kaibel-Pfetsch partitioning-orbitope symmetry breaking for uniform capacities
     uniform_caps = len(set(lower)) == 1 and len(set(upper)) == 1
@@ -334,6 +336,16 @@ def solve_racf_from_structure(
             model.addCons(y[e_idx, k] <= a[v_q, k])
             model.addCons(y[e_idx, k] >= a[u_q, k] + a[v_q, k] - 1)
         model.addCons(z[e_idx] + quicksum(y[e_idx, k] for k in range(num_fragments)) == 1)
+
+    links = [edge_to_idx[e] for e in structure.wire_links]
+
+    def load(k: int) -> Any:
+        """Device qubits used by fragment k; two uncut segments of one wire share a qubit."""
+        return quicksum(a[q, k] for q in range(n)) - quicksum(y[e_idx, k] for e_idx in links)
+
+    for k in range(num_fragments):
+        model.addCons(load(k) >= lower[k])
+        model.addCons(load(k) <= upper[k])
 
     # 3. Multi-qubit candidate selection x[g, d] and linearized cut costs
     x_cand: dict[tuple[int, int], Any] = {}
@@ -439,7 +451,7 @@ def solve_racf_from_structure(
                                 for q2 in spec.qubits[pos + 1 :]:
                                     # h = 1 if selected, cut, and fragment k holds both q and q2
                                     model.addCons(h >= x_cand[g_idx, d_idx] + s_expr + a[q, k] + a[q2, k] - 3)
-                            model.addCons(quicksum(a[q, k] for q in range(n)) + anc * h <= upper[k])
+                            model.addCons(load(k) + anc * h <= upper[k])
                 elif count_ancillas_in_capacity and anc > 0 and max_bridges > 0:
                     # c = 1 iff candidate d is selected AND the gate spans >= 2 fragments
                     c_var = model.addVar(vtype="B", name=f"c_{g_idx}_{d_idx}")
@@ -451,9 +463,7 @@ def solve_racf_from_structure(
                     model.addCons(quicksum(h_vars) >= c_var)
                     for k in range(num_fragments):
                         model.addCons(h_vars[k] <= r_vars[k])
-                        model.addCons(
-                            quicksum(a[q, k] for q in range(n)) + anc * h_vars[k] <= upper[k]
-                        )
+                        model.addCons(load(k) + anc * h_vars[k] <= upper[k])
 
     model.setObjective(quicksum(obj_terms), "minimize")
     model.optimize()
@@ -461,6 +471,10 @@ def solve_racf_from_structure(
     status = str(model.getStatus())
     tolerance = float(model.getParam("numerics/feastol"))
     primal = _finite_bound(model.getPrimalbound())
+    if objective_limit is not None and primal is not None:
+        # The primal bound starts at the limit, and SCIP may keep solutions that violate the limit.
+        if model.getNSols() == 0 or model.getSolObjVal(model.getBestSol()) > objective_limit + tolerance:
+            primal = None
     dual = _finite_bound(model.getDualbound())
     solution = model.getBestSol() if primal is not None else None
     runtime_s = perf_counter() - started

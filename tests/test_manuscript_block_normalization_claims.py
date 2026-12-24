@@ -14,14 +14,12 @@ AUDITS = ROOT / "results" / "audits"
 TEX_PATH = ROOT / "paper" / "certicut.tex"
 BIB_PATH = ROOT / "paper" / "references.bib"
 BBL_PATH = ROOT / "paper" / "certicut.bbl"
-SUPP_PATH = ROOT / "paper" / "supplementary.tex"
-SUPP_BBL_PATH = ROOT / "paper" / "supplementary.bbl"
 TABLES = ROOT / "paper" / "tables"
 
 
 def _tex_all() -> str:
-    """Main text, supplement, and generated tables: the full set of reported numbers."""
-    parts = [TEX_PATH.read_text(encoding="utf-8"), SUPP_PATH.read_text(encoding="utf-8")]
+    """Manuscript and generated tables: the full set of reported numbers."""
+    parts = [TEX_PATH.read_text(encoding="utf-8")]
     parts += [p.read_text(encoding="utf-8") for p in sorted(TABLES.glob("*.tex"))]
     return "\n".join(parts)
 
@@ -239,30 +237,7 @@ def test_scale_invariant_bounds_virtual_swap_weighted_qaoa_and_grover_reltol() -
         assert r["max_phase_aligned_l2_error"] < 1e-11
 
 
-def test_finite_shot_full_term_and_unbiased_monte_carlo_table() -> None:
-    rows = _load("exact_term_shots.json")
-    assert len(rows) == 8
-    tex = _tex_all()
-
-    rng = np.random.default_rng(2026)
-    for rep in ("native", "expanded"):
-        for pol in ("uniform", "coefficient"):
-            p0 = next(r for r in rows if (r["representation"], r["policy"], r["plan"]) == (rep, pol, 0))
-            p1 = next(r for r in rows if (r["representation"], r["policy"], r["plan"]) == (rep, pol, 1))
-            # Unified transfer/optimum convention: native P*=P0 (transfer=P1); expanded P*=P1 (transfer=P0)
-            a, b = (p1, p0) if rep == "native" else (p0, p1)
-            for j, _obs in enumerate(("ZZZZ", "XIII")):
-                ea = np.array(a["estimates"])[:, j] - a["reference"][j]
-                eb = np.array(b["estimates"])[:, j] - b["reference"][j]
-                idx = rng.integers(0, 100, (10000, 100))
-                ratios = np.sqrt(np.mean(ea[idx] ** 2, axis=1) / np.mean(eb[idx] ** 2, axis=1))
-                lo, hi = np.quantile(ratios, [0.025, 0.975])
-                ratio = a["rmse"][j] / b["rmse"][j]
-                assert f"{a['rmse'][j]:.4f}" in tex
-                assert f"{b['rmse'][j]:.4f}" in tex
-                assert f"{ratio:.3f}" in tex
-                assert f"[{lo:.3f},\\,{hi:.3f}]" in tex
-
+def test_monte_carlo_shot_ratios() -> None:
     mc = _load_audit("monte_carlo_shots.json")
     for block_key, ratio_pairs in [
         ("intro_4q", [("native_P1_over_P0", "native_P1", "native_P0"), ("expanded_P0_over_P1", "expanded_P0", "expanded_P1")]),
@@ -270,15 +245,10 @@ def test_finite_shot_full_term_and_unbiased_monte_carlo_table() -> None:
     ]:
         blk = mc[block_key]
         for rkey, num_k, den_k in ratio_pairs:
-            assert blk["records"][num_k]["total_frag_shots"] == 4095
-            assert blk["records"][den_k]["total_frag_shots"] == 4095
+            num, den = blk["records"][num_k], blk["records"][den_k]
+            assert num["total_frag_shots"] == den["total_frag_shots"] == 4095
             for j, oname in enumerate(("ZZZZ", "XIII")):
-                stat = blk["ratios"][rkey][oname]
-                lo, hi = stat["ci95"]
-                assert f"{blk['records'][num_k]['rmse'][j]:.4f}" in tex
-                assert f"{blk['records'][den_k]['rmse'][j]:.4f}" in tex
-                assert f"{stat['ratio']:.3f}" in tex
-                assert f"[{lo:.3f},\\,{hi:.3f}]" in tex
+                assert blk["ratios"][rkey][oname]["ratio"] == pytest.approx(num["rmse"][j] / den["rmse"][j], rel=1e-9)
 
 
 def test_official_find_cuts_integration_check() -> None:
@@ -302,7 +272,6 @@ def test_official_find_cuts_integration_check() -> None:
 
 def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> None:
     d = _load_audit("taxonomy_and_scaling_benchmark.json")
-    tex = _tex_all()
 
     # 1. Three-Regime Taxonomy counts and SWAP-virtualized QPE Regime II inflation
     tr = d["three_regime_and_scip"]
@@ -341,7 +310,6 @@ def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> No
                     assert stat["ci95"][1] < 1.0
                 else:
                     assert stat["ci95"][0] > 1.0
-                assert f"{stat['ratio']:.3f}" in tex
 
     # 4. Scalable modular two-cluster circuits n in {12, 16, 20, 24}
     mods = d["scalable_modular_n12_to_24"]["instances"]
@@ -364,14 +332,11 @@ def test_three_regime_taxonomy_wire_lo_generic_noise_and_modular_scaling() -> No
 def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
     tex = _tex_all()
     main_tex = TEX_PATH.read_text(encoding="utf-8")
-    supp_tex = SUPP_PATH.read_text(encoding="utf-8")
-    main_inputs = set(re.findall(r"\\input\{tables/([^}]+)\}", main_tex))
-    supp_inputs = set(re.findall(r"\\input\{tables/([^}]+)\}", supp_tex))
-    table_tex = "\n".join((TABLES / f"{t}.tex").read_text(encoding="utf-8") for t in sorted(main_inputs))
-    supp_tex = supp_tex + "\n" + "\n".join((TABLES / f"{t}.tex").read_text(encoding="utf-8") for t in sorted(supp_inputs))
+    inputs = set(re.findall(r"\\input\{tables/([^}]+)\}", main_tex))
+    table_tex = "\n".join((TABLES / f"{t}.tex").read_text(encoding="utf-8") for t in sorted(inputs))
     bib = BIB_PATH.read_text(encoding="utf-8")
 
-    # Citations (main + supplement) match bib keys 1-to-1; Mengoni 2026 lists all authors
+    # Citations match bib keys 1-to-1; Mengoni 2026 lists all authors
     cited = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     assert cited == bib_keys
@@ -381,38 +346,24 @@ def test_manuscript_structural_citation_and_pdf_hygiene() -> None:
         assert req_cite in cited, f"Missing required citation: {req_cite}"
     mengoni_entry = re.search(r"@article\{mengoni2026,.*?\n\}", bib, re.S)
     assert mengoni_entry is not None and "and others" not in mengoni_entry.group(0)
-    for bbl_path in (BBL_PATH, SUPP_BBL_PATH):
-        assert "???" not in bbl_path.read_text(encoding="utf-8")
+    assert "???" not in BBL_PATH.read_text(encoding="utf-8")
 
-    # Labels are unique per document; every reference resolves in the right document
-    main_labels = re.findall(r"\\label\{([^}]+)\}", main_tex + "\n" + table_tex)
-    supp_labels = re.findall(r"\\label\{([^}]+)\}", supp_tex)
-    assert len(main_labels) == len(set(main_labels))
-    assert len(supp_labels) == len(set(supp_labels))
-    main_refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", main_tex + "\n" + table_tex))
-    main_local = {r for r in main_refs if not r.startswith("S-")}
-    main_to_supp = {r[2:] for r in main_refs if r.startswith("S-")}
-    main_to_supp |= set(re.findall(r"\\sref\{([^}]+)\}", main_tex))
-    main_to_supp -= {"#1", "S-#1"}
-    main_local -= {"S-#1"}
-    supp_refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", supp_tex)) - {"M-#1"}
-    supp_to_main = set(re.findall(r"\\mref\{([^}]+)\}", supp_tex + "\n" + table_tex)) - {"#1"}
-    assert main_local <= set(main_labels), main_local - set(main_labels)
-    assert main_to_supp <= set(supp_labels), main_to_supp - set(supp_labels)
-    assert supp_refs <= set(supp_labels), supp_refs - set(supp_labels)
-    assert supp_to_main <= set(main_labels), supp_to_main - set(main_labels)
-    refs = main_local | main_to_supp | supp_refs | supp_to_main
+    # One self-contained document: unique labels, every reference resolves, no pointer to a supplement
+    body = main_tex + "\n" + table_tex
+    labels = re.findall(r"\\label\{([^}]+)\}", body)
+    assert len(labels) == len(set(labels))
+    refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", body))
+    assert refs <= set(labels), refs - set(labels)
+    assert not re.search(r"supplement", body, re.I)
 
     # Critical results are referenced from somewhere
     for required_ref in (
         "fig:pipeline", "fig:architecture", "fig:ccp-witness", "fig:parity", "fig:amortization",
-        "fig:draper-topology",
-        "prop:scale-bounds", "cor:scaling", "prop:block-correspondence", "thm:hierarchy",
-        "prop:racf-dominance", "eq:orbitope", "eq:pooled-var", "eq:ccp-witness", "eq:commuting-witness",
+        "prop:scale-bounds", "prop:block-correspondence", "thm:hierarchy",
+        "prop:racf-dominance", "eq:orbitope", "eq:pooled-var", "eq:ccp-witness",
         "tab:hardware-bases", "tab:racf", "tab:comparison", "tab:amortization", "tab:ccp-witness",
-        "tab:e12_regret", "tab:qpe-cross-cost", "tab:block-results", "tab:scalable-modular",
-        "tab:finite-shots", "tab:generic-noise", "tab:s-findcuts-bases",
-        "app:countqpd", "app:grover", "app:scope",
+        "tab:racf-full", "tab:wire", "tab:optimality", "tab:shot-cases", "prop:ccz-optimal",
+        "app:optimality", "app:circuits", "app:full", "app:shots", "app:amort",
     ):
         assert required_ref in refs, f"Missing reference to {required_ref}"
 

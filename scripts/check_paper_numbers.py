@@ -6,7 +6,7 @@ Two checks:
    checkout with the same file under ``DIR/paper/tables`` (for example a clean clone after
    ``reproduce_all.py``).  Without ``--reference`` the tables are regenerated into a temporary
    copy of the repository and compared with the committed ones.
-2. Text.  Numbers quoted in the prose of ``certicut.tex`` and ``supplementary.tex`` (and the
+2. Text.  Numbers quoted in the prose of ``certicut.tex`` (and the
    hand-typed Table II) are recomputed from the JSON files under ``results/`` and must appear
    in the TeX exactly as printed.
 
@@ -32,13 +32,18 @@ from statistics import median
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from certicut.costs.chain_cut import chain_cut_gamma  # noqa: E402
+
 NUM = re.compile(r"-?\d+(?:\{,\}\d{3})*(?:\.\d+)?")
 
 
 # ---------------------------------------------------------------- tables
 def numbers(tex: str) -> list[str]:
     tex = re.sub(r"(?<!\\)%.*", "", tex)
-    tex = re.sub(r"\\(?:label|ref|sref|mref|cite|eqref)\{[^}]*\}", "", tex)
+    tex = re.sub(r"\\(?:label|ref|cite|eqref)\{[^}]*\}", "", tex)
     return [m.group(0).replace("{,}", ",") for m in NUM.finditer(tex)]
 
 
@@ -91,7 +96,7 @@ def sci(x: float) -> str:
 def claims() -> list[tuple[str, str, str]]:
     """(file, label, TeX snippet that must appear)."""
     out: list[tuple[str, str, str]] = []
-    M, S = "certicut.tex", "supplementary.tex"
+    M = "certicut.tex"
 
     # Table II (hand-typed) from the normalization-limits run
     nl = load("results/audits/normalization_limits_extended.json")
@@ -103,38 +108,43 @@ def claims() -> list[tuple[str, str, str]]:
     out.append((M, "Table II Toffoli carry-fanout",
                 " & ".join(f"{k[f]:,.2f}".replace(",", "{,}") for f in ("Gamma_a", "Gamma_b", "R_a_to_b", "R_b_to_a"))))
 
-    # RACF representation followed by Qiskit's gate + wire finder (Supp. S10, main Limitations)
-    wc = {r["name"]: r for r in load("results/racf/racf_wirecut_check.json")["rows"]}
-    c2, c3, dr = (wc["Cuccaro adder 2b (n=6)"], wc["Cuccaro adder 3b (n=8)"], wc["Controlled Draper core (n=5)"])
-    gw = lambda r, k: r[k]["gamma"]  # noqa: E731
-
-    def sci2(x: float) -> str:
-        e = int(math.floor(math.log10(x)))
-        return f"${x / 10**e:.2f}\\times10^{{{e}}}$"
-
+    # RACF with wire cuts (main VI-C, VII, Appendix)
+    wm: dict = {}
+    for r in load("results/racf/racf_wire_mip.json")["benchmarks"]:
+        wm.setdefault((r["name"].removeprefix("hardware: "), r["n"]), r)
+    lc = lambda r, k: r[k]["log_cost"]  # noqa: E731
+    improved = [r for r in wm.values() if lc(r, "wire") < lc(r, "gate") - 1e-6]
+    multi = [r for r in wm.values() if not any(w in r["name"] for w in ("Heisenberg", "TFIM", "QAOA"))]
+    proven = [r for r in multi if r["wire"]["certified"] and r["lowered_wire"]["certified"]]
+    gains = [math.exp(lc(r, "lowered_wire") - lc(r, "wire")) for r in proven]
+    wins = [g for g in gains if g > 1 + 1e-6]
+    same = [r for r in wm.values() if r["lowered_wire"]["certified"] and r["finder"].get("minimum_reached")]
+    if any(abs(math.exp(lc(r, "lowered_wire")) / r["finder"]["gamma"] - 1) > 1e-6 for r in same):
+        raise AssertionError("the wire-cut MIP and Qiskit's finder disagree on a proven optimum")
+    counts = {k: sum(lc(r, k) <= math.log(1e4) + 1e-9 for r in wm.values() if r["hardware_table"]) for k in ("wire", "wire_anc")}
+    c2 = wm["Cuccaro adder 2b", 6]
+    if (c2["wire"]["wire_cuts"], c2["wire"]["direct_cuts"]) != (1, 1) or min(gains) < 1 - 1e-6:
+        raise AssertionError("unexpected wire-cut plans")
+    words = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+    unproven = [sum(not r[k]["certified"] for r in wm.values()) for k in ("wire", "wire_anc")]
     out += [
-        (S, "wire proxy Cuccaro 2b racf", sci2(gw(c2, "racf_find_cuts_wire_lo"))),
-        (S, "wire proxy Cuccaro 2b compiled", sci2(gw(c2, "compiled_find_cuts_wire_lo"))),
-        (S, "wire proxy Draper racf", sci2(gw(dr, "racf_find_cuts_wire_lo"))),
-        (S, "wire proxy Draper compiled", sci2(gw(dr, "compiled_find_cuts_wire_lo"))),
-        (S, "wire proxy Cuccaro 3b both", f"{gw(c3, 'racf_find_cuts_wire_lo'):,.0f}".replace(",", "{,}")),
-        (S, "wire proxy Cuccaro 2b factor", f"a factor of ${gw(c2, 'compiled_find_cuts_wire_lo') / gw(c2, 'racf_find_cuts_wire_lo'):.1f}$"),
-        (S, "wire proxy Draper factor", f"a factor of ${gw(dr, 'compiled_find_cuts_wire_lo') / gw(dr, 'racf_find_cuts_wire_lo'):.1f}$"),
-        (M, "wire proxy factors",
-         f"by ${gw(c2, 'compiled_find_cuts_wire_lo') / gw(c2, 'racf_find_cuts_wire_lo'):.1f}\\times$ on the 2-bit Cuccaro adder and "
-         f"${gw(dr, 'compiled_find_cuts_wire_lo') / gw(dr, 'racf_find_cuts_wire_lo'):.1f}\\times$ on a controlled Draper core"),
+        (M, "wire cuts: circuits", f"on {len(wm)} circuits with $n\\le{max(r['n'] for r in wm.values())}$"),
+        (M, "wire cuts: improved", f"wire cuts improve {words[len(improved)]} of them"),
+        (M, "wire cuts: Cuccaro 2b", f"lower $\\Gamma^*$ from ${sci(math.exp(lc(c2, 'gate')))}$ to ${sci(math.exp(lc(c2, 'wire')))}$"),
+        (M, "wire cuts: against compiled", f"On {len(proven)} circuits with multi-qubit gates both optima are proven, and RACF's is lower on "
+            f"{len(wins)} of them, by a factor of at least ${math.floor(min(wins) * 10) / 10:.1f}$, and equal on the other {words[len(gains) - len(wins)]}"),
+        (M, "wire cuts: Cuccaro 2b factor", f"adder the factor is ${math.exp(lc(c2, 'lowered_wire') - lc(c2, 'wire')):.0f}$"),
+        (M, "wire cuts: executable", f"stay at {counts['wire']} of 20 without ancillas and {counts['wire_anc']} of 20 with one"),
+        (M, "wire cuts: unproven", f"not proven optimal on {words[unproven[0]]} of the {len(wm)} circuits without ancillas and on {words[unproven[1]]} with one ancilla"),
+        (M, "wire cuts: agreement", f"with gate and wire cuts on all {len(same)} circuits where both"),
     ]
-    assert gw(c3, "racf_find_cuts_wire_lo") == gw(c3, "compiled_find_cuts_wire_lo")
 
-    # Qiskit's gate + wire finder on the four-qubit orderings (Supp. S10)
+    # Qiskit's gate + wire finder on the four-qubit orderings returns the optima of Table II, without wire cuts
     wl = load("results/audits/taxonomy_and_scaling_benchmark.json")["wire_lo_find_cuts"]
-    runs = [wl[c][r] for c in ("ccp_pi4", "toffoli_carry_fanout") for r in ("rep_A", "rep_B")]
-    assert all(r["minimum_reached"] and r["wire_cuts"] == 0 for r in runs)
-    fa, fb, ta, tb = (f"{r['sampling_overhead']:,.2f}".replace(",", "{,}") for r in runs)
-    out.append((S, "finder on four-qubit orderings",
-                f"${fa}$ and ${fb}$ for orderings $A$ and $B$ of the first circuit, and ${ta}$ and ${tb}$ for the second"))
+    assert all(wl[c][r]["minimum_reached"] and wl[c][r]["wire_cuts"] == 0
+               for c in ("ccp_pi4", "toffoli_carry_fanout") for r in ("rep_A", "rep_B"))
 
-    # MIP value against the cost of the rebuilt, consolidated circuit (main V-C)
+    # MIP value against the cost of the rebuilt, consolidated circuit (main V-D)
     plans = [
         x[f"racf_sw_only_0anc_{src}_input"]
         for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]
@@ -146,7 +156,7 @@ def claims() -> list[tuple[str, str, str]]:
     out += [(M, "rebuilt plans", f"we built {len(gaps)} plans without direct cuts ({len(gaps) // 2} circuits"),
             (M, "rebuilt plans, largest gap", f"by a factor of at most ${math.exp(max(gaps)):.1f}$")]
 
-    # RACF benchmark (main Table IV discussion)
+    # RACF benchmark (main Table V discussion)
     b = {x["name"]: x for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]}
     g = lambda n, k: b[n][k]["gamma"]  # noqa: E731
     lc = lambda n, k: b[n][k]["log_cost"]  # noqa: E731
@@ -178,11 +188,11 @@ def claims() -> list[tuple[str, str, str]]:
     out.append((M, "Grover n=6 old gap", f"${ratio:.3f}$ times worse"))
     modes = ("racf_sw_only_0anc", "racf_ufrecht_0anc", "racf_schumann_1anc", "racf_schumann_1anc_counted")
     tmax = max(x[m]["runtime_s"] for x in b.values() for m in modes if m in x)
-    out.append((M, "max SCIP time Table IV", f"under ${math.ceil(tmax * 10) / 10:.1f}$~s"))
+    out.append((M, "max SCIP time Table V", f"under ${math.ceil(tmax * 10) / 10:.1f}$~s"))
 
-    # Hardware gate sets (main Table III discussion)
+    # Hardware gate sets (main Table IV discussion)
     hw = {x["name"]: x for x in load("results/racf/racf_phase2_hardware_bases.json")["benchmarks"]}
-    # longest single RACF solve over Tables III and IV (Sect. V-D)
+    # longest single RACF solve over Tables IV and V (Sect. V-E)
     hw_times = [r["runtime_s"] for x in hw.values() for r in x.get("racf_native", {}).values()
                 if isinstance(r, dict) and "runtime_s" in r]
     hw_times += [r["runtime_s"] for x in hw.values() for basis in x.get("bases", {}).values()
@@ -203,6 +213,10 @@ def claims() -> list[tuple[str, str, str]]:
         (M, "RACF 2q strictly better", f"strictly better on {better} of {n_mq}"),
         (M, "exec consolidated", f"Consolidation reaches {sum(x['summary']['executable_consolidated'] for x in hw.values())} of {n_all}"),
         (M, "exec RACF 0-anc", f"also reaches {sum(x['summary']['executable_zero_ancilla'] for x in hw.values())} of {n_all}"),
+        (M, "threshold 2e4", "at $2\\times10^4$ it reaches {} circuits against {}".format(
+            *(sum(x["summary"][k] <= math.log(2e4) for x in hw.values()) for k in ("racf_zero_ancilla_log", "best_cons_log")))),
+        (M, "between the thresholds", "MQT half adder to ${:,.0f}$ and the 3-bit VBE adder to ${:,.0f}$".format(
+            *sorted(math.exp(v) for x in hw.values() if 1e4 < math.exp(v := x["summary"]["racf_zero_ancilla_log"]) <= 2e4)).replace(",", "{,}")),
         (M, "exec RACF 1-anc", f"RACF reaches {sum(x['summary']['executable'] for x in hw.values())} of {n_all}"),
     ]
     # Lifter recovery statistics across the 12 multi-qubit benchmarks x 4 hardware gate sets
@@ -267,37 +281,124 @@ def claims() -> list[tuple[str, str, str]]:
     for key, label, prefix in (("observed_ratio", "observed", "has "), ("predicted_ratio", "predicted", "(predicted ")):
         values = [c[key] for c in uc]
         out.append((M, f"Ufrecht/chain {label} range", f"{prefix}${min(values):.2f}$--${max(values):.2f}\\times$"))
-    out.append((S, "chain points inside CI (supp.)", f"on {inside['chain']} of {points['chain']} points for each cut"))
-    out.append((S, "Ufrecht points inside CI (supp.)", f"on {inside['ufrecht']} of {points['ufrecht']} points for each cut"))
 
-    # Supplementary four-qubit finite-shot tables (prose around them)
-    mc = load("results/audits/monte_carlo_shots.json")["intro_4q"]
-    out.append((S, "native P1 ZZZZ empirical", f"observed value is ${mc['records']['native_P1']['rmse'][0]:.4f}$ "
-                f"($\\mathrm{{Ratio}}={mc['ratios']['native_P1_over_P0']['ZZZZ']['ratio']:.3f}$ natively)"))
+    # Chain cut as dynamic circuits (main VI-D, Appendix)
+    dyn = load("results/racf/chain_cut_dynamic.json")
+    ds, rep = dyn["summary"], dyn["replication"]
+    p_values = [r["term_means_p_value"] for r in dyn["records"]]
+    inside_points = f"falls inside the interval on {ds['inside_ci']} of {ds['num_points']} points. These runs"
+    out += [
+        (M, "dynamic shots", f"Over ${ds['total_shots'] / 1e6:.1f}$ million shots, the prediction again {inside_points}"),
+        (M, "dynamic shots, exact", f"(${ds['total_shots']:,}$ shots)".replace(",", "{,}")),
+        (M, "dynamic smallest p", f"a smallest $p$-value of ${min(p_values):.3f}$ among the eight points"),
+        (M, "dynamic replication", f"$p$-values of ${min(rep['p_values']):.2f}$ to ${max(rep['p_values']):.2f}$"),
+    ]
+
+    # Ablation of the joint choice (main VI-C, Appendix)
+    ab = load("results/racf/racf_ablation.json")
+    real = [b for b in ab["benchmarks"] if not b["name"].startswith("Constructed")]
+    if any(abs(b["log_cost"]["direct_only"] - b["log_cost"]["joint"]) > 1e-9 for b in real):
+        raise AssertionError("the direct-cut rule no longer matches RACF on every benchmark circuit")
+    total = {k: sum(b["K"] == k for b in real) for k in (2, 3)}
+    loss = {k: [b["log_cost"]["two_stage"] - b["log_cost"]["joint"] for b in real if b["K"] == k] for k in (2, 3)}
+    worse = {k: [d for d in v if d > 1e-9] for k, v in loss.items()}
+    both = worse[2] + worse[3]
+    built = next(b for b in ab["benchmarks"] if b["name"].startswith("Constructed") and b["K"] == 3)["log_cost"]
+    if min(v["min_ratio"] for v in ab["single_gate"].values()) <= 1:
+        raise AssertionError("a two-qubit candidate is cheaper than the direct cut")
+    out += [
+        (M, "rule matches RACF", f"on all {total[2]} circuits for $K=2$, and on all {total[3]} with"),
+        (M, "two-stage losses", f"higher on {len(worse[2])} of the {total[2]} circuits for $K=2$ and on "
+            f"{len(worse[3])} of the {total[3]} for $K=3$, by a factor of ${math.exp(min(both)):.1f}$ to "
+            f"$10^{{{max(both) / math.log(10):.1f}}}$"),
+        (M, "constructed example", f"reaches $\\Gamma={math.exp(built['joint']):.0f}$, against "
+            f"${math.exp(built['direct_only']):,.0f}$ for the rule".replace(",", "{,}").replace("{,} against", ", against")),
+    ]
+
+    # Chain cut without adaptive measurements (main V-C)
+    fixed = [chain_cut_gamma(math.pi, m, n, adaptive=False) ** 2 for m, n in ((2, 1), (3, 1), (2, 2))]
+    out.append((M, "fixed-measurement chain cut", f"^2={fixed[0]:.2f}$, and that of $\\mathrm{{C}}^3\\mathrm{{Z}}$ is "
+                f"${fixed[1]:.2f}$ ($3{{+}}1$) and ${fixed[2]:.2f}$ ($2{{+}}2$)"))
+
+    # Search for cheaper cuts with one round of measurements (main V-C, Appendix)
+    op = load("results/racf/chain_cut_optimality.json")
+    by_case = {(c["m"], c["n"], c["alpha_over_pi"]): c for c in op["cases"]}
+    ccz = by_case[2, 1, 1.0]
+    if ccz["found_gamma"] < ccz["chain_gamma"] - 1e-9 or op["ccz_dual_check"]["maximum"] > 1 + 1e-9:
+        raise AssertionError("the search found a CCZ cut cheaper than the chain cut")
+    if max(c["channel_error"] for c in op["cases"]) > 1e-12:
+        raise AssertionError("a found cut does not reproduce its gate to 1e-12")
+    pair = lambda *k: (by_case[k]["chain_gamma"] ** 2, by_case[k]["found_gamma"] ** 2)  # noqa: E731
+    saved = [1 - (c["found_gamma"] / c["chain_gamma"]) ** 2 for k, c in by_case.items() if k != (2, 1, 1.0)]
+    a, b, c = pair(3, 1, 1.0), pair(2, 2, 1.0), pair(2, 1, 0.25)
+    out += [
+        (M, "cheaper cuts found", f"from ${a[0]:.2f}$ to ${a[1]:.2f}$ ($3{{+}}1$) and from ${b[0]:.2f}$ to ${b[1]:.2f}$ ($2{{+}}2$), "
+            f"and $\\mathrm{{CCP}}(\\pi/4)$ from ${c[0]:.2f}$ to ${c[1]:.2f}$"),
+        (M, "dual starts", f"from ${op['ccz_dual_check']['starts']:,}$ random points".replace(",", "{,}")),
+        (M, "range of savings", f"by ${100 * min(saved):.2f}\\%$ to ${100 * max(saved):.1f}\\%$ in $\\Gamma$"),
+    ]
+
+    # Cuts of CCZ with two and three rounds of measurements (main V-C, Appendix)
+    two, three = (load(f"results/racf/ccz_{k}_round_cut.json") for k in ("multi", "three"))
+    runs = [round(v, 4) for v in two["overhead_per_seed"].values()]
+    both = {s: sum(1 < len({tuple(o["kept"][0]) for o in t[s]["outcomes"]}) < len(t[s]["outcomes"]) for t in two["terms"]) for s in "AB"}
+    if (two["rounds"], three["rounds"]) != (2, 3):
+        raise AssertionError("wrong number of rounds in the stored CCZ cuts")
+    out += [
+        (M, "two rounds", f"a cut of $\\mathrm{{CCZ}}$ with $\\Gamma={two['overhead']:.2f}$. It has {len(two['terms'])} terms"),
+        (M, "two rounds (appendix)", f"gave $\\Gamma={two['overhead']:.2f}$ with {len(two['terms'])} terms"),
+        (M, "two rounds (conclusion)", f"with a second round (${two['overhead']:.2f}$)"),
+        (M, "two rounds, all runs", f"{words[runs.count(min(runs))].capitalize()} of {words[len(runs)]} runs gave"),
+        (M, "two rounds, sides", f"measures in both rounds in {both['A']} terms, and the side with one qubit in {both['B']}"),
+        (M, "two rounds, worst run", f"and the other ${max(runs):.2f}$"),
+        (M, "three rounds", f"With three rounds the search reached ${three['overhead']:.2f}$"),
+    ]
+
+    # Readout errors in the cuts of CCZ (main VII, Appendix)
+    ro = load("results/racf/chain_cut_readout.json")["rows"]
+    chain_bias = {r["p"]: r["worst_bias"] for r in ro if r["cut"] == "chain"}
+    if any(abs(r["worst_bias"] - chain_bias[r["p"]]) > 1e-4 for r in ro):
+        raise AssertionError("the cuts no longer share the same worst readout bias")
+    if any(b > 7.5e-4 for r in ro for b in r["benchmark_bias"].values()):
+        raise AssertionError("benchmark readout bias above 7e-4")
+    out.append((M, "worst readout bias", f"it is ${chain_bias[0.001]:.4f}$, ${chain_bias[0.005]:.3f}$, "
+                f"${chain_bias[0.01]:.3f}$, and ${chain_bias[0.02]:.3f}$ for the chain cut"))
+
+    # The plan with the larger overhead and the smaller error (main VI-D)
     gen = load("results/audits/taxonomy_and_scaling_benchmark.json")["generic_state_and_noise"]
-    nat = gen["generic_intro_4q"]["ratios"]["native_P1_over_P0"]
-    exp = gen["generic_intro_4q"]["ratios"]["expanded_P0_over_P1"]
-    lo, hi = nat["ZZZZ"]["ci95"]
-    out.append((S, "generic native ZZZZ", f"ratio is ${nat['ZZZZ']['ratio']:.3f}$ $[{lo:.3f},{hi:.3f}]$"))
-    out.append((S, "generic native XIII", f"native ${nat['XIII']['ratio']:.3f}\\times$ on $XIII$"))
-    out.append((S, "generic expanded", f"expanded ${exp['ZZZZ']['ratio']:.3f}\\times$ and ${exp['XIII']['ratio']:.3f}\\times$"))
-    wording = {"ideal": "without noise", "noisy": "with noise"}
-    for key, label in (("generic_ccp_ideal", "ideal"), ("generic_ccp_depolarizing_p2q_0p01", "noisy")):
-        r = [v[o]["ratio"] for v in gen[key]["ratios"].values() for o in ("ZZZZ", "XIII")]
-        out.append((S, f"generic CCP {label} range", f"${min(r):.2f}\\times$--${max(r):.2f}\\times$ {wording[label]}"))
+    nat, rec = gen["generic_intro_4q"]["ratios"]["native_P1_over_P0"]["ZZZZ"], gen["generic_intro_4q"]["records"]
+    out.append((M, "larger overhead, smaller error",
+                f"the plan with $\\Gamma={rec['native_P1']['Gamma']:.0f}$ had ${nat['ratio']:.2f}$ times the RMSE of the plan with "
+                f"$\\Gamma={rec['native_P0']['Gamma']:.2f}$ (95\\% interval ${nat['ci95'][0]:.2f}$--${nat['ci95'][1]:.2f}$)"))
+    rev = load("results/phase10_5_partition_reversal_witness.json")
+    out.append((M, "joint cost example", f"has ${rev['pj_regret_factor']:.2f}$ times the overhead of the best joint plan"))
 
-    # Seed check (main VI-D and Supplementary)
+    # Weyl check (main II), certificate across representations (main VI-E)
+    weyl = load("results/upgrade_2026/gamma_oracle_audit.json")["summary"]
+    if weyl["mismatches"]:
+        raise AssertionError("the Weyl check found a mismatch")
+    out.append((M, "Weyl check", f"on ${weyl['blocks']:,}$ two-qubit".replace(",", "{,}")))
+    sb = load("results/audits/scale_swap_qaoa_audit.json")["scale_invariant_bounds_96"]
+    out.append((M, "certified pairs", f"it certifies {sb['exact_certified_scale_invariant']['either']} of the {sb['exact_tier_count']} MQT"))
+    cw = load("results/audits/normalization_limits_extended.json")["commuting_witness_pass_audit"]["summary"]
+    out.append((M, "commuting gates", f"for {cw['opt_level_3_then_consolidate']['disjoint_count']} of the 15 angles"))
+    if cw["consolidate"]["disjoint_count"] != cw["opt_level_3_then_consolidate"]["disjoint_count"]:
+        raise AssertionError("level-3 compilation changed the commuting example")
+    if cw["commutative_inverse_cancellation_then_consolidate"]["disjoint_count"] or not cw["commutative_cancellation_then_consolidate"]["disjoint_count"]:
+        raise AssertionError("another pass resolves the commuting example")
+
+    # Seed check (Appendix)
     sc = load("results/racf/finite_shot_seed_check.json")
-    cs = sc["classical_summary"]
-    out.append((S, "classical MSE ratio", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
     old = load("results/racf/racf_phase3_finite_shot_seeds0-99.json")
     r0 = np.array([np.mean(np.square(x["ideal"]["errors"])) / x["ideal"]["predicted_rmse"] ** 2 for x in old["records"]])
-    out.append((S, "earlier run ideal ratio", f"noise-free mean MSE ratio of ${r0.mean():.3f}$"))
-    out.append((S, "earlier run inside CI", f"on {old['summary']['inside_ci']} of {old['summary']['num_points']} points"))
+    out.append((M, "earlier run ideal ratio", f"noise-free mean MSE ratio of ${r0.mean():.3f}$"))
+    out.append((M, "earlier run inside CI", f"on {old['summary']['inside_ci']} of {old['summary']['num_points']} points"))
+    cs = sc["classical_summary"]
+    out.append((M, "exact sampling mean+-se", f"${cs['mean_mse_ratio']:.3f}\\pm{cs['se']:.3f}$"))
     fb = sc["aer_fresh_block"]
-    out.append((S, "fresh block mean+-se", f"${fb['mean_mse_ratio']:.2f}\\pm{fb['se']:.2f}$"))
+    out.append((M, "fresh block mean+-se", f"${fb['mean_mse_ratio']:.2f}\\pm{fb['se']:.2f}$"))
 
-    # Amortization (main Table V discussion)
+    # Amortization (main Table VI discussion)
     runs = load("results/stability/amortization.json")["runs"]
     sp = [r["cert"]["speedup"] for r in runs]
     steps = sum(r["steps"] for r in runs)
@@ -319,7 +420,7 @@ def claims() -> list[tuple[str, str, str]]:
 
 def check_prose() -> list[str]:
     texts = {f: re.sub(r"\s+", " ", (ROOT / "paper" / f).read_text(encoding="utf-8"))
-             for f in ("certicut.tex", "supplementary.tex")}
+             for f in ("certicut.tex",)}
     bad = []
     cl = claims()
     for f, label, snippet in cl:

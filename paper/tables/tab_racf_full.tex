@@ -1,7 +1,7 @@
-\begin{table}[!htbp]
-\caption{Full RACF benchmark (balanced $K=2$, exact). Columns and number formatting as in main-text Table~\mref{tab:racf}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ancillas against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{,}000 backjumps.}\label{tab:s-racf-full}
+\begin{table*}[!t]
+\caption{Full RACF benchmark (balanced $K=2$, RACF values optimal for the MIP objective). Columns and number formatting as in Table~\ref{tab:racf}; ``2q'' is the number of two-qubit blocks of the compiled circuit; $t$ is the longest SCIP time over the four RACF modes and both inputs. $^\dagger$ Qiskit's cut finder did not converge within 10{,}000 backjumps.}\label{tab:racf-full}
 \centering
-{\scriptsize\setlength{\tabcolsep}{2pt}%
+{\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{5pt}%
 \begin{tabular}{@{}lrrrrrrrrrrr@{}}
 \toprule
 Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +direct 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
@@ -34,4 +34,4 @@ $\mathrm{C}^3\mathrm{X}$ bridge & 6 & 16 & $10^{6.2}$ & $10^{6.0}$ & -- & 2{,}45
 $\mathrm{C}^3\mathrm{X}$ bridge & 8 & 18 & 9.00 & -- & -- & 9.00 & 9.00 & 9.00 & 9.00 & 9.00 & 0.16\\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}

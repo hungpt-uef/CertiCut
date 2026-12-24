@@ -31,16 +31,22 @@ py -3.11 -m venv .venv
 
 | Script | Paper artifact |
 | --- | --- |
-| `scripts/run_racf_phase2_hardware_bases.py` | Table III: four hardware gate sets, primitive vs consolidated vs RACF |
-| `scripts/run_racf_phase2_supplement.py` | Supplementary regime counts and per-gate-set `find_cuts` |
-| `scripts/run_racf_benchmark.py` | Table IV and the full supplementary RACF table |
+| `scripts/run_racf_phase2_hardware_bases.py` | Table IV: four hardware gate sets, primitive vs consolidated vs RACF |
+| `scripts/run_racf_phase2_supplement.py` | Regime counts and per-gate-set `find_cuts` |
+| `scripts/run_racf_benchmark.py` | Table V and the full RACF table (Appendix C) |
 | `scripts/run_racf_phase3_finite_shot.py` | Fig. 4: predicted vs observed RMSE |
-| `scripts/run_racf_zx_finite_shot.py` | Supplement: finite-shot run of the ancilla-free direct cuts (chain cut and Ufrecht et al.) |
-| `scripts/verify_conditioned_ccz_cut.py` | Sect. V-B: checks the numerical CCZ cut with conditioned gates (overhead 11.75) |
-| `scripts/run_stability_amortization.py` | Table V and Fig. 5: stability-certificate amortization |
+| `scripts/run_racf_zx_finite_shot.py` | Sect. VI-D and Appendix D: finite-shot run of the ancilla-free direct cuts (chain cut and Ufrecht et al.) |
+| `scripts/run_chain_cut_dynamic.py` | Sect. VI-D and Appendix D: chain cut executed as dynamic circuits (nested `if_test`, no ancilla) |
+| `scripts/run_racf_ablation.py` | Sect. VI-C: RACF against a fixed direct-cut rule and a two-stage choice |
+| `scripts/run_racf_wire_mip.py` | Sect. VI-C and Appendix C: RACF with gate and wire cuts in one MIP (`certicut.optimization.racf_wire`) |
+| `scripts/run_chain_cut_optimality.py` | Sect. V-C and Appendix A: numerical search for cuts cheaper than the chain cut that also use one round of adaptive measurements between two outcome-independent unitaries. For CCZ none exists; `tests/test_ccz_optimality_proof.py` checks each step of the proof |
+| `scripts/run_ccz_multi_round_cut.py` | Sect. V-C and Appendix A: numerical cut of CCZ with a further unitary between two rounds of measurements (overhead 12.03); `--verify` checks the stored cut |
+| `scripts/run_chain_cut_readout.py` | Appendix D: exact effect of mid-circuit readout errors on the CCZ cuts |
+| `scripts/verify_conditioned_ccz_cut.py` | Sect. V-C: checks the numerical CCZ cut with conditioned gates (overhead 11.75) |
+| `scripts/run_stability_amortization.py` | Table VI and Fig. 5: stability-certificate amortization |
 | `scripts/run_normalization_limits_benchmark.py` | Table II and Fig. 3: CCP and Toffoli counterexamples across eight pipelines |
 | `scripts/run_locc_wire_cut_check.py` | LOCC wire-cut enumeration |
-| `scripts/run_benchmarks.py` | 96-pair MQT Bench study (supplementary taxonomy) |
+| `scripts/run_benchmarks.py` | 96-pair MQT Bench study (regime counts in Sect. III) |
 | `scripts/run_taxonomy_and_scaling_benchmark.py` | Three-regime taxonomy, modular $n=12$–$24$ circuits, noise tables |
 | `scripts/run_block_consolidation_benchmark.py`, `scripts/run_weyl_cost_check.py` | Block consolidation (53 configurations) and Weyl-cost check |
 | `scripts/run_scale_swap_qaoa_benchmark.py` | Weighted QAOA sweep and QPE ablations |
@@ -54,7 +60,7 @@ py -3.11 -m venv .venv
 certicut/             Core package (ingestion, QPD costs, interaction graphs, MIP/exact solvers, RACF)
 scripts/              Experiment runners, table generators, reproduce_all.py
 results/              JSON outputs and SHA-256 release manifest (results/final_manifest.json)
-paper/                Manuscript (certicut.tex, IEEEtran), supplement (supplementary.tex), figures, tables
+paper/                Manuscript (certicut.tex, IEEEtran), figures, tables
 reproducibility/      Pinned environment notes and verification script
 tests/                Unit tests and manuscript-to-data regression tests
 ```

@@ -5,11 +5,11 @@ baselines disappears once wire cuts enter the search.  We do not have a joint RA
 so this script runs the two-stage proxy that Qiskit Addon Cutting makes possible:
 
   1. choose the representation with RACF (two-qubit candidates only, so the result is an ordinary
-     circuit; the better of the logical-input and compiled-input solutions, as in Table IV),
+     circuit; the better of the logical-input and compiled-input solutions, as in Table V),
   2. hand that realized circuit, after two-qubit block consolidation, to Qiskit's cut finder with
      gate AND LO wire cuts, at the same fragment width.
 
-and compares it with the same finder on the compiled circuit (the "find_cuts" column of Table IV).
+and compares it with the same finder on the compiled circuit (the "find_cuts" column of Table V).
 If step 2 on the RACF circuit is not worse than on the compiled circuit, the representation choice
 still pays when wire cuts are available.  This is a sequential proxy, not a joint optimum, and
 Qiskit's finder is a heuristic with a backjump limit, so every row records ``minimum_reached``.

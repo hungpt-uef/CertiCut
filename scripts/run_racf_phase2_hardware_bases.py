@@ -114,7 +114,7 @@ def solve_racf_summary(circuit: QuantumCircuit, mode: str, *, lift: bool, n: int
         "num_lifted_gates": res.num_lifted_gates,
         "num_direct_cuts": res.num_direct_cuts,
         "max_ancillas": res.max_ancillas_per_cut,
-        "certified": res.certificate is not None,
+        "certified": res.certificate is not None and res.certificate.proven_optimal,
         "runtime_s": res.runtime_s,
         "nodes": res.nodes,
     }

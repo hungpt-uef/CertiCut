@@ -4,15 +4,26 @@ Outputs (paper/tables/):
   tab_hardware_bases.tex  - Table: primitive vs consolidated optimum across four gate sets, and RACF
   tab_racf_multiqubit.tex - Table: RACF against fixed representations, find_cuts, and prior decompositions
   tab_amortization.tex    - Table: stability-certificate amortization summary (if results exist)
+  tab_ccz_cuts.tex        - Table: cuts of CCZ and the resources they need
+  tab_racf_full.tex       - Appendix table: every RACF benchmark
+  tab_optimality.tex      - Appendix table: chain cut against a numerical search over cuts with one round of measurements
+  tab_wire.tex            - Appendix table: RACF with gate and wire cuts in one MIP
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from certicut.costs.chain_cut import chain_cut_gamma  # noqa: E402
+
 RACF = ROOT / "results" / "racf"
 OUT = ROOT / "paper" / "tables"
 
@@ -96,7 +107,7 @@ def hardware_bases_table() -> str:
             rows.append("\\midrule")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$, exact). Values above $10^4$ are written as $10^x$. Columns are defined in Sect.~\ref{{sec:exp-bases}}.}}\label{{tab:hardware-bases}}
+\caption{{Primitive and consolidated optima across four hardware gate sets, and RACF (balanced $K=2$). RACF values are optimal for the MIP objective, the others are exact by enumeration. Values above $10^4$ are written as $10^x$. Columns are defined in Sect.~\ref{{sec:exp-bases}}.}}\label{{tab:hardware-bases}}
 \centering
 {{\scriptsize\setlength{{\tabcolsep}}{{2.6pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrcrrrrc@{{}}}}
@@ -165,7 +176,7 @@ def racf_table() -> str:
         rows.append(f"{label} & {b['n']} & " + " & ".join(_racf_row_cells(b)) + "\\\\")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$, exact SCIP optima). Values above $10^4$ are written as $10^x$; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{{sec:exp-racf}}.}}\label{{tab:racf}}
+\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$). RACF values are optimal for the MIP objective. Values above $10^4$ are written as $10^x$, with a second decimal where one decimal would make different entries of a row look equal; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{{sec:exp-racf}}.}}\label{{tab:racf}}
 \centering
 {{\footnotesize\setlength{{\tabcolsep}}{{3.2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrr@{{}}}}
@@ -180,15 +191,6 @@ Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + direct, 0 anc. & + 1 
 \end{{tabular}}}}
 \end{{table*}}
 """
-
-
-def _fmt_any(x) -> str:
-    """Format a Gamma that may be None, inf, or huge."""
-    if x is None:
-        return "--"
-    if isinstance(x, float) and (math.isinf(x) or math.isnan(x)):
-        return "$\\infty$"
-    return fmt_gamma(float(x))
 
 
 def _pretty_racf_name(raw: str) -> str:
@@ -208,7 +210,7 @@ def _pretty_racf_name(raw: str) -> str:
     return s
 
 
-def supp_racf_full_table() -> str:
+def racf_full_table() -> str:
     d = json.loads((RACF / "racf_phase1_benchmark.json").read_text(encoding="utf-8"))
     rows = []
     for b in d["benchmarks"]:
@@ -219,10 +221,10 @@ def supp_racf_full_table() -> str:
             f"{name} & {b['n']} & {b.get('compiled_2q_gates', '--')} & " + " & ".join(_racf_row_cells(b)) + f" & {t:.2f}\\\\"
         )
     body = "\n".join(rows)
-    return rf"""\begin{{table}}[!htbp]
-\caption{{Full RACF benchmark (balanced $K=2$, exact). Columns and number formatting as in main-text Table~\mref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; ``1 anc.\ cap.'' counts the ancillas against the fragment capacity and ``1 anc.\ +w'' adds it as extra width; the last column is the longest SCIP time over the four RACF modes and both inputs (logical and compiled), in seconds. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:s-racf-full}}
+    return rf"""\begin{{table*}}[!t]
+\caption{{Full RACF benchmark (balanced $K=2$, RACF values optimal for the MIP objective). Columns and number formatting as in Table~\ref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; $t$ is the longest SCIP time over the four RACF modes and both inputs. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:racf-full}}
 \centering
-{{\scriptsize\setlength{{\tabcolsep}}{{2pt}}%
+{{\scriptsize\renewcommand{{\arraystretch}}{{0.93}}\setlength{{\tabcolsep}}{{5pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrrrr@{{}}}}
 \toprule
 Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +direct 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
@@ -230,100 +232,8 @@ Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +direct 0 & 1 anc.\
 {body}
 \bottomrule
 \end{{tabular}}}}
-\end{{table}}
+\end{{table*}}
 """
-
-
-def supp_phase2_tables() -> str:
-    d = json.loads((RACF / "racf_phase2_supplement.json").read_text(encoding="utf-8"))
-    out = []
-    # regime proportions
-    reg = d.get("regions")
-    if reg:
-        rrows = []
-        names = {"all": "All instances", "executable_consolidated": "Executable after consolidation",
-                 "executable_racf_zero_ancilla": "Executable under RACF, 0 ancillas",
-                 "executable_racf_counted": "Executable under RACF, ancilla within capacity",
-                 "executable_racf": "Executable under RACF, ancilla as extra width"}
-        for key, r in reg.items():
-            p = r["primitive"]["regimes"]; c = r["consolidated"]["regimes"]
-            rrows.append(
-                f"{names.get(key, key)} & {r['num_instances']} & {p['I']}/{p['II']}/{p['III']} & {c['I']}/{c['II']}/{c['III']}\\\\"
-            )
-        out.append(rf"""\begin{{table}}[!htbp]
-\caption{{Cross-gate-set regimes (I/II/III) over the 20 instances of main-text Table~\mref{{tab:hardware-bases}}, before and after consolidation, overall and restricted to executable instances ($\Gamma^*\le10^4$).}}\label{{tab:s-regimes}}
-\centering
-\small
-\begin{{tabular}}{{@{{}}lrcc@{{}}}}
-\toprule
-Region & \#inst. & Primitive & Consolidated\\
-\midrule
-{chr(10).join(rrows)}
-\bottomrule
-\end{{tabular}}
-\end{{table}}
-""")
-    fcrows = []
-    for b in d["rows"]:
-        vals = []
-        for x in BASES:
-            e = b["per_basis"][x]
-            lg = e.get("fc_cons_log")
-            if lg is None:
-                s = "--"
-            elif math.isinf(lg) or math.isnan(lg):
-                s = "$\\infty$"
-            else:
-                s = fmt_gamma(None, lg)
-            if e.get("fc_cons_min") is False:
-                s += r"\textsuperscript{$\dagger$}"
-            vals.append(s)
-        fcrows.append(f"{short_name(b['name'])} & {b['n']} & " + " & ".join(vals) + "\\\\")
-    out.append(rf"""\begin{{table}}[!htbp]
-\caption{{Qiskit's built-in cut finder on the consolidated circuit for each gate set (gate cuts only, width $\lceil n/2\rceil$, fixed seed~0, 10{{,}}000 backjumps). Its search space differs from the balanced bipartitions of the main text. $^\dagger$ not converged. $\infty$: the overhead Qiskit returns exceeds the double-precision range (about $10^{{308}}$).}}\label{{tab:s-findcuts-bases}}
-\centering
-{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
-\begin{{tabular}}{{@{{}}lrrrrr@{{}}}}
-\toprule
-Benchmark & $n$ & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ\\
-\midrule
-{chr(10).join(fcrows)}
-\bottomrule
-\end{{tabular}}}}
-\end{{table}}
-""")
-    # Three-qubit lifter recovery statistics on the 12 multi-qubit circuits compiled to 4 gate sets
-    hw = json.loads((RACF / "racf_phase2_hardware_bases.json").read_text(encoding="utf-8"))
-    mq_label = {
-        "ccx3": "CCX",
-        "mcx4": r"C$^3$X",
-        "mcx5": r"C$^4$X",
-        "mcx6": r"C$^5$X",
-        "mcphase5": r"C$^4$P",
-        "mcphase6": r"C$^5$P",
-    }
-    lrows = []
-    for b in hw["benchmarks"]:
-        if not b["summary"]["has_multi_qubit_gates"]:
-            continue
-        mq = b["logical_mq_gates"]
-        mq_str = ", ".join(f"{cnt} {mq_label.get(k, k)}" for k, cnt in mq.items())
-        vals = [str(b["bases"][x]["racf_lifted_sw_only"]["num_lifted_gates"]) for x in BASES]
-        lrows.append(f"{short_name(b['name'])} & {b['n']} & {mq_str} & " + " & ".join(vals) + "\\\\")
-    out.append(rf"""\begin{{table}}[!htbp]
-\caption{{Contiguous three-qubit blocks recovered by the RACF lifter after Qiskit level-3 transpilation to each hardware gate set (the 12 multi-qubit circuits of main-text Table~\mref{{tab:hardware-bases}}). Across the eight Toffoli-only circuits (224 logical CCX gates over 32 compiled circuits), the lifter recovers 154 blocks (68.8\%, from 25\% to 100\% per circuit); on the four higher-arity circuits it extracts 12--90 three-qubit blocks from synthesized multi-controlled chains.}}\label{{tab:s-lifter}}
-\centering
-{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
-\begin{{tabular}}{{@{{}}lrlrrrr@{{}}}}
-\toprule
-Benchmark & $n$ & Logical multi-qubit gates & CZ & ECR & $\sqrt{{\mathrm{{iSWAP}}}}$ & RZZ\\
-\midrule
-{chr(10).join(lrows)}
-\bottomrule
-\end{{tabular}}}}
-\end{{table}}
-""")
-    return "\n".join(out)
 
 
 def amortization_table() -> str | None:
@@ -357,40 +267,134 @@ $n$ & $p$ & Steps & Cert. & Anch. & Speedup & Cert. & Speedup\\
 """
 
 
-def zx_shots_table() -> str | None:
-    p = RACF / "racf_zx_finite_shot.json"
-    if not p.exists():
-        return None
-    d = json.loads(p.read_text(encoding="utf-8"))
-    cmp = {(c["case"], c["observable_name"], c["setting"]): c for c in d["comparisons"] if c["other_plan"] == "racf"}
-    rec = {(r["case"], r["observable_name"], r["decomposition"]): r for r in d["records"]}
-    cases = {"CCZ*RZZ": r"$\mathrm{CCZ}\cdot R_{ZZ}$", "Toffoli carry-fanout": "Toffoli carry-fanout"}
-    obs = {"Z^n": r"$Z^{\otimes4}$", "X_0 X_{n-1}": "$X_0X_3$"}
-    rows = []
-    for case, obs_name, _ in (k for k in rec if k[2] == "chain"):
-        for setting, label in (("ideal", "ideal"), ("noisy", "noisy")):
-            cells = []
-            for decomposition in ("chain", "ufrecht"):
-                v = rec[(case, obs_name, decomposition)][setting]
-                lo, hi = v["observed_rmse_ci95"]
-                cells.append(f"{v['predicted_rmse']:.4f} & {v['observed_rmse']:.4f} $[{lo:.4f},{hi:.4f}]$")
-            c = cmp[(case, obs_name, setting)]
-            rows.append(
-                f"{cases[case]} & {obs[obs_name]} & {label} & {' & '.join(cells)} & {c['observed_ratio']:.2f} "
-                f"$[{c['ratio_ci95'][0]:.2f},{c['ratio_ci95'][1]:.2f}]$ & {c['predicted_ratio']:.2f}\\\\"
-            )
-    body = "\n".join(rows)
-    any_case = next(iter(cmp))
-    two_qubit = cmp[any_case]["other_Gamma"]
-    chain = next(r["Gamma_terms"] for r in d["records"] if r["decomposition"] == "chain")
-    return rf"""\begin{{table*}}[!htbp]
-\caption{{Finite-shot run of the ancilla-free direct-cut plans, with $1{{,}}365$ QPD samples per trial and 200 trials. ``Ratio'' is the RMSE of the two-qubit RACF plan ($\Gamma={two_qubit:.2f}$) divided by the RMSE of the chain-cut plan; $\sqrt{{{two_qubit:.2f}/{chain:.2f}}}={math.sqrt(two_qubit / chain):.2f}$.}}\label{{tab:s-zx-shots}}
-\centering{{\scriptsize\setlength{{\tabcolsep}}{{3pt}}%
-\begin{{tabular}}{{@{{}}lllrrrrrr@{{}}}}
+def thresholds_table() -> str:
+    """Number of gate-set benchmarks below several overhead thresholds."""
+    rows = [b["summary"] for b in json.loads((RACF / "racf_phase2_hardware_bases.json").read_text(encoding="utf-8"))["benchmarks"]]
+    lines = []
+    for label, limit in (("10^3", 1e3), ("10^4", 1e4), (r"2\times10^4", 2e4), ("10^5", 1e5), ("10^6", 1e6)):
+        counts = [sum(s[key] <= math.log(limit) + 1e-9 for s in rows)
+                  for key in ("best_cons_log", "racf_zero_ancilla_log", "racf_counted_log")]
+        lines.append(f"${label}$ & {' & '.join(map(str, counts))}" + r"\\")
+    body = "\n".join(lines)
+    return rf"""\begin{{table}}[t]
+\caption{{Number of the {len(rows)} circuits of Table~\ref{{tab:hardware-bases}} whose $\Gamma^*$ is at most the threshold, at the same fragment capacity. The rest of the paper uses $10^4$.}}\label{{tab:thresholds}}
+\centering
+\footnotesize
+\begin{{tabular}}{{@{{}}lrrr@{{}}}}
 \toprule
- & & & \multicolumn{{2}}{{c}}{{Chain cut, $\Gamma={chain:.2f}$}} & \multicolumn{{2}}{{c}}{{Ufrecht cut, $\Gamma=20.25$}} & \multicolumn{{2}}{{c}}{{Ratio}}\\
-\cmidrule(lr){{4-5}}\cmidrule(lr){{6-7}}\cmidrule(lr){{8-9}}
-Case & Observable & Noise & Pred. & Observed [95\% CI] & Pred. & Observed [95\% CI] & Observed [95\% CI] & Pred.\\
+Threshold & Consolidation & RACF, no ancilla & RACF, 1 ancilla\\
+\midrule
+{body}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
+def ccz_cuts_table() -> str:
+    """Known cuts of CCZ with two of its qubits on one side, by the resources they need."""
+    adaptive = chain_cut_gamma(math.pi, 2, 1) ** 2
+    fixed = chain_cut_gamma(math.pi, 2, 1, adaptive=False) ** 2
+    two_rounds = json.loads((RACF / "ccz_multi_round_cut.json").read_text(encoding="utf-8"))["overhead"]
+    return rf"""\begin{{table}}[t]
+\caption{{Cuts of $\mathrm{{CCZ}}$ with two of its qubits in one fragment. ``Adaptive'' means that earlier outcomes decide which qubit is measured next. All cuts use mid-circuit measurements, and none needs classical communication between the fragments. The two searches are numerical.}}\label{{tab:ccz-cuts}}
+\centering
+\footnotesize
+\setlength{{\tabcolsep}}{{3pt}}
+\begin{{tabular}}{{@{{}}lrcll@{{}}}}
+\toprule
+Cut & $\Gamma$ & Ancillas & Measurements & Also needs\\
+\midrule
+Ufrecht et al.~\cite{{ufrecht2023}} & 20.25 & 0 & fixed & --\\
+Chain, all measured & {fixed:.2f} & 0 & fixed & random unitaries\\
+Chain (Prop.~\ref{{prop:chain-cut}}) & {adaptive:.2f} & 0 & adaptive & random unitaries\\
+Two-round search & {two_rounds:.2f} & 0 & adaptive & random unitaries,\\
+ & & & & gate between rounds\\
+Wider search & 11.75 & 0 & adaptive & random unitaries,\\
+ & & & & cond.\ gates, resets\\
+Schumann et al.~\cite{{schumann2025zx}} & 9 & 1 & of the ancilla & ancilla reset\\
+Lower bound & 9 & any & any & \\
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
+def optimality_table() -> str:
+    """Chain cut against the cheapest cut found with one round of measurements."""
+    cases = json.loads((RACF / "chain_cut_optimality.json").read_text(encoding="utf-8"))["cases"]
+    angles = {1.0: r"\pi", 0.9: r"0.9\pi", 0.75: r"3\pi/4", 0.5: r"\pi/2", 0.25: r"\pi/4"}
+    rows = []
+    for r in cases:
+        arity = r["m"] + r["n"]
+        if r["alpha_over_pi"] == 1.0:
+            gate = r"$\mathrm{CCZ}$" if arity == 3 else r"$\mathrm{C}^3\mathrm{Z}$"
+        else:
+            gate = rf"$\mathrm{{CCP}}({angles[r['alpha_over_pi']]})$"
+        chain, found = r["chain_gamma"] ** 2, r["found_gamma"] ** 2
+        rows.append(f"{gate} & ${r['m']}{{+}}{r['n']}$ & {chain:.3f} & {found:.3f} & "
+                    f"{'--' if chain - found < 1e-4 else f'{100 * (1 - found / chain):.2f}' + chr(92) + '%'}" + r"\\")
+    body = "\n".join(rows)
+    return rf"""\begin{{table}}[!t]
+\caption{{Overhead $\Gamma$ of the chain cut and of the cheapest cut found with one round of measurements, the class of Proposition~\ref{{prop:ccz-optimal}}. --: none exists.}}\label{{tab:optimality}}
+\centering\footnotesize
+\begin{{tabular}}{{@{{}}llrrr@{{}}}}
+\toprule
+Gate & Split & Chain cut & Cheapest found & Saving\\
+\midrule
+{body}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
+def circuit_label(name: str) -> str:
+    names = {
+        "CCP(pi/4)*RZZ": r"$\mathrm{CCP}(\pi/4)\cdot R_{ZZ}$", "CCZ*RZZ": r"$\mathrm{CCZ}\cdot R_{ZZ}$",
+        "CCP(pi/2)*RZZ": r"$\mathrm{CCP}(\pi/2)\cdot R_{ZZ}$", "Modular CCP(pi/4)": r"Modular $\mathrm{CCP}(\pi/4)$",
+        "MQT qwalk": "MQT quantum walk", "MQT grover": "MQT Grover",
+        "MQT vbe_ripple_carry_adder": "MQT VBE ripple adder", "MQT full_adder": "MQT full adder",
+        "MQT half_adder": "MQT half adder", "MQT hrs_cumulative_multiplier": "MQT HRS multiplier",
+        "Constructed: three iSWAP pairs + CCP(pi/4)": "Constructed",
+        "C3P(pi/4) bridge": r"$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge", "C3X bridge": r"$\mathrm{C}^3\mathrm{X}$ bridge",
+    }
+    label, _, size = name.removeprefix("hardware: ").partition(" n=")
+    if " p=" in size:
+        label += f", $p={size.split(' p=')[1]}$"
+    return names.get(label, re.sub(r" (\d)b$", r", \1 bits", label))
+
+
+def wire_table() -> str:
+    """RACF with gate and wire cuts in one MIP."""
+    rows, seen = [], set()
+    for r in json.loads((RACF / "racf_wire_mip.json").read_text(encoding="utf-8"))["benchmarks"]:
+        key = (r["name"].removeprefix("hardware: "), r["n"])
+        if key in seen:  # the Cuccaro adders occur in both benchmark sets
+            continue
+        seen.add(key)
+        cells = []
+        keys = ("gate", "wire", "wire_anc", "lowered_wire")
+        decimals = _row_exp_decimals([r[key]["log_cost"] / math.log(10) for key in keys])
+        for key, digits in zip(keys, decimals):
+            v = r[key]["log_cost"]
+            text = fmt_gamma(None, v, exp_decimals=digits)
+            if key == "wire" and v < r["gate"]["log_cost"] - 1e-6:
+                text = f"$\\mathbf{{{text[1:-1]}}}$" if text.startswith("$") else f"\\textbf{{{text}}}"
+            if r[key].get("wire_cuts"):
+                text += f" ({r[key]['wire_cuts']})"
+            cells.append(text + ("" if r[key]["certified"] else r"\textsuperscript{$\dagger$}"))
+        rows.append(f"{circuit_label(r['name'])} & {r['n']} & {(r['n'] + 1) // 2} & {' & '.join(cells)}" + r"\\")
+    body = "\n".join(rows)
+    return rf"""\begin{{table*}}[!t]
+\caption{{Overhead $\Gamma^*$ when wire cuts ($\Gamma=16$ each) join the search, with at most four fragments of the given width. In parentheses: number of wire cuts in the plan. Bold: ancilla-free RACF improves by cutting wires. $^\dagger$ not proven optimal within the time limit. ``Compiled'' applies the same MIP to the compiled circuit without lifting.}}\label{{tab:wire}}
+\centering
+{{\scriptsize\renewcommand{{\arraystretch}}{{0.84}}\setlength{{\tabcolsep}}{{4pt}}%
+\begin{{tabular}}{{@{{}}lrrrrrr@{{}}}}
+\toprule
+ & & & \multicolumn{{3}}{{c}}{{RACF}} & Compiled\\
+\cmidrule(lr){{4-6}}
+Circuit & $n$ & Width & Gate cuts only & Gate + wire & Gate + wire, 1 anc. & Gate + wire\\
 \midrule
 {body}
 \bottomrule
@@ -403,11 +407,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tab_hardware_bases.tex").write_text(hardware_bases_table(), encoding="utf-8")
     (OUT / "tab_racf_multiqubit.tex").write_text(racf_table(), encoding="utf-8")
-    (OUT / "tab_s_racf_full.tex").write_text(supp_racf_full_table(), encoding="utf-8")
-    (OUT / "tab_s_phase2.tex").write_text(supp_phase2_tables(), encoding="utf-8")
-    zx = zx_shots_table()
-    if zx:
-        (OUT / "tab_s_zx_shots.tex").write_text(zx, encoding="utf-8")
+    (OUT / "tab_racf_full.tex").write_text(racf_full_table(), encoding="utf-8")
+    (OUT / "tab_ccz_cuts.tex").write_text(ccz_cuts_table(), encoding="utf-8")
+    (OUT / "tab_thresholds.tex").write_text(thresholds_table(), encoding="utf-8")
+    (OUT / "tab_optimality.tex").write_text(optimality_table(), encoding="utf-8")
+    (OUT / "tab_wire.tex").write_text(wire_table(), encoding="utf-8")
     am = amortization_table()
     if am:
         (OUT / "tab_amortization.tex").write_text(am, encoding="utf-8")

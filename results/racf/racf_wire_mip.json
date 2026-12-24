@@ -1,0 +1,2161 @@
+{
+  "fragments": 4,
+  "wire_overhead": 16,
+  "time_limit_s": 100.0,
+  "benchmarks": [
+    {
+      "name": "hardware: Heisenberg ladder n=8",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 5.58913245491513,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 5.58913245491513,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 0.986664899999596,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 5.58913245491513,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 0.964441900001475,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 5.5891324549151244,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 1.1340194000003976,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 267.5034477171175,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: TFIM grid n=8",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 4.962041348760833,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 4.962041348760833,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 0.9213435000001482,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 4.962041348760833,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 0.8812457000003633,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 4.962041348760833,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 0.6802876999990985,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 142.88517686945488,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Heisenberg ladder n=12",
+      "n": 12,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 7.29197901048493,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 7.29197901048493,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 3.6224316000007093,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 7.29197901048493,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 3.6869423000007373,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 7.291979010484933,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 6.46012139999948,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1468.4739488153073,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: TFIM grid n=12",
+      "n": 12,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 6.165155393480433,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 6.165155393480433,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 3.96992660000069,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 6.165155393480433,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 3.492198099998859,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.165155393480433,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 3.7021437999992486,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 475.8750850758796,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Weighted QAOA n=8 p=2",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 6.818232944984196,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 6.818232944984196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 56,
+        "runtime_s": 2.1497885000007955,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 6.818232944984196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 56,
+        "runtime_s": 1.9875209000001632,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.818232944984196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 56,
+        "runtime_s": 1.5408656999989034,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 914.3678434067236,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Weighted QAOA n=8 p=3",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 7.6021443513332105,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 7.6021443513332105,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 84,
+        "runtime_s": 6.685362099999111,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 7.6021443513332105,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 84,
+        "runtime_s": 7.47948439999891,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 7.6021443513332105,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 84,
+        "runtime_s": 5.873392100000274,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 2002.48532651613,
+        "minimum_reached": true,
+        "cuts": 6,
+        "wire_cuts": 0,
+        "gate_cuts": 6,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Weighted QAOA n=12 p=2",
+      "n": 12,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 5.455586788119653,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 5.455586788119653,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 80,
+        "runtime_s": 4.191101100001106,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 5.455586788119653,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 80,
+        "runtime_s": 4.223957399999563,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 5.455586788119653,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 80,
+        "runtime_s": 4.722239399998216,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 234.06217568512423,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Weighted QAOA n=12 p=3",
+      "n": 12,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 10.370447695039639,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 10.370447695039639,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 120,
+        "runtime_s": 20.699892099999488,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 10.370447695039639,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 120,
+        "runtime_s": 24.062639100000524,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 10.370447695039639,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 120,
+        "runtime_s": 21.19674860000123,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 31902.756478994663,
+        "minimum_reached": false,
+        "cuts": 6,
+        "wire_cuts": 0,
+        "gate_cuts": 6,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Cuccaro adder 2b",
+      "n": 6,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 30,
+        "runtime_s": 4.2068467999997665,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 30,
+        "runtime_s": 5.162284500000169,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 13.287579466295345,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "segments": 58,
+        "runtime_s": 7.860768300000927,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 589824.0000000002,
+        "minimum_reached": true,
+        "cuts": 5,
+        "wire_cuts": 4,
+        "gate_cuts": 1,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: VBE adder 2b",
+      "n": 6,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 4.724778461821945,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 4.724778461821945,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 18,
+        "runtime_s": 2.1519975999999588,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 4.724778461821945,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 18,
+        "runtime_s": 2.3924864000000525,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.591673732008658,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 40,
+        "runtime_s": 4.412513300001592,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 729.0000000000008,
+        "minimum_reached": true,
+        "cuts": 3,
+        "wire_cuts": 0,
+        "gate_cuts": 3,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: Cuccaro adder 3b",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 7.947104500000933,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 9.37800309999875,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 86,
+        "runtime_s": 17.406424400000105,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: VBE adder 3b",
+      "n": 9,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 9.779886230793396,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 9.779886230793396,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 3,
+        "segments": 38,
+        "runtime_s": 99.13893790000111,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 8.788898309344878,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 3,
+        "segments": 38,
+        "runtime_s": 99.46466340000006,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          5,
+          0
+        ],
+        "segments": 84,
+        "runtime_s": 14.425140800000008,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT qwalk n=5",
+      "n": 5,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 33.205217854775526,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 33.205217854775526,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 12,
+        "segments": 84,
+        "runtime_s": 99.35069250000015,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 26.36669492803463,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 12,
+        "segments": 84,
+        "runtime_s": 99.87385149999864,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 249.44270662586723,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 540,
+        "runtime_s": 100.30511000000115,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 6.281313908784119e+139,
+        "minimum_reached": false,
+        "cuts": 162,
+        "wire_cuts": 0,
+        "gate_cuts": 162,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT qwalk n=6",
+      "n": 6,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 51.11364474632443,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 51.11364474632443,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 18,
+        "segments": 120,
+        "runtime_s": 99.44362490000094,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 51.11364474632443,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 18,
+        "segments": 120,
+        "runtime_s": 99.9566348999997,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 791.1484017166362,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 1428,
+        "runtime_s": 104.27861380000104,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": Infinity,
+        "minimum_reached": false,
+        "cuts": 456,
+        "wire_cuts": 0,
+        "gate_cuts": 456,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT grover n=5",
+      "n": 5,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 16.602608927387763,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 16.602608927387763,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 6,
+        "segments": 27,
+        "runtime_s": 99.34690650000084,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 13.183347464017318,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 6,
+        "segments": 27,
+        "runtime_s": 100.06215350000093,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 171.17991608510937,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 294,
+        "runtime_s": 99.72681039999952,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1.4334111979668174e+80,
+        "minimum_reached": false,
+        "cuts": 84,
+        "wire_cuts": 0,
+        "gate_cuts": 84,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT grover n=6",
+      "n": 6,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 23.559138720766725,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 23.559138720766725,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 8,
+        "segments": 44,
+        "runtime_s": 99.40544050000062,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 23.559138720766725,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 8,
+        "segments": 44,
+        "runtime_s": 99.97842050000145,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 453.6452621099549,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 808,
+        "runtime_s": 100.50853260000076,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 9.980310322494796e+225,
+        "minimum_reached": false,
+        "cuts": 240,
+        "wire_cuts": 0,
+        "gate_cuts": 240,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT vbe_ripple_carry_adder n=7",
+      "n": 7,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 4.724778461821945,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 4.724778461821945,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 30,
+        "runtime_s": 8.906426499999725,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 4.394449154672439,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 30,
+        "runtime_s": 8.7006736000003,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.591673732008658,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 64,
+        "runtime_s": 4.314202099998511,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 729.0000000000008,
+        "minimum_reached": true,
+        "cuts": 3,
+        "wire_cuts": 0,
+        "gate_cuts": 3,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT full_adder n=8",
+      "n": 8,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 14.51039160000073,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 16.222547100000156,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 86,
+        "runtime_s": 11.509858699999313,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT half_adder n=7",
+      "n": 7,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 9.44955692364389,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 9.44955692364389,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "segments": 35,
+        "runtime_s": 10.879561800000374,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 8.788898309344878,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 3,
+        "segments": 35,
+        "runtime_s": 12.81438590000107,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 20.350385340929538,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "segments": 64,
+        "runtime_s": 18.553255900000295,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 3486784401.000011,
+        "minimum_reached": false,
+        "cuts": 10,
+        "wire_cuts": 0,
+        "gate_cuts": 10,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "hardware: MQT hrs_cumulative_multiplier n=5",
+      "n": 5,
+      "hardware_table": true,
+      "gate": {
+        "log_cost": 32.349960922603245,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 30.87168218036663,
+        "certified": false,
+        "wire_cuts": 2,
+        "direct_cuts": 9,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 83,
+        "runtime_s": 99.80594950000159,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 28.64012902466476,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 12,
+        "segments": 83,
+        "runtime_s": 100.18512499999997,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 87.04486584770505,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 198,
+        "runtime_s": 99.32345759999953,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 6.354844318921545e+37,
+        "minimum_reached": false,
+        "cuts": 41,
+        "wire_cuts": 0,
+        "gate_cuts": 41,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "CCP(pi/4)*RZZ",
+      "n": 4,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 5,
+        "runtime_s": 0.010042199999588775,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.009693899999547284,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 5.712183948408442,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 12,
+        "runtime_s": 0.3271430999993754,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 302.5310595530373,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "CCP(pi/2)*RZZ",
+      "n": 4,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.0672068585327974,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.0672068585327974,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.008779499999945983,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.0672068585327974,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.007720900001004338,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.1900335998555045,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 12,
+        "runtime_s": 0.3118386999994982,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 487.8624980484983,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "CCZ*RZZ",
+      "n": 4,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.011499399999593152,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.006445099999837112,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 6.816063725579527,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 12,
+        "runtime_s": 0.34105000000090513,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 912.3865286679159,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Toffoli carry-fanout",
+      "n": 4,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.00484870000036608,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 5,
+        "runtime_s": 0.016376600000512553,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 8.354420906047745,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 12,
+        "runtime_s": 0.5446707999999489,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 4248.92337393998,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 0,
+        "gate_cuts": 4,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Modular CCP(pi/4) n=12",
+      "n": 12,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 45,
+        "runtime_s": 0.032555200003116624,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 1.3805953942203533,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 45,
+        "runtime_s": 0.03583050000088406,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 5.545177444479562,
+        "certified": true,
+        "wire_cuts": 2,
+        "direct_cuts": 0,
+        "widths": [
+          5,
+          5,
+          4,
+          0
+        ],
+        "segments": 52,
+        "runtime_s": 2.747353300001123,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 256.0,
+        "minimum_reached": true,
+        "cuts": 2,
+        "wire_cuts": 2,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Modular Toffoli n=12",
+      "n": 12,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 45,
+        "runtime_s": 0.2387683000015386,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.5275538844857257,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 45,
+        "runtime_s": 0.9913226000026043,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 5.545177444479562,
+        "certified": true,
+        "wire_cuts": 2,
+        "direct_cuts": 0,
+        "widths": [
+          5,
+          5,
+          4,
+          0
+        ],
+        "segments": 52,
+        "runtime_s": 3.2751470000002882,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 256.0,
+        "minimum_reached": true,
+        "cuts": 2,
+        "wire_cuts": 2,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "C3P(pi/4) bridge n=6",
+      "n": 6,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 1.4531154936591484,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 1.4531154936591484,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 8,
+        "runtime_s": 0.04579139999987092,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 1.4531154936591484,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 8,
+        "runtime_s": 0.11544839999987744,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 10.598493996020004,
+        "certified": true,
+        "wire_cuts": 2,
+        "direct_cuts": 0,
+        "widths": [
+          3,
+          3,
+          2,
+          0
+        ],
+        "segments": 38,
+        "runtime_s": 3.8483141000015166,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 40074.4396969976,
+        "minimum_reached": true,
+        "cuts": 5,
+        "wire_cuts": 2,
+        "gate_cuts": 3,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "C3P(pi/4) bridge n=8",
+      "n": 8,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 0.6588673968680018,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 0.6588673968680018,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 12,
+        "runtime_s": 0.026324499998736428,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 0.6588673968680018,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 12,
+        "runtime_s": 0.020968999999240623,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 0.6588673968680018,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 42,
+        "runtime_s": 0.021383799999966868,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1.9326022230419355,
+        "minimum_reached": true,
+        "cuts": 1,
+        "wire_cuts": 0,
+        "gate_cuts": 1,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "C3X bridge n=6",
+      "n": 6,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.6291561108623913,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.6291561108623913,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 10,
+        "runtime_s": 0.04292359999999462,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.6291561108623913,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 1,
+        "segments": 10,
+        "runtime_s": 0.0714378000011493,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 13.75871160892088,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 0,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 32,
+        "runtime_s": 3.5357186000001093,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 944784.0000000015,
+        "minimum_reached": true,
+        "cuts": 6,
+        "wire_cuts": 1,
+        "gate_cuts": 5,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "C3X bridge n=8",
+      "n": 8,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 2.1972245773362196,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 2.1972245773362196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 14,
+        "runtime_s": 0.05801210000026913,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 2.1972245773362196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 14,
+        "runtime_s": 0.5730363000002399,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 2.1972245773362196,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 36,
+        "runtime_s": 0.059546800001044176,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 9.000000000000004,
+        "minimum_reached": true,
+        "cuts": 1,
+        "wire_cuts": 0,
+        "gate_cuts": 1,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Cuccaro adder 2b",
+      "n": 6,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 30,
+        "runtime_s": 3.9549093000005087,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "segments": 30,
+        "runtime_s": 6.800274799999897,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 13.287579466295345,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "segments": 58,
+        "runtime_s": 7.025146500000119,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 589824.0000000002,
+        "minimum_reached": true,
+        "cuts": 5,
+        "wire_cuts": 4,
+        "gate_cuts": 1,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Cuccaro adder 3b",
+      "n": 8,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 8.0416196999995,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 44,
+        "runtime_s": 10.454292599999462,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "segments": 86,
+        "runtime_s": 15.004376499999125,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 65536.0,
+        "minimum_reached": true,
+        "cuts": 4,
+        "wire_cuts": 4,
+        "gate_cuts": 0,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Cuccaro adder 4b",
+      "n": 10,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          5,
+          5,
+          1,
+          0
+        ],
+        "segments": 58,
+        "runtime_s": 14.345118199998979,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 9.694591761397945,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 1,
+        "widths": [
+          5,
+          5,
+          1,
+          0
+        ],
+        "segments": 58,
+        "runtime_s": 15.597841900002095,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 13.287579466295345,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          5,
+          5,
+          0
+        ],
+        "segments": 114,
+        "runtime_s": 24.5071076000022,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 162480148.5385213,
+        "minimum_reached": false,
+        "cuts": 9,
+        "wire_cuts": 0,
+        "gate_cuts": 9,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Cuccaro adder 5b",
+      "n": 12,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 11.64678150098011,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          6,
+          6,
+          4,
+          0
+        ],
+        "segments": 72,
+        "runtime_s": 23.43140610000046,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          6,
+          6,
+          4,
+          0
+        ],
+        "segments": 72,
+        "runtime_s": 28.17998019999868,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.090354888959125,
+        "certified": true,
+        "wire_cuts": 4,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          6,
+          6,
+          0
+        ],
+        "segments": 142,
+        "runtime_s": 20.495745899999747,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1462321336.8466923,
+        "minimum_reached": false,
+        "cuts": 10,
+        "wire_cuts": 0,
+        "gate_cuts": 10,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Controlled Draper 2b",
+      "n": 5,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 7.122314627504249,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 7.122314627504249,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 3,
+        "segments": 13,
+        "runtime_s": 1.689301100001103,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 6.157196328711525,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 3,
+        "segments": 13,
+        "runtime_s": 1.3336658000007446,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 11.829249273305459,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 0,
+        "widths": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "segments": 34,
+        "runtime_s": 3.086561399999482,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 137207.44728524066,
+        "minimum_reached": true,
+        "cuts": 6,
+        "wire_cuts": 1,
+        "gate_cuts": 5,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Controlled Draper 3b",
+      "n": 7,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 13.097670764743125,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 12.479666445654159,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 2,
+        "widths": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "segments": 30,
+        "runtime_s": 46.9653115000001,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 11.253885128401894,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 6,
+        "segments": 30,
+        "runtime_s": 48.41681979999885,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 18.019282873160964,
+        "certified": true,
+        "wire_cuts": 1,
+        "direct_cuts": 0,
+        "widths": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "segments": 72,
+        "runtime_s": 26.8573080999995,
+        "status": "optimal",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1049655010485948.2,
+        "minimum_reached": false,
+        "cuts": 18,
+        "wire_cuts": 0,
+        "gate_cuts": 18,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Controlled Draper 4b",
+      "n": 9,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 19.900731488834232,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 19.77275737662904,
+        "certified": false,
+        "wire_cuts": 1,
+        "direct_cuts": 5,
+        "widths": [
+          5,
+          5,
+          0,
+          0
+        ],
+        "segments": 54,
+        "runtime_s": 99.97128510000039,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "wire_anc": {
+        "log_cost": 17.009441324960267,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 10,
+        "segments": 54,
+        "runtime_s": 99.64005250000082,
+        "status": "timelimit",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 31.172984449023954,
+        "certified": false,
+        "wire_cuts": 5,
+        "direct_cuts": 0,
+        "widths": [
+          5,
+          5,
+          4,
+          0
+        ],
+        "segments": 124,
+        "runtime_s": 99.46723480000037,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 2.2690167445089667e+24,
+        "minimum_reached": false,
+        "cuts": 30,
+        "wire_cuts": 0,
+        "gate_cuts": 30,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Grover n=4",
+      "n": 4,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 5.642034477252071,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 5.642034477252071,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 8,
+        "runtime_s": 1.3014437000001635,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 5.642034477252071,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "widths": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "segments": 8,
+        "runtime_s": 3.0493730000016512,
+        "status": "optimal",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 44.48001603016599,
+        "certified": true,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 68,
+        "runtime_s": 31.340535700001055,
+        "status": "infeasible",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 2.0769474907497128e+19,
+        "minimum_reached": false,
+        "cuts": 22,
+        "wire_cuts": 0,
+        "gate_cuts": 22,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Grover n=5",
+      "n": 5,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 5.810093729867059,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 5.810093729867059,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "segments": 10,
+        "runtime_s": 0.41163960000085353,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 4.394449154672439,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "segments": 10,
+        "runtime_s": 0.7613985999996657,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 86.15107348026024,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 148,
+        "runtime_s": 99.34051419999923,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 1.4780882941434782e+38,
+        "minimum_reached": false,
+        "cuts": 40,
+        "wire_cuts": 0,
+        "gate_cuts": 40,
+        "input": "compiled"
+      }
+    },
+    {
+      "name": "Grover n=6",
+      "n": 6,
+      "hardware_table": false,
+      "gate": {
+        "log_cost": 5.969475630516304,
+        "certified": true,
+        "input": "logical"
+      },
+      "wire": {
+        "log_cost": 5.969475630516304,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "segments": 12,
+        "runtime_s": 0.7470420999998169,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "wire_anc": {
+        "log_cost": 5.969475630516304,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 2,
+        "segments": 12,
+        "runtime_s": 0.8925254000005225,
+        "status": "infeasible",
+        "input": "logical"
+      },
+      "lowered_wire": {
+        "log_cost": 166.96589976008286,
+        "certified": false,
+        "wire_cuts": 0,
+        "direct_cuts": 0,
+        "segments": 290,
+        "runtime_s": 100.11832119999963,
+        "status": "timelimit",
+        "input": "compiled"
+      },
+      "finder": {
+        "gamma": 3.842697520047307e+75,
+        "minimum_reached": false,
+        "cuts": 80,
+        "wire_cuts": 0,
+        "gate_cuts": 80,
+        "input": "compiled"
+      }
+    }
+  ]
+}
