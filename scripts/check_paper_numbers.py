@@ -22,6 +22,7 @@ import argparse
 import json
 import math
 import re
+import statistics
 import shutil
 import subprocess
 import sys
@@ -130,7 +131,7 @@ def claims() -> list[tuple[str, str, str]]:
     out += [
         (M, "wire cuts: circuits", f"on {len(wm)} circuits with $n\\le{max(r['n'] for r in wm.values())}$"),
         (M, "wire cuts: improved", f"wire cuts improve {words[len(improved)]} of them"),
-        (M, "wire cuts: Cuccaro 2b", f"lower $\\Gamma^*$ from ${sci(math.exp(lc(c2, 'gate')))}$ to ${sci(math.exp(lc(c2, 'wire')))}$"),
+        (M, "wire cuts: Cuccaro 2b", f"lower $\\Gamma^*$ from ${sci(math.exp(lc(c2, 'gate')))}$ to $16\\times12.52\\times9^2\\approx{sci(math.exp(lc(c2, 'wire')))}$"),
         (M, "wire cuts: against compiled", f"On {len(proven)} circuits with multi-qubit gates both optima are proven, and RACF's is lower on "
             f"{len(wins)} of them, by a factor of at least ${math.floor(min(wins) * 10) / 10:.1f}$, and equal on the other {words[len(gains) - len(wins)]}"),
         (M, "wire cuts: Cuccaro 2b factor", f"adder the factor is ${math.exp(lc(c2, 'lowered_wire') - lc(c2, 'wire')):.0f}$"),
@@ -145,16 +146,60 @@ def claims() -> list[tuple[str, str, str]]:
                for c in ("ccp_pi4", "toffoli_carry_fanout") for r in ("rep_A", "rep_B"))
 
     # MIP value against the cost of the rebuilt, consolidated circuit (main V-D)
-    plans = [
-        x[f"racf_sw_only_0anc_{src}_input"]
-        for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]
-        for src in ("logical", "compiled")
-        if x.get(f"racf_sw_only_0anc_{src}_input", {}).get("post_consolidation_log_cost") is not None
-    ]
-    gaps = [p["log_cost"] - p["post_consolidation_log_cost"] for p in plans]
-    assert min(gaps) > -1e-6 and len(gaps) - sum(d > 1e-6 for d in gaps) == 22 and sum(d > 1e-6 for d in gaps) == 4
-    out += [(M, "rebuilt plans", f"we built {len(gaps)} plans without direct cuts ({len(gaps) // 2} circuits"),
-            (M, "rebuilt plans, largest gap", f"by a factor of at most ${math.exp(max(gaps)):.1f}$")]
+    ab = load("results/racf/racf_ablation.json")
+    joint = {x["name"]: x["log_cost"]["joint"] for x in ab["benchmarks"] if x["K"] == 2}
+    slack = ab["consolidation_slack"]
+    ratios = [r for x in slack for r in x["ratios"]]
+    assert all(len(x["ratios"]) == 10 for x in slack) and min(ratios) > 1 - 1e-6
+    lowest: dict[str, float] = {}
+    for x in slack:
+        lowest[x["name"]] = min(lowest.get(x["name"], math.inf), x["log_cost"] - math.log(max(x["ratios"])))
+    # even the recomputed cost stays above the optimum with ancilla-free direct cuts, unless no multi-qubit gate is cut
+    uncut = {x["name"] for x in ab["benchmarks"] if x["K"] == 2 and x["gates_cut"] == 0}
+    assert len(uncut & set(lowest)) == 2 and all(lowest[n] > joint[n] + 1e-6 for n in lowest if n not in uncut)
+    # a plan that keeps every gate whole attains the optimum, and merging its blocks again changes nothing
+    tested = [x for x in ab["benchmarks"] if x["K"] == 2 and not x["name"].startswith("Constructed")]
+    assert all(abs(x["whole_gates_recomputed"] - x["log_cost"]["joint"]) < 1e-6 for x in tested)
+    top = max(slack, key=lambda x: max(x["ratios"]))
+    assert top["name"] == "Grover n=6"
+    out += [(M, "rebuilt plans", f"we solved the {len(lowest)} circuits of Table"),
+            (M, "rebuilt plans that agree", f"agree for {sum(r < 1 + 1e-6 for r in ratios)} of the {len(ratios)} plans"),
+            (M, "rebuilt plans, largest gap", f"by a factor of up to ${max(ratios):.0f}$, reached on the Grover circuit with $n=6$"),
+            (M, "rebuilt plans, median gap", f"For the other {sum(r > 1 + 1e-6 for r in ratios)} the recomputed cost is lower, by a median factor "
+             f"of ${statistics.median(r for r in ratios if r > 1 + 1e-6):.1f}$"),
+            (M, "whole-gate plans", f"on the {len(tested)} circuits of Sect."),
+            (M, "Cuccaro 2b recomputed", f"${pow10(lowest['Cuccaro adder 2b'])}$ once")]
+
+    # Exhaustive merge check (main V-D) and the CCZ cost each adder needs (main VI-B)
+    cc = load("results/racf/racf_cost_checks.json")
+    assert set(cc["exhaustive"]) == set(lowest)
+    assert all(x["log_cost"] is not None and x["log_cost"] >= lowest[n] - 1e-6 for n, x in cc["exhaustive"].items())
+    out.append((M, "exhaustive combinations", f"(up to {max(x['combinations'] for x in cc['exhaustive'].values()):,} per circuit)".replace(",", "{,}")))
+    tau = cc["tau_certificate"]
+    assert tau["max_relative_gap"] < 1e-9 and any(x["kind"] == "benchmark" for x in tau["cases"])
+    out.append((M, "tau certificate cases", f"and for {sum(x['kind'] == 'further' for x in tau['cases'])} further cases"))
+    need = {n: x["max_ccz_overhead"] for n, x in cc["ccz_threshold"].items()}
+    half, vbe = need.pop("hardware: MQT half_adder n=7"), need.pop("hardware: VBE adder 3b")
+    rest = [v for v in need.values() if v < 100]
+    assert len(need) == 6 and len(rest) == 4
+    out += [(M, "CCZ cost needed", f"$(10^4/81)^{{1/2}}\\approx{half:.2f}$ for the half adder and $(10^4/9)^{{1/3}}\\approx{vbe:.2f}$ for the VBE"),
+            (M, "CCZ cost needed, rest", f"would need an overhead of at most ${max(rest):.2f}$")]
+
+    # Controlled phases across three fragments (main VI-C)
+    family = load("results/racf/racf_fragment_family.json")
+    fam, example = family["circuits"], family["infeasible_example"]["log_cost"]
+    assert example["direct_only"] is None and all(x["log_cost"]["direct_only"] is not None for x in fam)
+    assert all(x["mip_status"] == "optimal" for x in fam)
+    rnd = [(x["K"], x["log_cost"]) for x in fam if x["seed"] is not None]
+    wins = [(k, c["direct_only"] - c["joint"], c["lowered_only"] - c["joint"]) for k, c in rnd if c["direct_only"] > c["joint"] + 1e-9]
+    n_win = [sum(k == q for k, _, _ in wins) for q in (3, 4, 5, 6)]
+    assert all(sum(k == q for k, _ in rnd) == 20 for q in (3, 4, 5, 6)) and all(low > 1e-9 for k, _, low in wins if k >= 5)
+    assert all(c["joint"] > math.log(1e4) for k, c in rnd if k >= 4)
+    out += [(M, "family wins", f"RACF beats it on {sum(n_win)}, by a median factor of ${math.exp(statistics.median(w for _, w, _ in wins)):.1f}$ over these {sum(n_win)} "
+             f"and at most ${math.exp(max(w for _, w, _ in wins)):.0f}$"),
+            (M, "family mixed plans", f"in all {n_win[2] + n_win[3]} of its wins there"),
+            (M, "family abstract", f"RACF wins on {sum(n_win)} of {len(rnd)} constructed"),
+            (M, "infeasible example", f"$\\Gamma={pow10(example['joint'])}$ against ${pow10(example['lowered_only'])}$ for lowering")]
 
     # RACF benchmark (main Table V discussion)
     b = {x["name"]: x for x in load("results/racf/racf_phase1_benchmark.json")["benchmarks"]}
@@ -185,7 +230,7 @@ def claims() -> list[tuple[str, str, str]]:
         out.append((M, f"Grover n={n} SW logical->unified", f"${pow10(before)}$ to ${pow10(after)}$ at $n={n}$"))
     ratio = math.exp(lc("Grover 1-iter (n=6)", "racf_sw_only_0anc_logical_input")
                      - lc("Grover 1-iter (n=6)", "fixed_qiskit_opt3"))
-    out.append((M, "Grover n=6 old gap", f"${ratio:.3f}$ times worse"))
+    out.append((M, "Grover n=6 old gap", f"${ratio:.3f}$ times the overhead of ``Compiled''"))
     modes = ("racf_sw_only_0anc", "racf_ufrecht_0anc", "racf_schumann_1anc", "racf_schumann_1anc_counted")
     tmax = max(x[m]["runtime_s"] for x in b.values() for m in modes if m in x)
     out.append((M, "max SCIP time Table V", f"under ${math.ceil(tmax * 10) / 10:.1f}$~s"))
@@ -248,7 +293,7 @@ def claims() -> list[tuple[str, str, str]]:
     excl = sum(c["ratio_ci95"][0] > 1 for c in comps)
     assert excl == len(comps)
     out.append((M, "comparisons excluding 1", f"In all {excl}, the 95\\% interval"))
-    out.append((M, "plan comparisons", f"giving {len(comps)} plan comparisons"))
+    out.append((M, "plan comparisons", f"which gives {len(comps)} plan comparisons"))
     cc = {(c["case"], c["observable_name"], c["setting"]): c for c in fs["comparisons"]}
     out.append((M, "CCP(pi/4) X0X3 ratio", f"${cc[('CCP(pi/4)*RZZ', 'X_0 X_{n-1}', 'ideal')]['observed_ratio']:.1f}\\times$"))
     for case, label in (("CCP(pi/4)*RZZ", "CCP(pi/4)"), ("Toffoli carry-fanout", "carry-fanout")):
@@ -288,7 +333,7 @@ def claims() -> list[tuple[str, str, str]]:
     p_values = [r["term_means_p_value"] for r in dyn["records"]]
     inside_points = f"falls inside the interval on {ds['inside_ci']} of {ds['num_points']} points. These runs"
     out += [
-        (M, "dynamic shots", f"Over ${ds['total_shots'] / 1e6:.1f}$ million shots, the prediction again {inside_points}"),
+        (M, "dynamic shots", f"In ${ds['total_shots'] / 1e6:.2f}$ million shots, half of them with gate noise, the prediction again {inside_points}"),
         (M, "dynamic shots, exact", f"(${ds['total_shots']:,}$ shots)".replace(",", "{,}")),
         (M, "dynamic smallest p", f"a smallest $p$-value of ${min(p_values):.3f}$ among the eight points"),
         (M, "dynamic replication", f"$p$-values of ${min(rep['p_values']):.2f}$ to ${max(rep['p_values']):.2f}$"),
@@ -299,11 +344,18 @@ def claims() -> list[tuple[str, str, str]]:
     real = [b for b in ab["benchmarks"] if not b["name"].startswith("Constructed")]
     if any(abs(b["log_cost"]["direct_only"] - b["log_cost"]["joint"]) > 1e-9 for b in real):
         raise AssertionError("the direct-cut rule no longer matches RACF on every benchmark circuit")
+    if any(abs(b["log_cost"]["two_stage_worst"] - b["log_cost"]["two_stage"]) > 1e-9 for b in real):
+        raise AssertionError("the two-stage cost depends on the choice among tied optima")
     total = {k: sum(b["K"] == k for b in real) for k in (2, 3)}
     loss = {k: [b["log_cost"]["two_stage"] - b["log_cost"]["joint"] for b in real if b["K"] == k] for k in (2, 3)}
     worse = {k: [d for d in v if d > 1e-9] for k, v in loss.items()}
     both = worse[2] + worse[3]
     built = next(b for b in ab["benchmarks"] if b["name"].startswith("Constructed") and b["K"] == 3)["log_cost"]
+    big = ab["larger_gates"]
+    if set(big) != {"5", "6"}:
+        raise AssertionError("the larger gates no longer have five or six qubits")
+    out.append((M, "larger gates", f"contain {sum(v['gates'] for v in big.values())} such gates, with five or six qubits, and at every split "
+                f"the lowering costs at least ${math.floor(min(v['min_overhead_ratio'] for v in big.values()))}$ times"))
     if min(v["min_ratio"] for v in ab["single_gate"].values()) <= 1:
         raise AssertionError("a two-qubit candidate is cheaper than the direct cut")
     out += [
@@ -354,6 +406,61 @@ def claims() -> list[tuple[str, str, str]]:
         (M, "three rounds", f"With three rounds the search reached ${three['overhead']:.2f}$"),
     ]
 
+    # Gate noise and circuit counts of the CCZ cuts (main V-C, VI-D, Appendix)
+    noise = load("results/racf/chain_cut_noise.json")
+    chain, fixed_cut, ufrecht = (next(r for r in noise["rows"] if r["cut"] == c) for c in ("chain", "chain, all measured", "ufrecht"))
+    b_chain, b_ufrecht = chain["gate_noise_worst_bias"], ufrecht["gate_noise_worst_bias"]
+    crossover = (ufrecht["overhead"] - chain["overhead"]) / (b_chain**2 - b_ufrecht**2)
+    if round(fixed_cut["gate_noise_worst_bias"], 3) != round(b_chain, 3):
+        raise AssertionError("the fixed-measurement variant no longer has the chain cut's gate-noise bias")
+    if len({round(r["asymmetric_readout_worst_bias"], 3) for r in noise["rows"]}) != 1:
+        raise AssertionError("the cuts no longer share the bias for unequal readout errors")
+    shots = load("results/racf/racf_zx_finite_shot.json")["records"]
+    by_cut = {c: [r["noisy"] for r in shots if r["decomposition"] == c] for c in ("chain", "ufrecht")}
+    spans = {c: "${:.4f}$--${:.4f}$".format(min(b), max(b)) for c, r in by_cut.items() for b in [[abs(x["predicted_bias"]) for x in r]]}
+    if any(a["predicted_rmse"] >= b["predicted_rmse"] for a, b in zip(by_cut["chain"], by_cut["ufrecht"])):
+        raise AssertionError("the chain cut no longer has the lower RMSE on every noisy point")
+    three_side = noise["three_qubit_side"]
+    out += [
+        (M, "CX per shot", f"adds ${chain['cx_per_shot']:.1f}$ CX gates per shot on average, against ${ufrecht['cx_per_shot']:.1f}$"),
+        (M, "operations per side", f"uses ${chain['circuits']['two_qubit_side']}$ different operations on that side instead of "
+            f"${ufrecht['circuits']['two_qubit_side']}$"),
+        (M, "three-qubit 2-design", f"has ${three_side['elements']:,}$ elements".replace(",", "{,}")),
+        (M, "three-qubit CX count", f"each needs about ${three_side['cx_mean']:.0f}$ CX gates"),
+        (M, "noisy bias on the benchmarks", f"its bias is {spans['chain']}, against {spans['ufrecht']}"),
+        (M, "worst gate-noise bias", f"a bias of ${b_chain:.3f}$ for the chain cut and ${b_ufrecht:.3f}$ for the cut"),
+        (M, "noise crossover", f"up to about ${round(crossover, -2):,.0f}$ samples".replace(",", "{,}")),
+        (M, "unequal readout errors", f"the largest bias is ${chain['asymmetric_readout_worst_bias']:.3f}$ for all three cuts"),
+    ]
+
+    # Wire cuts with classical communication (main VI-C, VIII)
+    locc = load("results/racf/racf_wire_mip_locc.json")
+    if locc["wire_overhead"] != 9 or len(locc["benchmarks"]) != n_all:
+        raise AssertionError("unexpected LOCC run")
+    below = {k: [r for r in locc["benchmarks"] if r[k]["log_cost"] <= math.log(1e4) + 1e-9] for k in ("gate", "wire", "wire_anc", "lowered_wire")}
+    new = [r["wire"] for r in below["wire"] if r not in below["gate"]]
+    if sorted((r["wire_cuts"], r["direct_cuts"]) for r in new) != [(1, 1), (4, 0), (4, 0), (4, 0)]:
+        raise AssertionError("unexpected LOCC plans")
+    if any(sum(not r[k]["certified"] for r in locc["benchmarks"] if r not in below[k]) != 5 for k in ("wire", "wire_anc", "lowered_wire")):
+        raise AssertionError("the number of unproven LOCC runs above the budget changed")
+    out += [
+        (M, "LOCC counts", f"Now at least {len(below['wire'])} of {n_all} are executable without ancillas and at least {len(below['wire_anc'])} of {n_all} with one"),
+        (M, "LOCC counts (conclusion)", f"raise the counts to at least {len(below['wire'])} without ancillas and {len(below['wire_anc'])} with one"),
+        (M, "LOCC compiled baseline", f"The compiled circuits gain as well and reach at least {len(below['lowered_wire'])} of {n_all}"),
+        (M, "LOCC compiled baseline (conclusion)", f"against at least {len(below['lowered_wire'])} for the compiled circuits"),
+        (M, "LOCC compiled Cuccaro 2b", "against ${:,.0f}$ for the compiled circuit".format(
+            math.exp(next(r for r in locc["benchmarks"] if r["name"] == "hardware: Cuccaro adder 2b")["lowered_wire"]["log_cost"])).replace(",", "{,}")),
+        (M, "LOCC Cuccaro 2b", f"$9^3\\times12.52\\approx{max(math.exp(r['log_cost']) for r in new):,.0f}$".replace(",", "{,}")),
+    ]
+
+    # Two solves per anchor bound the speedup (main VI-E)
+    am = load("results/stability/amortization.json")["runs"]
+    bound = {(r["n"], r["p"]): r["steps"] / (2 * r["cert"]["anchors"]) for r in am}
+    if any(r["cert"]["speedup"] > bound[r["n"], r["p"]] for r in am):
+        raise AssertionError("a speedup exceeds steps / (2 anchors)")
+    large = [b for (n, _), b in bound.items() if n >= 24]
+    out.append((M, "speedup bound", f"This bound is ${min(large):.1f}$--${max(large):.1f}$ at $n=24$ and $28$"))
+
     # Readout errors in the cuts of CCZ (main VII, Appendix)
     ro = load("results/racf/chain_cut_readout.json")["rows"]
     chain_bias = {r["p"]: r["worst_bias"] for r in ro if r["cut"] == "chain"}
@@ -398,7 +505,7 @@ def claims() -> list[tuple[str, str, str]]:
     fb = sc["aer_fresh_block"]
     out.append((M, "fresh block mean+-se", f"${fb['mean_mse_ratio']:.2f}\\pm{fb['se']:.2f}$"))
 
-    # Amortization (main Table VI discussion)
+    # Amortization (main Table VIII discussion)
     runs = load("results/stability/amortization.json")["runs"]
     sp = [r["cert"]["speedup"] for r in runs]
     steps = sum(r["steps"] for r in runs)

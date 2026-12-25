@@ -20,11 +20,11 @@
         "gate_cuts": 1
       },
       "racf_find_cuts_gate_only": {
-        "gamma": 28578257.981404014,
+        "gamma": 3175361.997933773,
         "minimum_reached": false,
-        "cuts": 9,
+        "cuts": 6,
         "wire_cuts": 0,
-        "gate_cuts": 9
+        "gate_cuts": 6
       },
       "racf_find_cuts_wire_lo": {
         "gamma": 166175.87521654402,
@@ -140,14 +140,14 @@
         "gate_cuts": 40
       },
       "racf_find_cuts_gate_only": {
-        "gamma": 1.23051735929807e+20,
+        "gamma": 1.2305173592980678e+20,
         "minimum_reached": false,
         "cuts": 30,
         "wire_cuts": 0,
         "gate_cuts": 30
       },
       "racf_find_cuts_wire_lo": {
-        "gamma": 1.23051735929807e+20,
+        "gamma": 1.2305173592980678e+20,
         "minimum_reached": false,
         "cuts": 30,
         "wire_cuts": 0,
@@ -180,18 +180,18 @@
         "gate_cuts": 5
       },
       "racf_find_cuts_gate_only": {
-        "gamma": 203594.7983882065,
+        "gamma": 90897.48180055083,
         "minimum_reached": true,
-        "cuts": 8,
+        "cuts": 7,
         "wire_cuts": 0,
-        "gate_cuts": 8
+        "gate_cuts": 7
       },
       "racf_find_cuts_wire_lo": {
-        "gamma": 16452.52459540146,
+        "gamma": 5279.13304369154,
         "minimum_reached": true,
-        "cuts": 6,
+        "cuts": 5,
         "wire_cuts": 1,
-        "gate_cuts": 5
+        "gate_cuts": 4
       },
       "racf_realized": {
         "source": "logical",

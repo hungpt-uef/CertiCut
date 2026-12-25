@@ -64,7 +64,32 @@ def _solve_one_norm(columns: np.ndarray, moments: np.ndarray):
     raise RuntimeError(res.message)
 
 
-def _linear_program_measure(s: float, kappa: float, c_m: float, c_n: float) -> list[tuple[float, float, float]]:
+def largest_dual_value(dual: np.ndarray) -> float:
+    """max over all (phi, psi) of |u(phi)^T dual u(psi)|, with u(t) = (1, cos t, sin t).
+
+    For fixed phi the maximum over psi is |v0| + |(v1, v2)| with v = u(phi)^T dual. A maximum over phi is a
+    stationary point, and these satisfy v0'^2 (v1^2 + v2^2) = (v1 v1' + v2 v2')^2, a trigonometric
+    polynomial of degree 4. Its zeros are roots of a polynomial of degree 8 in exp(i phi), so no
+    maximum can hide between the points of a grid.
+    """
+    # Laurent coefficients of v_j in z = exp(i phi), for powers -1, 0, 1, and of the derivatives
+    v = [np.array([(b + 1j * c) / 2, a, (b - 1j * c) / 2]) for a, b, c in dual.T]
+    d = [w * np.array([-1j, 0, 1j]) for w in v]
+    mul = np.convolve
+    inner = mul(v[1], d[1]) + mul(v[2], d[2])
+    poly = mul(mul(d[0], d[0]), mul(v[1], v[1]) + mul(v[2], v[2])) - mul(inner, inner)
+    angles = [np.arange(8) * pi / 4]
+    if np.abs(poly).max() > 1e-14:
+        angles.append(np.angle(np.roots(poly[::-1])))
+    phi = np.concatenate(angles)
+    w = np.stack([np.ones_like(phi), np.cos(phi), np.sin(phi)], axis=1) @ dual
+    return float((np.abs(w[:, 0]) + np.hypot(w[:, 1], w[:, 2])).max())
+
+
+def _linear_program_measure(
+    s: float, kappa: float, c_m: float, c_n: float, bounds: list[float] | None = None
+) -> list[tuple[float, float, float]]:
+    """Optimal measure; ``bounds`` receives a lower bound on tau that holds over all angle pairs."""
     moments = np.array([[1.0, kappa, s * c_m], [kappa, 1.0, 0.0], [s * c_n, 0.0, 0.0]])
     start = np.arange(12) * (2.0 * pi / 12)
     points = [(float(p), float(q)) for p in start for q in start]
@@ -102,6 +127,8 @@ def _linear_program_measure(s: float, kappa: float, c_m: float, c_n: float) -> l
             added += 1
         if not added:
             break
+    if bounds is not None:
+        bounds.append(float((dual * moments).sum()) / max(1.0, largest_dual_value(dual)))
     weights = res.x[: len(points)] - res.x[len(points) :]
     return [(float(w), p, q) for w, (p, q) in zip(weights, points) if abs(w) > 1e-11]
 
@@ -120,6 +147,16 @@ def rotation_measure(alpha: float, m: int, n: int, method: str = "auto", adaptiv
     else:  # solve with the larger side first, so that gamma(m, n) == gamma(n, m) exactly
         out = [(w, phi, psi) for w, psi, phi in _linear_program_measure(s, kappa, c_n, c_m)]
     return tuple((w, phi, psi) for w, phi, psi in out if abs(w) > 1e-12)
+
+
+def tau_bounds(alpha: float, m: int, n: int, adaptive: bool = True) -> tuple[float, float]:
+    """(lower, upper) bound on tau from the linear program: a scaled dual solution and the measure found."""
+    lower: list[float] = []
+    m, n = max(m, n), min(m, n)
+    measure = _linear_program_measure(
+        sin(alpha / 2.0), cos(alpha / 2.0), chain_correction(m, adaptive), chain_correction(n, adaptive), lower
+    )
+    return lower[0], sum(abs(w) for w, _, _ in measure)
 
 
 def chain_cut_gamma(alpha: float, m: int, n: int, adaptive: bool = True) -> float:

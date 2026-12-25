@@ -51,6 +51,24 @@ def _check_branches(kraus: np.ndarray, ranks: list[int]) -> None:
         start += size
 
 
+def correction_norm(error: np.ndarray, qubits: int = 3) -> float:
+    """1-norm that suffices to add a map given by its superoperator (row-major vec) with local operations.
+
+    In the Pauli basis the map is sum_PQ R_PQ (rho -> tr(Q rho) P / d). Each such map is a product over the
+    fragments: measure Q, prepare a random eigenstate of P, and multiply the shot by both signs. This
+    needs conditioned gates and resets but no ancilla, and has 1-norm 1, so sum |R_PQ| is enough.
+    """
+    single = [np.eye(2), np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1])]
+    paulis = []
+    for combo in itertools.product(single, repeat=qubits):
+        p = np.eye(1)
+        for factor in combo:
+            p = np.kron(p, factor)
+        paulis.append(p.reshape(-1))
+    basis = np.array(paulis)
+    return float(np.abs(basis.conj() @ error @ basis.T / 2**qubits).sum())
+
+
 def verify(path: Path = DATA) -> dict[str, float]:
     """Return the 1-norm, the overhead, and the largest entrywise errors."""
     terms = json.loads(path.read_text(encoding="utf-8"))["terms"]
@@ -77,11 +95,15 @@ def verify(path: Path = DATA) -> dict[str, float]:
         phases.append(np.kron(diag, diag.conj()))
     total *= sum(np.outer(p, p.conj()) for p in phases) / len(phases)
     ccz = np.array([1.0] * 7 + [-1.0])
+    error = total - np.diag(np.kron(ccz, ccz))
+    correction = correction_norm(error)
     return {
         "terms": len(terms),
         "one_norm": norm,
         "overhead": norm**2,
-        "channel_error": float(np.abs(total - np.diag(np.kron(ccz, ccz))).max()),
+        "channel_error": float(np.abs(error).max()),
+        "correction_norm": correction,
+        "overhead_exact_cut": (norm + correction) ** 2,
         "trace_error": trace_error,
     }
 

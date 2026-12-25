@@ -1,0 +1,50 @@
+{
+  "p1": 0.001,
+  "p2": 0.01,
+  "read_1_given_0": 0.005,
+  "read_0_given_1": 0.02,
+  "rows": [
+    {
+      "cut": "chain",
+      "overhead": 12.52283633677813,
+      "terms": 10,
+      "cx_per_shot": 2.5102223791235487,
+      "circuits": {
+        "two_qubit_side": 92,
+        "one_qubit_side": 7
+      },
+      "gate_noise_worst_bias": 0.08089225641922633,
+      "asymmetric_readout_worst_bias": 0.07920000000000046
+    },
+    {
+      "cut": "chain, all measured",
+      "overhead": 14.96542448971376,
+      "terms": 10,
+      "cx_per_shot": 2.466730665187648,
+      "circuits": {
+        "two_qubit_side": 92,
+        "one_qubit_side": 7
+      },
+      "gate_noise_worst_bias": 0.0813763230362988,
+      "asymmetric_readout_worst_bias": 0.0792000000000005
+    },
+    {
+      "cut": "ufrecht",
+      "overhead": 20.25,
+      "terms": 16,
+      "cx_per_shot": 0.6666666666666666,
+      "circuits": {
+        "two_qubit_side": 8,
+        "one_qubit_side": 5
+      },
+      "gate_noise_worst_bias": 0.05776849540276022,
+      "asymmetric_readout_worst_bias": 0.07919999999999999
+    }
+  ],
+  "three_qubit_side": {
+    "elements": 2352,
+    "sampled": 24,
+    "cx_mean": 18.916666666666668,
+    "cx_max": 19
+  }
+}

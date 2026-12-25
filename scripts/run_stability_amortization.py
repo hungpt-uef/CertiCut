@@ -213,8 +213,8 @@ def replay(mip: BalancedBipartitionMIP, edges, traj: list[list[float]], p: int) 
                 ok = kappa < 1.0
             if ok:
                 certified += 1
-                # validation (not timed): anchor placement must be optimal for this iterate
-                if mip.cut_cost(w, anc["optima"][0]) > opt_J[t_idx] + 1e-7:
+                # validation (not timed): the best anchor optimum must be optimal for this iterate
+                if min(mip.cut_cost(w, sol) for sol in anc["optima"]) > opt_J[t_idx] + 1e-7:
                     failures += 1
                 trace.append(1)
             else:

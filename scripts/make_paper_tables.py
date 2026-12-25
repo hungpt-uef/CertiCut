@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
 import re
 import sys
 from pathlib import Path
@@ -176,14 +177,14 @@ def racf_table() -> str:
         rows.append(f"{label} & {b['n']} & " + " & ".join(_racf_row_cells(b)) + "\\\\")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[t]
-\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$). RACF values are optimal for the MIP objective. Values above $10^4$ are written as $10^x$, with a second decimal where one decimal would make different entries of a row look equal; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{{sec:exp-racf}}.}}\label{{tab:racf}}
+\caption{{RACF on circuits with multi-qubit gates (balanced $K=2$). RACF values are optimal for the MIP objective. Values above $10^4$ are written as $10^x$, with a second decimal where one decimal would make different entries of a row look equal; $^\dagger$ not converged; -- not run. ``Tamura'' uses the partition that is optimal for the compiled circuit, not one chosen for that method, and pays for the other gates cut there. Columns are defined in Sect.~\ref{{sec:exp-racf}}.}}\label{{tab:racf}}
 \centering
 {{\footnotesize\setlength{{\tabcolsep}}{{3.2pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrr@{{}}}}
 \toprule
  & & & & & \multicolumn{{4}}{{c}}{{RACF}} & \\
 \cmidrule(lr){{6-9}}
-Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + direct, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
+Circuit & $n$ & Compiled & Qiskit & Best fixed SW & 2q QPD & + direct, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
  & & & cut finder & & & & (in capacity) & (+1 width) & (2 anc.)\\
 \midrule
 {body}
@@ -210,24 +211,49 @@ def _pretty_racf_name(raw: str) -> str:
     return s
 
 
+def lowest_recomputed() -> dict[str, float]:
+    """Per RACF circuit: lowest log-cost of a tied two-qubit-only plan after merging its blocks again."""
+    out: dict[str, float] = {}
+    for x in json.loads((RACF / "racf_ablation.json").read_text(encoding="utf-8"))["consolidation_slack"]:
+        value = x["log_cost"] - math.log(max(x["ratios"]))
+        out[x["name"]] = min(value, out.get(x["name"], math.inf))
+    return out
+
+
+def _ablation_name(name: str) -> str:
+    """Name of a benchmark in the ablation file, e.g. 'Cuccaro adder 2b (n=6)' -> 'Cuccaro adder 2b'."""
+    if name.startswith(("Cuccaro", "Ctrl-Draper")):
+        return name.split(" (")[0].replace("Ctrl-Draper", "Controlled Draper")
+    return name.replace(" 1-iter", "").replace("(n=", "n=").removesuffix(")") if " (n=" in name else name
+
+
 def racf_full_table() -> str:
     d = json.loads((RACF / "racf_phase1_benchmark.json").read_text(encoding="utf-8"))
     rows = []
+    recomputed = lowest_recomputed()
+    used = set()
     for b in d["benchmarks"]:
         name = _pretty_racf_name(b["name"])
+        cells = _racf_row_cells(b)
+        key = _ablation_name(b["name"])
+        if key in recomputed:
+            used.add(key)
+            if recomputed[key] < b["racf_sw_only_0anc"]["log_cost"] - 1e-6:
+                cells[3] += f" ({fmt_gamma(None, recomputed[key])})"
         t = max(b[k].get("runtime_s") or 0.0 for k in
                 ("racf_sw_only_0anc", "racf_ufrecht_0anc", "racf_schumann_1anc", "racf_schumann_1anc_counted"))
         rows.append(
-            f"{name} & {b['n']} & {b.get('compiled_2q_gates', '--')} & " + " & ".join(_racf_row_cells(b)) + f" & {t:.2f}\\\\"
+            f"{name} & {b['n']} & {b.get('compiled_2q_gates', '--')} & " + " & ".join(cells) + f" & {t:.2f}\\\\"
         )
+    assert used == set(recomputed), set(recomputed) - used
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[!t]
-\caption{{Full RACF benchmark (balanced $K=2$, RACF values optimal for the MIP objective). Columns and number formatting as in Table~\ref{{tab:racf}}; ``2q'' is the number of two-qubit blocks of the compiled circuit; $t$ is the longest SCIP time over the four RACF modes and both inputs. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:racf-full}}
+\caption{{Full RACF benchmark (balanced $K=2$, RACF values optimal for the MIP objective). Columns and number formatting as in Table~\ref{{tab:racf}}; ``Blocks'' is the number of two-qubit blocks of the compiled circuit; in parentheses, the lowest cost of a tied two-qubit-only plan after its blocks are merged again, where this is lower (ten solver seeds, circuits with $n\le8$; Sect.~\ref{{sec:racf-mip}}); $t$ is the longest SCIP time over the four RACF modes and both inputs. $^\dagger$ Qiskit's cut finder did not converge within 10{{,}}000 backjumps.}}\label{{tab:racf-full}}
 \centering
-{{\scriptsize\renewcommand{{\arraystretch}}{{0.93}}\setlength{{\tabcolsep}}{{5pt}}%
+{{\scriptsize\renewcommand{{\arraystretch}}{{0.85}}\setlength{{\tabcolsep}}{{5pt}}%
 \begin{{tabular}}{{@{{}}lrrrrrrrrrrr@{{}}}}
 \toprule
-Circuit & $n$ & 2q & Compiled & Qiskit & Best SW & RACF SW & +direct 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
+Circuit & $n$ & Blocks & Compiled & Qiskit & Best SW & RACF 2q & +direct 0 & 1 anc.\ cap. & 1 anc.\ +w & Tamura & $t$ (s)\\
 \midrule
 {body}
 \bottomrule
@@ -291,6 +317,40 @@ Threshold & Consolidation & RACF, no ancilla & RACF, 1 ancilla\\
 """
 
 
+def fragment_family_table() -> str:
+    """RACF against the two pure strategies on the circuits with controlled phases across three fragments."""
+    data = json.loads((RACF / "racf_fragment_family.json").read_text(encoding="utf-8"))["circuits"]
+    lines, total = [], [0, 0, 0]
+    for k in (3, 4, 5, 6):
+        rows = [r for r in data if r["K"] == k and r["seed"] is not None]
+        costs = [r["log_cost"] for r in rows]
+        gaps = [c["direct_only"] - c["joint"] for c in costs]
+        wins = [g for g in gaps if g > 1e-9]
+        both = sum(min(c["direct_only"], c["lowered_only"]) > c["joint"] + 1e-9 for c in costs)
+        total = [t + x for t, x in zip(total, (len(rows), len(wins), both))]
+        lines.append(f"{k} & {2 * k} & {rows[0]['partitions']:,} & {len(rows)} & {len(wins)} & {both} & "
+                     f"{math.exp(statistics.median(wins)):.1f} & {math.exp(max(wins)):.1f}".replace(",", "{,}") + r"\\")
+    body = "\n".join(lines)
+    return rf"""\begin{{table}}[t]
+\caption{{RACF without ancillas on circuits built from $K$ $\mathrm{{iSWAP}}$-coupled pairs and $K-2$ random $\mathrm{{CCP}}$ gates, cut into $K$ two-qubit fragments. ``Rule'' cuts every gate directly; ``both'' means cheaper than the rule and than lowering every gate. The factors are over the rule, on the circuits where RACF is cheaper.}}\label{{tab:family}}
+\centering
+\footnotesize
+\setlength{{\tabcolsep}}{{4pt}}
+\begin{{tabular}}{{@{{}}rrrrrrrr@{{}}}}
+\toprule
+ & & & & \multicolumn{{2}}{{c}}{{RACF cheaper than}} & \multicolumn{{2}}{{c}}{{Factor}}\\
+\cmidrule(lr){{5-6}}\cmidrule(l){{7-8}}
+$K$ & $n$ & Partitions & Circuits & rule & both & median & largest\\
+\midrule
+{body}
+\midrule
+\multicolumn{{3}}{{@{{}}l}}{{Total}} & {total[0]} & {total[1]} & {total[2]} & & \\
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
 def ccz_cuts_table() -> str:
     """Known cuts of CCZ with two of its qubits on one side, by the resources they need."""
     adaptive = chain_cut_gamma(math.pi, 2, 1) ** 2
@@ -336,7 +396,7 @@ def optimality_table() -> str:
                     f"{'--' if chain - found < 1e-4 else f'{100 * (1 - found / chain):.2f}' + chr(92) + '%'}" + r"\\")
     body = "\n".join(rows)
     return rf"""\begin{{table}}[!t]
-\caption{{Overhead $\Gamma$ of the chain cut and of the cheapest cut found with one round of measurements, the class of Proposition~\ref{{prop:ccz-optimal}}. --: none exists.}}\label{{tab:optimality}}
+\caption{{Overhead $\Gamma$ of the chain cut and of the cheapest ancilla-free cut found with one round of measurements, the class of Proposition~\ref{{prop:ccz-optimal}}. --: none exists.}}\label{{tab:optimality}}
 \centering\footnotesize
 \begin{{tabular}}{{@{{}}llrrr@{{}}}}
 \toprule
@@ -368,6 +428,7 @@ def circuit_label(name: str) -> str:
 def wire_table() -> str:
     """RACF with gate and wire cuts in one MIP."""
     rows, seen = [], set()
+    locc = {r["name"]: r for r in json.loads((RACF / "racf_wire_mip_locc.json").read_text(encoding="utf-8"))["benchmarks"]}
     for r in json.loads((RACF / "racf_wire_mip.json").read_text(encoding="utf-8"))["benchmarks"]:
         key = (r["name"].removeprefix("hardware: "), r["n"])
         if key in seen:  # the Cuccaro adders occur in both benchmark sets
@@ -384,17 +445,27 @@ def wire_table() -> str:
             if r[key].get("wire_cuts"):
                 text += f" ({r[key]['wire_cuts']})"
             cells.append(text + ("" if r[key]["certified"] else r"\textsuperscript{$\dagger$}"))
+        if r["name"] in locc:
+            for key in keys[1:]:
+                v = locc[r["name"]][key]
+                text = fmt_gamma(None, v["log_cost"])
+                if key == "wire" and v["log_cost"] < r["gate"]["log_cost"] - 1e-6:
+                    text = f"$\\mathbf{{{text[1:-1]}}}$" if text.startswith("$") else f"\\textbf{{{text}}}"
+                cells.append(text + (f" ({v['wire_cuts']})" if v.get("wire_cuts") else "")
+                             + ("" if v["certified"] else r"\textsuperscript{$\dagger$}"))
+        else:
+            cells += ["--"] * 3
         rows.append(f"{circuit_label(r['name'])} & {r['n']} & {(r['n'] + 1) // 2} & {' & '.join(cells)}" + r"\\")
     body = "\n".join(rows)
     return rf"""\begin{{table*}}[!t]
-\caption{{Overhead $\Gamma^*$ when wire cuts ($\Gamma=16$ each) join the search, with at most four fragments of the given width. In parentheses: number of wire cuts in the plan. Bold: ancilla-free RACF improves by cutting wires. $^\dagger$ not proven optimal within the time limit. ``Compiled'' applies the same MIP to the compiled circuit without lifting.}}\label{{tab:wire}}
+\caption{{Overhead $\Gamma^*$ when wire cuts join the search, with at most four fragments of the given width. A wire cut costs $16$ with local operations and $9$ with classical communication (--: not run). In parentheses: number of wire cuts. Bold: RACF improved by cutting wires. $^\dagger$ not proven optimal within the time limit. ``Compiled'': the same MIP on the compiled circuit, without lifting.}}\label{{tab:wire}}
 \centering
-{{\scriptsize\renewcommand{{\arraystretch}}{{0.84}}\setlength{{\tabcolsep}}{{4pt}}%
-\begin{{tabular}}{{@{{}}lrrrrrr@{{}}}}
+{{\scriptsize\renewcommand{{\arraystretch}}{{0.82}}\setlength{{\tabcolsep}}{{4pt}}%
+\begin{{tabular}}{{@{{}}lrrrrrrrrr@{{}}}}
 \toprule
- & & & \multicolumn{{3}}{{c}}{{RACF}} & Compiled\\
-\cmidrule(lr){{4-6}}
-Circuit & $n$ & Width & Gate cuts only & Gate + wire & Gate + wire, 1 anc. & Gate + wire\\
+ & & & & \multicolumn{{3}}{{c}}{{Wire cut $\Gamma=16$}} & \multicolumn{{3}}{{c}}{{Wire cut $\Gamma=9$}}\\
+\cmidrule(lr){{5-7}}\cmidrule(l){{8-10}}
+Circuit & $n$ & Width & RACF, no wire cuts & RACF & RACF, 1 anc. & Compiled & RACF & RACF, 1 anc. & Compiled\\
 \midrule
 {body}
 \bottomrule
@@ -410,6 +481,7 @@ def main() -> None:
     (OUT / "tab_racf_full.tex").write_text(racf_full_table(), encoding="utf-8")
     (OUT / "tab_ccz_cuts.tex").write_text(ccz_cuts_table(), encoding="utf-8")
     (OUT / "tab_thresholds.tex").write_text(thresholds_table(), encoding="utf-8")
+    (OUT / "tab_fragment_family.tex").write_text(fragment_family_table(), encoding="utf-8")
     (OUT / "tab_optimality.tex").write_text(optimality_table(), encoding="utf-8")
     (OUT / "tab_wire.tex").write_text(wire_table(), encoding="utf-8")
     am = amortization_table()

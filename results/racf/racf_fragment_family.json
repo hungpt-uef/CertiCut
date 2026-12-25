@@ -1,0 +1,1279 @@
+{
+  "circuits": [
+    {
+      "K": 6,
+      "n": 12,
+      "seed": null,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 21.08966276932392,
+        "direct_only": 21.08966276932392,
+        "lowered_only": 23.47368995485855
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3543699000001652
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 0,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 28.278203784782324,
+        "direct_only": 31.47530186473933,
+        "lowered_only": 30.830405081908395
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.2011042999947676
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 1,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 24.29738576545832,
+        "direct_only": 27.364197420510706,
+        "lowered_only": 30.097960564543
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.313913699996192
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 2,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 23.104856895596768,
+        "direct_only": 24.97679695553526,
+        "lowered_only": 24.349238808425767
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.0509613000031095
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 3,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 23.38976507120489,
+        "direct_only": 23.38976507120489,
+        "lowered_only": 28.691900042576016
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.943075700008194
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 4,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 26.162287699928346,
+        "direct_only": 27.63011161477357,
+        "lowered_only": 30.64346944993717
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.723593600007007
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 5,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 23.38071645483207,
+        "direct_only": 24.48415192604709,
+        "lowered_only": 27.838706217591348
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.8180458999995608
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 6,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 24.17464344891586,
+        "direct_only": 24.17464344891586,
+        "lowered_only": 30.885728352107833
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.324795599997742
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 7,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 22.171412082821206,
+        "direct_only": 23.692642832629332,
+        "lowered_only": 25.703100060153982
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.490129199999501
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 8,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 26.65443309002275,
+        "direct_only": 30.631094702869667,
+        "lowered_only": 28.514749936164268
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.464999899995746
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 9,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 19.023174497496605,
+        "direct_only": 19.023174497496605,
+        "lowered_only": 23.641369392720204
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.4158451999974204
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 10,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 23.426124937365536,
+        "direct_only": 23.426124937365536,
+        "lowered_only": 28.894301179532583
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.7828676999924937
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 11,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 25.008315966803053,
+        "direct_only": 30.76986512428253,
+        "lowered_only": 29.333779935933045
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.605011799998465
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 12,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 22.61944721299796,
+        "direct_only": 22.61944721299796,
+        "lowered_only": 27.244790250930023
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.5851970999938203
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 13,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 25.02151792922264,
+        "direct_only": 25.02151792922264,
+        "lowered_only": 32.948311873968905
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 3.445250600008876
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 14,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 18.571827282540127,
+        "direct_only": 18.571827282540127,
+        "lowered_only": 23.40073873784153
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.2224208999978146
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 15,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 24.12728746478023,
+        "direct_only": 24.12728746478023,
+        "lowered_only": 30.862921533193127
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.417204799989122
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 16,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 27.440675072590636,
+        "direct_only": 28.802478404591128,
+        "lowered_only": 33.24582342341789
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.510408899994218
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 17,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 23.19512579211101,
+        "direct_only": 25.96892840351609,
+        "lowered_only": 26.639385341461214
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.9985244999988936
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 18,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 28.03298632845216,
+        "direct_only": 29.149401286003027,
+        "lowered_only": 34.17151526831208
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.6330153000017162
+    },
+    {
+      "K": 6,
+      "n": 12,
+      "seed": 19,
+      "partitions": 10395,
+      "gates": 4,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 30.287688185213863,
+        "direct_only": 32.27611654069596,
+        "lowered_only": 33.0226169965805
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.610450200008927
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": null,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 16.91588272993841,
+        "direct_only": 19.709067375103565,
+        "lowered_only": 18.107896322705724
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.7397953000036068
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 0,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 17.66101566856092,
+        "direct_only": 17.66101566856092,
+        "lowered_only": 22.629224021297254
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.0317009999998845
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 1,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 20.176117906738977,
+        "direct_only": 22.138373206061434,
+        "lowered_only": 23.75652391249113
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.9741257999994559
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 2,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 17.357153194582907,
+        "direct_only": 20.28584413593313,
+        "lowered_only": 20.092368688123415
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.358532300000661
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 3,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 17.628394559078274,
+        "direct_only": 20.33398773237674,
+        "lowered_only": 19.807183111370854
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3563241000083508
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 4,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 20.871399743586522,
+        "direct_only": 22.331964689898097,
+        "lowered_only": 24.288711114518055
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.1061044999951264
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 5,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 21.37158500069611,
+        "direct_only": 21.37158500069611,
+        "lowered_only": 22.52706048199114
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3680838000000222
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 6,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 18.071795892873077,
+        "direct_only": 18.071795892873077,
+        "lowered_only": 22.666391487921857
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.8261484999966342
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 7,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 16.83436177381239,
+        "direct_only": 16.83436177381239,
+        "lowered_only": 20.162166423663294
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3006806000048527
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 8,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 20.976747218779433,
+        "direct_only": 22.389814971320092,
+        "lowered_only": 24.170327325331936
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.4017409999942174
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 9,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 18.61221146845789,
+        "direct_only": 18.61221146845789,
+        "lowered_only": 24.02242902060607
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.0783028000005288
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 10,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 18.123164093794976,
+        "direct_only": 21.08515947200932,
+        "lowered_only": 21.3384759443371
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.128214600001229
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 11,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 20.025275299984333,
+        "direct_only": 21.79673131536754,
+        "lowered_only": 22.528794117841876
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3560001000005286
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 12,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 18.823153116949925,
+        "direct_only": 18.823153116949925,
+        "lowered_only": 24.80048713656081
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.3757614999922225
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 13,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 19.353269787397185,
+        "direct_only": 21.16873037468129,
+        "lowered_only": 21.236389646532423
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.2102933999995003
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 14,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 18.92297722550877,
+        "direct_only": 21.756157910632023,
+        "lowered_only": 23.204018316258754
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.9738814999873284
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 15,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 19.483668896984053,
+        "direct_only": 21.62401602552972,
+        "lowered_only": 22.538578564000776
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.1351164000079734
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 16,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 17.398758449206,
+        "direct_only": 17.398758449206,
+        "lowered_only": 21.654252216021796
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.8509807999944314
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 17,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 18.089401797328108,
+        "direct_only": 18.089401797328108,
+        "lowered_only": 22.527377526457016
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.1523214999906486
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 18,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 17.59434423178807,
+        "direct_only": 17.59434423178807,
+        "lowered_only": 21.29134024965895
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.9914654999884078
+    },
+    {
+      "K": 5,
+      "n": 10,
+      "seed": 19,
+      "partitions": 945,
+      "gates": 3,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 20.389789902604797,
+        "direct_only": 20.389789902604797,
+        "lowered_only": 20.65192211457727
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.1286467000027187
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": null,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 10.54483138466196,
+        "direct_only": 10.54483138466196,
+        "lowered_only": 11.736844977429275
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.9391616000066279
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 0,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 16.015062163399385,
+        "direct_only": 16.015062163399385,
+        "lowered_only": 16.148139156743483
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.739195700007258
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 1,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.479221263867784,
+        "direct_only": 12.479221263867784,
+        "lowered_only": 16.21962091249234
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.6181472000025678
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 2,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.562547896143673,
+        "direct_only": 11.562547896143673,
+        "lowered_only": 14.37185123513411
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.8863628999970388
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 3,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 15.294243158238725,
+        "direct_only": 15.644574081347171,
+        "lowered_only": 15.294243158238725
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.9915382000035606
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 4,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.61795027368354,
+        "direct_only": 11.61795027368354,
+        "lowered_only": 14.18241802908651
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.140195299987681
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 5,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 15.434014944465451,
+        "direct_only": 15.597816614402419,
+        "lowered_only": 15.434014944465451
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.9942831999942428
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 6,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 15.972332034820493,
+        "direct_only": 15.972332034820493,
+        "lowered_only": 16.247420328112767
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.946014599991031
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 7,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.113746273357489,
+        "direct_only": 11.113746273357489,
+        "lowered_only": 13.637887460901407
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.555088799999794
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 8,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.088352848280978,
+        "direct_only": 12.088352848280978,
+        "lowered_only": 15.0516640542863
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.0060878999938723
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 9,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 10.659614474189075,
+        "direct_only": 10.659614474189075,
+        "lowered_only": 11.946432936272778
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.6619467999989865
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 10,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 13.666530720209941,
+        "direct_only": 14.73974825786259,
+        "lowered_only": 13.666530720209941
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.876728200004436
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 11,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.084527413033104,
+        "direct_only": 11.084527413033104,
+        "lowered_only": 13.26829142897984
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.8867048000101931
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 12,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.243580450784332,
+        "direct_only": 12.243580450784332,
+        "lowered_only": 15.598895021294268
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.2124575000052573
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 13,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.219137173261092,
+        "direct_only": 11.219137173261092,
+        "lowered_only": 13.045217315944843
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.1117525000008754
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 14,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.263510760914524,
+        "direct_only": 12.263510760914524,
+        "lowered_only": 15.590376309329478
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.9677194999967469
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 15,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.031696964080393,
+        "direct_only": 12.031696964080393,
+        "lowered_only": 15.144358070296867
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.4602076000010129
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 16,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 16.395834226893513,
+        "direct_only": 16.395834226893513,
+        "lowered_only": 17.404773379312218
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.6603848000086145
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 17,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 11.998249681566438,
+        "direct_only": 11.998249681566438,
+        "lowered_only": 15.262310392215257
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.8028560000093421
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 18,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 2,
+      "log_cost": {
+        "joint": 14.103902846091525,
+        "direct_only": 15.115863256482285,
+        "lowered_only": 14.103902846091525
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 2.6468021999899065
+    },
+    {
+      "K": 4,
+      "n": 8,
+      "seed": 19,
+      "partitions": 105,
+      "gates": 2,
+      "gates_lowered": 0,
+      "log_cost": {
+        "joint": 12.058479889764904,
+        "direct_only": 12.058479889764904,
+        "lowered_only": 15.314666692593672
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.5486335000023246
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": null,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.37105134527645,
+        "direct_only": 9.164235990441606,
+        "lowered_only": 6.37105134527645
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.02556590001040604
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 0,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 5.996425063157415,
+        "direct_only": 8.947334768014828,
+        "lowered_only": 5.996425063157415
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.02060709999932442
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 1,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 7.945627025160394,
+        "direct_only": 9.906061987902591,
+        "lowered_only": 7.945627025160394
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.6309187000006204
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 2,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 5.469182807571889,
+        "direct_only": 8.611793602076908,
+        "lowered_only": 5.469182807571889
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.01556420000270009
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 3,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 8.882797901927894,
+        "direct_only": 10.202905698117975,
+        "lowered_only": 8.882797901927894
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.8305789000005461
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 4,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 7.844546629650015,
+        "direct_only": 9.866729622250165,
+        "lowered_only": 7.844546629650015
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.4245950000040466
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 5,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 8.455106563340578,
+        "direct_only": 10.084115874676327,
+        "lowered_only": 8.455106563340578
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.43570300001010764
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 6,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 7.126299218679678,
+        "direct_only": 9.553655562229833,
+        "lowered_only": 7.126299218679678
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.02576509999926202
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 7,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 9.204101018180005,
+        "direct_only": 10.26823613297723,
+        "lowered_only": 9.204101018180005
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.23654449998866767
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 8,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.305243342578795,
+        "direct_only": 9.12732871216307,
+        "lowered_only": 6.305243342578795
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.02056020000600256
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 9,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 7.0761793561959365,
+        "direct_only": 9.52971185558202,
+        "lowered_only": 7.0761793561959365
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.018202100007329136
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 10,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 8.419768983308245,
+        "direct_only": 10.07294392120723,
+        "lowered_only": 8.419768983308245
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 1.8989686999993864
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 11,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.186745386578896,
+        "direct_only": 9.059607144344902,
+        "lowered_only": 6.186745386578896
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.013436699999147095
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 12,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 8.586200325742666,
+        "direct_only": 10.123858741642605,
+        "lowered_only": 8.586200325742666
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.35281329999270383
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 13,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 7.003406275107304,
+        "direct_only": 9.494469755404259,
+        "lowered_only": 7.003406275107304
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.01369439999689348
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 14,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.071692121670754,
+        "direct_only": 8.992262468797655,
+        "lowered_only": 6.071692121670754
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.02158919999783393
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 15,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.9694178551690005,
+        "direct_only": 9.477816850673827,
+        "lowered_only": 6.9694178551690005
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.01245589999598451
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 16,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 8.378769130582537,
+        "direct_only": 10.059746635979483,
+        "lowered_only": 8.378769130582537
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.161675399998785
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 17,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.410423822101835,
+        "direct_only": 9.186081404055733,
+        "lowered_only": 6.410423822101835
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.013008699999772944
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 18,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.637703570293761,
+        "direct_only": 9.308799783443096,
+        "lowered_only": 6.637703570293761
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.01495450000220444
+    },
+    {
+      "K": 3,
+      "n": 6,
+      "seed": 19,
+      "partitions": 15,
+      "gates": 1,
+      "gates_lowered": 1,
+      "log_cost": {
+        "joint": 6.727292765459546,
+        "direct_only": 9.355615019324947,
+        "lowered_only": 6.727292765459546
+      },
+      "mip_status": "optimal",
+      "mip_time_s": 0.014643900009104982
+    }
+  ],
+  "infeasible_example": {
+    "K": 6,
+    "n": 12,
+    "seed": null,
+    "partitions": 10395,
+    "gates": 4,
+    "gates_lowered": 2,
+    "log_cost": {
+      "joint": 34.26724791930012,
+      "direct_only": null,
+      "lowered_only": 35.51127597947744
+    },
+    "mip_status": "optimal",
+    "mip_time_s": 3.4900542999967
+  }
+}

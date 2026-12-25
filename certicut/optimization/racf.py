@@ -6,7 +6,7 @@ Jointly optimizes:
 2. For each multi-qubit gate ``g`` (either native pre-lowering or certified-lifted 3-qubit
    Sleator-Weinfurter / Toffoli block), one candidate decomposition ``d in D_g``:
    - a 2-qubit lowering orientation (6 full-S_3 SW orientations for 3q, S_4-symmetric
-     recursive SW family for 4q, or consolidated Qiskit lowering for arity >= 5), or
+     recursive SW and Gray-code families for 4q, or consolidated Qiskit lowering for arity >= 5), or
    - a direct ZX-calculus multi-controlled cut prior to lowering (Schumann et al. 2025
      with gamma = 3 per bridge cut / 1 clean ancilla, or Ufrecht et al. 2023 ancilla-free), or
    - for CCP/C^3P with another angle, in the one-ancilla mode, an AND-ancilla rewrite that cuts
@@ -235,6 +235,7 @@ def solve_racf_from_structure(
     build_realized: bool = True,
     count_ancillas_in_capacity: bool = False,
     objective_limit: float | None = None,
+    random_seed: int = 0,
 ) -> RACFResult:
     """Solve the exact joint RACF MIP on a pre-extracted ``RACFCircuitStructure``.
 
@@ -246,7 +247,7 @@ def solve_racf_from_structure(
     needs one free slot in every fragment that holds two or more qubits of the gate.
 
     ``objective_limit`` discards plans whose log-cost exceeds it; status "infeasible" then means that
-    no plan reaches the limit.
+    no plan reaches the limit.  ``random_seed`` only affects which of several tied optimal plans is returned.
     """
     n = structure.num_qubits
     lower, upper = _capacities(n, num_fragments, lower_capacities, upper_capacities)
@@ -296,8 +297,8 @@ def solve_racf_from_structure(
     model = Model("certicut_racf")
     started = perf_counter()
     model.hideOutput(True)
-    model.setIntParam("randomization/randomseedshift", 0)
-    model.setIntParam("randomization/permutationseed", 0)
+    model.setIntParam("randomization/randomseedshift", random_seed)
+    model.setIntParam("randomization/permutationseed", random_seed)
     if feasibility_tolerance is not None:
         model.setRealParam("numerics/feastol", feasibility_tolerance)
     if time_limit_s is not None:
@@ -587,6 +588,7 @@ def solve_racf(
     feasibility_tolerance: float | None = None,
     build_realized: bool = True,
     count_ancillas_in_capacity: bool = False,
+    random_seed: int = 0,
 ) -> RACFResult:
     """Extract multi-qubit structure and solve the exact joint RACF MIP."""
     structure = extract_racf_structure(
@@ -607,6 +609,7 @@ def solve_racf(
         feasibility_tolerance=feasibility_tolerance,
         build_realized=build_realized,
         count_ancillas_in_capacity=count_ancillas_in_capacity,
+        random_seed=random_seed,
     )
 
 

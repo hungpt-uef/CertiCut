@@ -14,7 +14,10 @@ Every variant first solves the balanced two-fragment problem without wire cuts. 
 the wire MIP, so the wire MIP only looks for strictly cheaper plans. ``certified`` means that it finished:
 either its plan is optimal or no plan beats the gate-only one.
 
-Outputs: results/racf/racf_wire_mip.json.
+With ``--locc`` a wire cut costs 9, which needs classical communication between the fragments. Plans stored by the
+default run are reused where they are cheaper, so run that one first.
+
+Outputs: results/racf/racf_wire_mip.json, or racf_wire_mip_locc.json with ``--locc``.
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ for entry in (ROOT, ROOT / "scripts"):
         sys.path.insert(0, str(entry))
 
 from certicut.optimization.racf import solve_racf  # noqa: E402
-from certicut.optimization.racf_wire import solve_racf_with_wire_cuts  # noqa: E402
+from certicut.optimization.racf_wire import LO_WIRE_OVERHEAD, solve_racf_with_wire_cuts  # noqa: E402
 from run_racf_ablation import circuits as ablation_circuits  # noqa: E402
 from run_racf_benchmark import balanced_caps, lower_to_2q_opt3_consolidated, run_official_find_cuts  # noqa: E402
 from run_racf_phase2_hardware_bases import benchmark_suite  # noqa: E402
@@ -53,8 +56,8 @@ def circuits() -> list[tuple[str, bool, QuantumCircuit]]:
     return out
 
 
-def solve(job: tuple[QuantumCircuit, str, str, float]) -> dict[str, Any]:
-    circuit, variant, source, limit = job
+def solve(job: tuple[QuantumCircuit, str, str, float, float]) -> dict[str, Any]:
+    circuit, variant, source, limit, wire_overhead = job
     n = circuit.num_qubits
     if source == "compiled":
         circuit = transpile(circuit, basis_gates=["rz", "sx", "x", "cx"], optimization_level=3, seed_transpiler=0,
@@ -72,7 +75,7 @@ def solve(job: tuple[QuantumCircuit, str, str, float]) -> dict[str, Any]:
         return {"log_cost": known.objective_log_cost, "certified": known_optimal}
     res = solve_racf_with_wire_cuts(
         circuit, num_fragments=FRAGMENTS, max_width=upper[0], direct_cut_mode=mode, lift_lowered_3q=lift,
-        time_limit_s=limit, objective_limit=known.objective_log_cost - 1e-6,
+        time_limit_s=limit, objective_limit=known.objective_log_cost - 1e-6, wire_overhead=wire_overhead,
     )
     out = {"segments": len(res.segments), "runtime_s": res.racf.runtime_s, "status": res.racf.status}
     if res.log_cost is None:
@@ -82,14 +85,34 @@ def solve(job: tuple[QuantumCircuit, str, str, float]) -> dict[str, Any]:
             "direct_cuts": res.racf.num_direct_cuts, "widths": list(res.widths), **out}
 
 
+def reuse_local_plans(rows: list[dict[str, Any]], local: list[dict[str, Any]], overhead: float) -> None:
+    """A stored plan for local wire cuts stays feasible when wire cuts get cheaper; keep it where it wins."""
+    stored = {r["name"]: r for r in local}
+    for row in rows:
+        for variant in ("wire", "wire_anc", "lowered_wire"):
+            plan = stored[row["name"]][variant]
+            cost = plan["log_cost"] - plan.get("wire_cuts", 0) * math.log(LO_WIRE_OVERHEAD / overhead)
+            if cost < row[variant]["log_cost"] - 1e-6:
+                if row[variant]["certified"]:
+                    raise RuntimeError(f"{row['name']}: a certified plan is worse than a feasible one")
+                row[variant] = {**plan, "log_cost": cost, "certified": False, "taken_from": "local wire cuts"}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--time-limit", type=float, default=100.0)
     parser.add_argument("--output", type=Path, default=OUT_JSON)
     parser.add_argument("--only-missing", action="store_true", help="keep the stored circuits and solve the others")
+    parser.add_argument("--locc", action="store_true",
+                        help="wire cuts with classical communication (cost 9), hardware-table circuits, without Qiskit's finder")
     args = parser.parse_args()
-    cases, jobs = circuits(), []
+    overhead, variants = LO_WIRE_OVERHEAD, ("gate", "wire", "wire_anc", "lowered_wire", "finder")
+    if args.locc:
+        overhead, variants = 9.0, ("gate", "wire", "wire_anc", "lowered_wire")
+        if args.output == OUT_JSON:
+            args.output = OUT_JSON.with_name("racf_wire_mip_locc.json")
+    cases, jobs = [c for c in circuits() if c[1] or not args.locc], []
     order, kept = [name for name, _, _ in cases], []
     if args.only_missing:
         old = json.loads(args.output.read_text(encoding="utf-8"))
@@ -99,9 +122,9 @@ def main() -> None:
         cases = [c for c in cases if c[0] not in {r["name"] for r in kept}]
     for name, _, qc in cases:
         multi = any(len(inst.qubits) > 2 for inst in qc.data)
-        for variant in ("gate", "wire", "wire_anc", "lowered_wire", "finder"):
+        for variant in variants:
             sources = ("compiled",) if variant in ("lowered_wire", "finder") else (("logical", "compiled") if multi else ("logical",))
-            jobs += [((name, variant, source), (qc, variant, source, args.time_limit)) for source in sources]
+            jobs += [((name, variant, source), (qc, variant, source, args.time_limit, overhead)) for source in sources]
     rows = {name: {"name": name, "n": qc.num_qubits, "hardware_table": hw} for name, hw, qc in cases}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for (name, variant, source), res in zip([key for key, _ in jobs], pool.map(solve, [job for _, job in jobs])):
@@ -115,6 +138,8 @@ def main() -> None:
             rows[name][variant] = {**res, "input": source}
     for r in rows.values():  # every variant contains the gate-only plans, and ``wire_anc`` those of ``wire``
         for smaller, larger in (("gate", "wire"), ("wire", "wire_anc"), ("wire", "lowered_wire")):
+            if larger not in variants:
+                continue
             if larger == "lowered_wire":
                 if r[larger]["log_cost"] < r[smaller]["log_cost"] - 1e-6 and r[smaller]["certified"]:
                     raise RuntimeError(f"{r['name']}: a certified RACF plan is worse than the compiled one")
@@ -122,9 +147,15 @@ def main() -> None:
                 if r[larger]["certified"]:
                     raise RuntimeError(f"{r['name']}: {larger} is certified but worse than {smaller}")
                 r[larger] = {**r[smaller], "certified": False, "taken_from": smaller}
-    data = {"fragments": FRAGMENTS, "wire_overhead": 16, "time_limit_s": args.time_limit, "benchmarks": sorted([*kept, *rows.values()], key=lambda r: order.index(r["name"]))}
+    if args.locc:
+        reuse_local_plans(list(rows.values()), json.loads(OUT_JSON.read_text(encoding="utf-8"))["benchmarks"], overhead)
+    data = {"fragments": FRAGMENTS, "wire_overhead": overhead, "time_limit_s": args.time_limit, "benchmarks": sorted([*kept, *rows.values()], key=lambda r: order.index(r["name"]))}
     args.output.write_text(json.dumps(data, indent=2), encoding="utf-8")
     for r in rows.values():
+        if args.locc:
+            print(r["name"], {k: (round(r[k]["log_cost"] / math.log(10), 2), r[k]["certified"], r[k].get("wire_cuts", 0)) for k in variants})
+            continue
+
         def show(key: str) -> str:
             v = r[key]
             if v.get("log_cost") is None:

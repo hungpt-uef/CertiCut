@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{RACF without ancillas on circuits built from $K$ $\mathrm{iSWAP}$-coupled pairs and $K-2$ random $\mathrm{CCP}$ gates, cut into $K$ two-qubit fragments. ``Rule'' cuts every gate directly; ``both'' means cheaper than the rule and than lowering every gate. The factors are over the rule, on the circuits where RACF is cheaper.}\label{tab:family}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{RACF cheaper than} & \multicolumn{2}{c}{Factor}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$K$ & $n$ & Partitions & Circuits & rule & both & median & largest\\
+\midrule
+3 & 6 & 15 & 20 & 20 & 0 & 11.8 & 23.2\\
+4 & 8 & 105 & 20 & 4 & 0 & 2.0 & 2.9\\
+5 & 10 & 945 & 20 & 10 & 10 & 7.8 & 19.3\\
+6 & 12 & 10{,}395 & 20 & 12 & 12 & 6.9 & 317.8\\
+\midrule
+\multicolumn{3}{@{}l}{Total} & 80 & 46 & 22 & & \\
+\bottomrule
+\end{tabular}
+\end{table}

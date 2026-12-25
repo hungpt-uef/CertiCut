@@ -59,7 +59,7 @@
           "cons_log_cost": 5.58913245491512,
           "cons_gamma": 267.5034477171163,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.013095899999825633,
+          "cons_mip_runtime_s": 0.020362700000987388,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.58913245491512,
@@ -79,7 +79,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.015610200000082841,
+            "runtime_s": 0.018888499995227903,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -101,7 +101,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010637700001097983,
+            "runtime_s": 0.01944540000113193,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -123,7 +123,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011841200001072139,
+            "runtime_s": 0.01632749999407679,
             "nodes": 1
           }
         },
@@ -137,7 +137,7 @@
           "cons_log_cost": 5.589132454915125,
           "cons_gamma": 267.5034477171177,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011432299999796669,
+          "cons_mip_runtime_s": 0.01762349999626167,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.589132454915125,
@@ -157,7 +157,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01101849999940896,
+            "runtime_s": 0.016472200004500337,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -179,7 +179,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011061200000767712,
+            "runtime_s": 0.018393699996522628,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -201,7 +201,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010265699998853961,
+            "runtime_s": 0.016747800007578917,
             "nodes": 1
           }
         },
@@ -215,7 +215,7 @@
           "cons_log_cost": 5.589132454915134,
           "cons_gamma": 267.5034477171201,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.012633599999389844,
+          "cons_mip_runtime_s": 0.020002799996291287,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.589132454915134,
@@ -235,7 +235,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010465100000146776,
+            "runtime_s": 0.014902499999152496,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -257,7 +257,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009876600001007318,
+            "runtime_s": 0.015126799989957362,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -279,7 +279,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010364100000515464,
+            "runtime_s": 0.015182999995886348,
             "nodes": 1
           }
         },
@@ -293,7 +293,7 @@
           "cons_log_cost": 5.589132454915127,
           "cons_gamma": 267.50344771711815,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011127600000691018,
+          "cons_mip_runtime_s": 0.017288300005020574,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.589132454915127,
@@ -313,7 +313,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010261499999614898,
+            "runtime_s": 0.018496000004233792,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -335,7 +335,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010541200001171092,
+            "runtime_s": 0.01822579999861773,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -357,7 +357,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010062000001198612,
+            "runtime_s": 0.014324100004159845,
             "nodes": 1
           }
         }
@@ -382,7 +382,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.010482400000910275,
+          "runtime_s": 0.019358500008820556,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -404,7 +404,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.012107700000342447,
+          "runtime_s": 0.01684229999955278,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -426,7 +426,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.009801800000786898,
+          "runtime_s": 0.015931300004012883,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -448,7 +448,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.010008100000050035,
+          "runtime_s": 0.016871400002855808,
           "nodes": 1
         }
       },
@@ -956,7 +956,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 4.229375599999912
+      "runtime_s": 8.337541200002306
     },
     {
       "name": "TFIM grid n=8",
@@ -982,7 +982,7 @@
           "cons_log_cost": 4.962041348760833,
           "cons_gamma": 142.8851768694548,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.014313300000139861,
+          "cons_mip_runtime_s": 0.018824200000381097,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 4.962041348760833,
@@ -1002,7 +1002,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011136099999930593,
+            "runtime_s": 0.016514899994945154,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -1024,7 +1024,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01110760000119626,
+            "runtime_s": 0.019916199991712347,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -1046,7 +1046,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010387799999080016,
+            "runtime_s": 0.022112200007541105,
             "nodes": 1
           }
         },
@@ -1060,7 +1060,7 @@
           "cons_log_cost": 4.962041348760833,
           "cons_gamma": 142.8851768694548,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.018952200000057928,
+          "cons_mip_runtime_s": 0.019450200008577667,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 4.962041348760833,
@@ -1080,7 +1080,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010965700001179357,
+            "runtime_s": 0.018635600004927255,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -1102,7 +1102,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010869799998545204,
+            "runtime_s": 0.01900960000057239,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -1124,7 +1124,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010765999999421183,
+            "runtime_s": 0.01900309999473393,
             "nodes": 1
           }
         },
@@ -1138,7 +1138,7 @@
           "cons_log_cost": 4.962041348760825,
           "cons_gamma": 142.88517686945366,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011275799999566516,
+          "cons_mip_runtime_s": 0.019601899999543093,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 4.962041348760825,
@@ -1158,7 +1158,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011538799999470939,
+            "runtime_s": 0.01917479999247007,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -1180,7 +1180,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010722800001531141,
+            "runtime_s": 0.020586300001014024,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -1202,7 +1202,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010783300000184681,
+            "runtime_s": 0.0196830999921076,
             "nodes": 1
           }
         },
@@ -1216,7 +1216,7 @@
           "cons_log_cost": 4.962041348760833,
           "cons_gamma": 142.8851768694548,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.010468100001162384,
+          "cons_mip_runtime_s": 0.016535200004000217,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 4.962041348760833,
@@ -1236,7 +1236,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011314699999275035,
+            "runtime_s": 0.01428850000957027,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -1258,7 +1258,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01111519999903976,
+            "runtime_s": 0.016355100000509992,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -1280,7 +1280,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011566299999685725,
+            "runtime_s": 0.01450999999360647,
             "nodes": 1
           }
         }
@@ -1305,7 +1305,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.0108780000009574,
+          "runtime_s": 0.01642600000195671,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -1327,7 +1327,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.012337500000285218,
+          "runtime_s": 0.01965590000327211,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -1349,7 +1349,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.011551100000360748,
+          "runtime_s": 0.01764379999076482,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -1371,7 +1371,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.010692399999243207,
+          "runtime_s": 0.016896400004043244,
           "nodes": 1
         }
       },
@@ -1879,7 +1879,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 2.490168199999971
+      "runtime_s": 4.300467599998228
     },
     {
       "name": "Heisenberg ladder n=12",
@@ -1905,7 +1905,7 @@
           "cons_log_cost": 7.291979010484932,
           "cons_gamma": 1468.4739488153048,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.06250080000063463,
+          "cons_mip_runtime_s": 0.09219740000844467,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.291979010484932,
@@ -1929,7 +1929,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0627688999993552,
+            "runtime_s": 0.08588659999077208,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -1955,7 +1955,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.057100700001683435,
+            "runtime_s": 0.09008570000878535,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -1981,7 +1981,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0606686000010086,
+            "runtime_s": 0.08516970000346191,
             "nodes": 1
           }
         },
@@ -1995,7 +1995,7 @@
           "cons_log_cost": 7.291979010484932,
           "cons_gamma": 1468.4739488153048,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.06035639999936393,
+          "cons_mip_runtime_s": 0.09274969999387395,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.291979010484932,
@@ -2019,7 +2019,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.059875800001464086,
+            "runtime_s": 0.10743590000492986,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -2045,7 +2045,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06822959999954037,
+            "runtime_s": 0.0989879000117071,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -2071,7 +2071,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06086890000005951,
+            "runtime_s": 0.09618339998996817,
             "nodes": 1
           }
         },
@@ -2085,7 +2085,7 @@
           "cons_log_cost": 7.291979010484941,
           "cons_gamma": 1468.473948815319,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.06703340000058233,
+          "cons_mip_runtime_s": 0.09792759999982081,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.291979010484941,
@@ -2109,7 +2109,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.05788050000046496,
+            "runtime_s": 0.09566479999921285,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -2135,7 +2135,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.058804199999940465,
+            "runtime_s": 0.09674220001033973,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -2161,7 +2161,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06094850000044971,
+            "runtime_s": 0.09852119999413844,
             "nodes": 1
           }
         },
@@ -2175,7 +2175,7 @@
           "cons_log_cost": 7.29197901048494,
           "cons_gamma": 1468.4739488153166,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.06217310000101861,
+          "cons_mip_runtime_s": 0.09891629999037832,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.29197901048494,
@@ -2199,7 +2199,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.05474120000144467,
+            "runtime_s": 0.09460019999823999,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -2225,7 +2225,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06016480000107549,
+            "runtime_s": 0.14692340001056436,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -2251,7 +2251,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.08146559999840974,
+            "runtime_s": 0.10154719999991357,
             "nodes": 1
           }
         }
@@ -2280,7 +2280,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.0692259000006743,
+          "runtime_s": 0.11207080000895076,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -2306,7 +2306,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.08117200000015146,
+          "runtime_s": 0.10839350000605918,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -2332,7 +2332,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.06739430000016,
+          "runtime_s": 0.10599850000289734,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -2358,7 +2358,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.06935069999963162,
+          "runtime_s": 0.10436190001200885,
           "nodes": 1
         }
       },
@@ -2866,7 +2866,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 3.410308900000018
+      "runtime_s": 5.7645833999995375
     },
     {
       "name": "TFIM grid n=12",
@@ -2892,7 +2892,7 @@
           "cons_log_cost": 6.165155393480433,
           "cons_gamma": 475.8750850758795,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.04540230000020529,
+          "cons_mip_runtime_s": 0.07584340000175871,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.165155393480433,
@@ -2916,8 +2916,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0474579999990965,
-            "nodes": 0
+            "runtime_s": 0.07507979999354575,
+            "nodes": 1
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -2942,8 +2942,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.04784010000003036,
-            "nodes": 0
+            "runtime_s": 0.07799300001352094,
+            "nodes": 1
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -2968,8 +2968,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.05782519999957003,
-            "nodes": 0
+            "runtime_s": 0.08700039998802822,
+            "nodes": 1
           }
         },
         "ibm_ecr": {
@@ -2982,7 +2982,7 @@
           "cons_log_cost": 6.165155393480433,
           "cons_gamma": 475.8750850758795,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.052518700000291574,
+          "cons_mip_runtime_s": 0.08208199999353383,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.165155393480433,
@@ -3006,8 +3006,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.05249069999990752,
-            "nodes": 1
+            "runtime_s": 0.08392770000500605,
+            "nodes": 0
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -3032,8 +3032,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.049235299999054405,
-            "nodes": 1
+            "runtime_s": 0.07635700001264922,
+            "nodes": 0
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -3058,8 +3058,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.05149689999961993,
-            "nodes": 1
+            "runtime_s": 0.07781740000064019,
+            "nodes": 0
           }
         },
         "google_siswap": {
@@ -3072,7 +3072,7 @@
           "cons_log_cost": 6.165155393480428,
           "cons_gamma": 475.87508507587734,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.04627810000056343,
+          "cons_mip_runtime_s": 0.08156140000210144,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.165155393480428,
@@ -3096,8 +3096,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.057778000000325846,
-            "nodes": 0
+            "runtime_s": 0.07920319998811465,
+            "nodes": 1
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -3122,8 +3122,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.04844079999929818,
-            "nodes": 0
+            "runtime_s": 0.07488810000359081,
+            "nodes": 1
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -3148,8 +3148,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.04618370000025607,
-            "nodes": 0
+            "runtime_s": 0.08244900000863709,
+            "nodes": 1
           }
         },
         "rzz_continuous": {
@@ -3162,7 +3162,7 @@
           "cons_log_cost": 6.165155393480433,
           "cons_gamma": 475.8750850758795,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.04537309999977879,
+          "cons_mip_runtime_s": 0.0788814999978058,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.165155393480433,
@@ -3186,8 +3186,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0463553999998112,
-            "nodes": 1
+            "runtime_s": 0.08577780000632629,
+            "nodes": 0
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -3212,8 +3212,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.055341900000712485,
-            "nodes": 1
+            "runtime_s": 0.08482240000739694,
+            "nodes": 0
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -3238,8 +3238,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.04541090000020631,
-            "nodes": 1
+            "runtime_s": 0.08051709999563172,
+            "nodes": 0
           }
         }
       },
@@ -3267,7 +3267,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.05627699999968172,
+          "runtime_s": 0.07670029999280814,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -3293,7 +3293,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.05078169999978854,
+          "runtime_s": 0.08146230000420474,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -3319,7 +3319,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.05487920000086888,
+          "runtime_s": 0.07975350000197068,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -3345,7 +3345,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.050515400000222144,
+          "runtime_s": 0.07786760000453796,
           "nodes": 1
         }
       },
@@ -3853,7 +3853,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 2.994988700000249
+      "runtime_s": 5.029437300006975
     },
     {
       "name": "Weighted QAOA n=8 p=2",
@@ -3888,7 +3888,7 @@
           "cons_log_cost": 6.818232944984198,
           "cons_gamma": 914.3678434067256,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.014372600000569946,
+          "cons_mip_runtime_s": 0.03356960001110565,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.818232944984198,
@@ -3908,7 +3908,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013226799999756622,
+            "runtime_s": 0.028466899995692074,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -3930,7 +3930,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.014538200000970392,
+            "runtime_s": 0.027525500001502223,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -3952,7 +3952,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.016389700000218,
+            "runtime_s": 0.03157789999386296,
             "nodes": 1
           }
         },
@@ -3966,7 +3966,7 @@
           "cons_log_cost": 6.8182329449841985,
           "cons_gamma": 914.3678434067264,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.013346800000363146,
+          "cons_mip_runtime_s": 0.02933810000831727,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.8182329449841985,
@@ -3986,7 +3986,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.012840600000345148,
+            "runtime_s": 0.023450900000170805,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -4008,7 +4008,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.018301899999642046,
+            "runtime_s": 0.026677700006985106,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -4030,7 +4030,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01515329999892856,
+            "runtime_s": 0.028432599996449426,
             "nodes": 1
           }
         },
@@ -4044,7 +4044,7 @@
           "cons_log_cost": 6.8182329449841985,
           "cons_gamma": 914.3678434067264,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.01394840000102704,
+          "cons_mip_runtime_s": 0.04033509999862872,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.8182329449841985,
@@ -4064,7 +4064,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.012702799998805858,
+            "runtime_s": 0.02792520000366494,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -4086,7 +4086,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013011399998504203,
+            "runtime_s": 0.0252294000092661,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -4108,7 +4108,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013010499998927116,
+            "runtime_s": 0.023661500003072433,
             "nodes": 1
           }
         },
@@ -4122,7 +4122,7 @@
           "cons_log_cost": 6.818232944984196,
           "cons_gamma": 914.367843406724,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.012910999999803607,
+          "cons_mip_runtime_s": 0.022135199993499555,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.818232944984196,
@@ -4142,7 +4142,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013325399999303045,
+            "runtime_s": 0.026740900008007884,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -4164,7 +4164,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013698700000531971,
+            "runtime_s": 0.03024689998710528,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -4186,7 +4186,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.014023899999301648,
+            "runtime_s": 0.028425000011338852,
             "nodes": 1
           }
         }
@@ -4211,7 +4211,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.013600199999928009,
+          "runtime_s": 0.03414699999848381,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -4233,7 +4233,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.013592800001788419,
+          "runtime_s": 0.02724389999639243,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -4255,7 +4255,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.013396899999861489,
+          "runtime_s": 0.02338110000710003,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -4277,7 +4277,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.013097200000629527,
+          "runtime_s": 0.026631800006725825,
           "nodes": 1
         }
       },
@@ -4785,7 +4785,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 3.4330007000007754
+      "runtime_s": 6.532242300003418
     },
     {
       "name": "Weighted QAOA n=8 p=3",
@@ -4822,7 +4822,7 @@
           "cons_log_cost": 7.602144351333216,
           "cons_gamma": 2002.4853265161407,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009102300000449759,
+          "cons_mip_runtime_s": 0.014904499999829568,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.602144351333216,
@@ -4842,7 +4842,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009306399999331916,
+            "runtime_s": 0.016703900007996708,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -4864,7 +4864,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.012533900000562426,
+            "runtime_s": 0.015226700008497573,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -4886,7 +4886,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008854399999108864,
+            "runtime_s": 0.016935499996179715,
             "nodes": 1
           }
         },
@@ -4900,7 +4900,7 @@
           "cons_log_cost": 7.6021443513332105,
           "cons_gamma": 2002.48532651613,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009474999998928979,
+          "cons_mip_runtime_s": 0.014634400009526871,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.6021443513332105,
@@ -4920,7 +4920,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008583800001360942,
+            "runtime_s": 0.01467019999108743,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -4942,7 +4942,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013133599999491707,
+            "runtime_s": 0.015092200002982281,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -4964,7 +4964,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009197899998980574,
+            "runtime_s": 0.013809799987939186,
             "nodes": 1
           }
         },
@@ -4978,7 +4978,7 @@
           "cons_log_cost": 7.602144351333225,
           "cons_gamma": 2002.4853265161585,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.010315600000467384,
+          "cons_mip_runtime_s": 0.012131600000429899,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.602144351333225,
@@ -4998,7 +4998,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008697299999766983,
+            "runtime_s": 0.014409800001885742,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -5020,7 +5020,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010197800000241841,
+            "runtime_s": 0.013010800001211464,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -5042,7 +5042,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008793000000878237,
+            "runtime_s": 0.020894000001135282,
             "nodes": 1
           }
         },
@@ -5056,7 +5056,7 @@
           "cons_log_cost": 7.6021443513332105,
           "cons_gamma": 2002.48532651613,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008355999998457264,
+          "cons_mip_runtime_s": 0.016154099997947924,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 7.6021443513332105,
@@ -5076,7 +5076,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009578200000760262,
+            "runtime_s": 0.015175900000031106,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -5098,7 +5098,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.00862550000056217,
+            "runtime_s": 0.012027399992803112,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -5120,7 +5120,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009715700000015204,
+            "runtime_s": 0.013976100002764724,
             "nodes": 1
           }
         }
@@ -5145,7 +5145,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.008749500000703847,
+          "runtime_s": 0.01570000000356231,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -5167,7 +5167,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.009780999998838524,
+          "runtime_s": 0.015347699998528697,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -5189,7 +5189,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.008947799999077688,
+          "runtime_s": 0.016172200004803017,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -5211,7 +5211,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.008795899999313406,
+          "runtime_s": 0.01583980000577867,
           "nodes": 1
         }
       },
@@ -5719,7 +5719,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 4.708165699999881
+      "runtime_s": 8.603384699992603
     },
     {
       "name": "Weighted QAOA n=12 p=2",
@@ -5754,7 +5754,7 @@
           "cons_log_cost": 5.455586788119653,
           "cons_gamma": 234.06217568512403,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008009700000911835,
+          "cons_mip_runtime_s": 0.013590399990789592,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.455586788119653,
@@ -5778,7 +5778,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011007400000380585,
+            "runtime_s": 0.014844300007098354,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -5804,7 +5804,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008661100000608712,
+            "runtime_s": 0.011080399999627843,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -5830,7 +5830,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.00907809999989695,
+            "runtime_s": 0.012788599997293204,
             "nodes": 1
           }
         },
@@ -5844,7 +5844,7 @@
           "cons_log_cost": 5.455586788119653,
           "cons_gamma": 234.06217568512403,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008795899999313406,
+          "cons_mip_runtime_s": 0.01353959999687504,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.455586788119653,
@@ -5868,7 +5868,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008215699999709614,
+            "runtime_s": 0.014362400004756637,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -5894,7 +5894,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013394800000241958,
+            "runtime_s": 0.014602200011722744,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -5920,7 +5920,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008058500001425273,
+            "runtime_s": 0.009655799993197434,
             "nodes": 1
           }
         },
@@ -5934,7 +5934,7 @@
           "cons_log_cost": 5.455586788119658,
           "cons_gamma": 234.06217568512508,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.00933439999971597,
+          "cons_mip_runtime_s": 0.013055499992333353,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.455586788119658,
@@ -5958,7 +5958,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009081400001377915,
+            "runtime_s": 0.01306700000714045,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -5984,7 +5984,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008454000000710948,
+            "runtime_s": 0.013315400006831624,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -6010,7 +6010,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008413999999902444,
+            "runtime_s": 0.013695600006030872,
             "nodes": 1
           }
         },
@@ -6024,7 +6024,7 @@
           "cons_log_cost": 5.455586788119653,
           "cons_gamma": 234.06217568512403,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008423199999015196,
+          "cons_mip_runtime_s": 0.013293099997099489,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 5.455586788119653,
@@ -6048,7 +6048,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008720200001334888,
+            "runtime_s": 0.009594799994374625,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -6074,7 +6074,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008657300000777468,
+            "runtime_s": 0.012769099994329736,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -6100,7 +6100,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01127230000020063,
+            "runtime_s": 0.011135100008687004,
             "nodes": 1
           }
         }
@@ -6129,7 +6129,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.00801820000015141,
+          "runtime_s": 0.012095400001271628,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -6155,7 +6155,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.007777099999657366,
+          "runtime_s": 0.013290700007928535,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -6181,7 +6181,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.009774099999049213,
+          "runtime_s": 0.012702299994998612,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -6207,7 +6207,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.009679099999630125,
+          "runtime_s": 0.012851899999077432,
           "nodes": 1
         }
       },
@@ -6715,7 +6715,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 2.7766276999991533
+      "runtime_s": 4.382305199993425
     },
     {
       "name": "Weighted QAOA n=12 p=3",
@@ -6752,7 +6752,7 @@
           "cons_log_cost": 10.370447695039639,
           "cons_gamma": 31902.756478994634,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011530299998412374,
+          "cons_mip_runtime_s": 0.018361199996434152,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 10.370447695039639,
@@ -6776,7 +6776,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.012413899999955902,
+            "runtime_s": 0.016434199991635978,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -6802,7 +6802,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013129099999787286,
+            "runtime_s": 0.02041149999422487,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -6828,7 +6828,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.012081799999577925,
+            "runtime_s": 0.018051099992590025,
             "nodes": 1
           }
         },
@@ -6842,7 +6842,7 @@
           "cons_log_cost": 10.370447695039639,
           "cons_gamma": 31902.756478994634,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.010683200000130455,
+          "cons_mip_runtime_s": 0.014968499992392026,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 10.370447695039639,
@@ -6866,7 +6866,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011938199999349308,
+            "runtime_s": 0.018050200000288896,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -6892,7 +6892,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013922100000854698,
+            "runtime_s": 0.018699799999012612,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -6918,7 +6918,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011739500001567649,
+            "runtime_s": 0.0151344999903813,
             "nodes": 1
           }
         },
@@ -6932,7 +6932,7 @@
           "cons_log_cost": 10.370447695039637,
           "cons_gamma": 31902.756478994575,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.016993899998851703,
+          "cons_mip_runtime_s": 0.01659790000121575,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 10.370447695039637,
@@ -6956,7 +6956,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01595159999851603,
+            "runtime_s": 0.016105699993204325,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -6982,7 +6982,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01688330000069982,
+            "runtime_s": 0.018672999998671003,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -7008,7 +7008,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01127470000028552,
+            "runtime_s": 0.013109499996062368,
             "nodes": 1
           }
         },
@@ -7022,7 +7022,7 @@
           "cons_log_cost": 10.370447695039639,
           "cons_gamma": 31902.756478994634,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.013137500000084401,
+          "cons_mip_runtime_s": 0.018247899992275052,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 10.370447695039639,
@@ -7046,7 +7046,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013964899999336922,
+            "runtime_s": 0.017369300010614097,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -7072,7 +7072,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01690720000078727,
+            "runtime_s": 0.01965570000174921,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -7098,7 +7098,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.017744999999194988,
+            "runtime_s": 0.01738350000232458,
             "nodes": 1
           }
         }
@@ -7127,7 +7127,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.01227380000091216,
+          "runtime_s": 0.018689400007133372,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -7153,7 +7153,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.019560400000045775,
+          "runtime_s": 0.017388199994456954,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -7179,7 +7179,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.01801560000058089,
+          "runtime_s": 0.017627799999900162,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -7205,7 +7205,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.019093000000793836,
+          "runtime_s": 0.021089000001666136,
           "nodes": 1
         }
       },
@@ -7713,7 +7713,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 5.20592729999953
+      "runtime_s": 6.4361328999948455
     },
     {
       "name": "Cuccaro adder 2b",
@@ -7739,7 +7739,7 @@
           "cons_log_cost": 18.90606638943171,
           "cons_gamma": 162480148.53852147,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.002762399999483023,
+          "cons_mip_runtime_s": 0.0029384999943431467,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -7757,7 +7757,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013784700000542216,
+            "runtime_s": 0.018048600002657622,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -7777,7 +7777,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.21139530000073137,
+            "runtime_s": 0.2043237999896519,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -7797,8 +7797,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.2839894999997341,
-            "nodes": 0
+            "runtime_s": 0.3896327999973437,
+            "nodes": 1
           }
         },
         "ibm_ecr": {
@@ -7811,7 +7811,7 @@
           "cons_log_cost": 18.90606638943171,
           "cons_gamma": 162480148.53852147,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.0032618999994156184,
+          "cons_mip_runtime_s": 0.0032875000033527613,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -7829,7 +7829,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.023675800001001335,
+            "runtime_s": 0.017914800002472475,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -7849,7 +7849,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.2768371999991359,
+            "runtime_s": 0.20566059999691788,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -7869,8 +7869,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.2679024999997637,
-            "nodes": 0
+            "runtime_s": 0.4140297999983886,
+            "nodes": 1
           }
         },
         "google_siswap": {
@@ -7883,7 +7883,7 @@
           "cons_log_cost": 18.906066389431707,
           "cons_gamma": 162480148.5385209,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.0032255999994958984,
+          "cons_mip_runtime_s": 0.003300399999716319,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -7901,7 +7901,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.019704899999851477,
+            "runtime_s": 0.023896099999547005,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -7921,7 +7921,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.1220632000004116,
+            "runtime_s": 0.1996320000034757,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -7941,8 +7941,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.13254389999929117,
-            "nodes": 0
+            "runtime_s": 0.20815200000652112,
+            "nodes": 1
           }
         },
         "rzz_continuous": {
@@ -7955,7 +7955,7 @@
           "cons_log_cost": 18.471588986134577,
           "cons_gamma": 105222633.88607869,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.003495999999358901,
+          "cons_mip_runtime_s": 0.005018399999244139,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.602634179540306,
@@ -7973,7 +7973,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010309699999197619,
+            "runtime_s": 0.019883500004652888,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -7993,7 +7993,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.014673700001367251,
+            "runtime_s": 0.020720600005006418,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -8013,7 +8013,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01727740000023914,
+            "runtime_s": 0.012474600007408299,
             "nodes": 1
           }
         }
@@ -8036,7 +8036,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.014165599999614642,
+          "runtime_s": 0.018105600000126287,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -8056,7 +8056,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.09048210000037216,
+          "runtime_s": 0.11221959999238607,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -8076,7 +8076,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.19649439999921015,
+          "runtime_s": 0.24155310000060126,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -8096,7 +8096,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.14081380000061472,
+          "runtime_s": 0.17204520000086632,
           "nodes": 0
         }
       },
@@ -8604,7 +8604,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 5.08252419999917
+      "runtime_s": 5.546778999996604
     },
     {
       "name": "VBE adder 2b",
@@ -8630,7 +8630,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.003933399999368703,
+          "cons_mip_runtime_s": 0.004337999998824671,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -8648,7 +8648,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.015654700000595767,
+            "runtime_s": 0.016174999997019768,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -8668,7 +8668,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.006251700000575511,
+            "runtime_s": 0.010698400001274422,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -8688,7 +8688,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010076500000650412,
+            "runtime_s": 0.007521999999880791,
             "nodes": 1
           }
         },
@@ -8702,7 +8702,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.004363699999885284,
+          "cons_mip_runtime_s": 0.0038772999978391454,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -8720,7 +8720,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01515570000083244,
+            "runtime_s": 0.01826989999972284,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -8740,7 +8740,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.007554399999207817,
+            "runtime_s": 0.009807100010220893,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -8760,7 +8760,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.008088700000371318,
+            "runtime_s": 0.007813500007614493,
             "nodes": 1
           }
         },
@@ -8774,7 +8774,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.006650499999523163,
+          "cons_mip_runtime_s": 0.005608799998299219,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -8792,7 +8792,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010963999999148655,
+            "runtime_s": 0.01333290000911802,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -8812,7 +8812,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.007809099999576574,
+            "runtime_s": 0.0074025999929290265,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -8832,7 +8832,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.011012899998604553,
+            "runtime_s": 0.010485100006917492,
             "nodes": 1
           }
         },
@@ -8846,7 +8846,7 @@
           "cons_log_cost": 8.354420906047745,
           "cons_gamma": 4248.923373939974,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.003929900000002817,
+          "cons_mip_runtime_s": 0.0037887000071350485,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 8.354420906047745,
@@ -8864,7 +8864,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.010210799999185838,
+            "runtime_s": 0.00865630000771489,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -8884,7 +8884,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.07808769999974174,
+            "runtime_s": 0.05775539999012835,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -8904,7 +8904,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.7099928000006912,
+            "runtime_s": 0.696424499998102,
             "nodes": 1
           }
         }
@@ -8927,7 +8927,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.012481200001275283,
+          "runtime_s": 0.011056899995310232,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -8947,7 +8947,7 @@
           "num_direct_cuts": 1,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.25518670000019483,
+          "runtime_s": 0.17659660000936128,
           "nodes": 0
         },
         "schumann_1anc": {
@@ -8967,7 +8967,7 @@
           "num_direct_cuts": 1,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.1982244000009814,
+          "runtime_s": 0.1613397999899462,
           "nodes": 0
         },
         "schumann_1anc_counted": {
@@ -8987,8 +8987,8 @@
           "num_direct_cuts": 1,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.17225560000042606,
-          "nodes": 0
+          "runtime_s": 0.12897890000022016,
+          "nodes": 1
         }
       },
       "regret_primitive": {
@@ -9495,7 +9495,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 3.6411545000009937
+      "runtime_s": 3.632419799992931
     },
     {
       "name": "Cuccaro adder 3b",
@@ -9521,7 +9521,7 @@
           "cons_log_cost": 21.10329096676793,
           "cons_gamma": 1462321336.8466916,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009985599999708938,
+          "cons_mip_runtime_s": 0.012186299994937144,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -9541,7 +9541,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.2919493000008515,
+            "runtime_s": 0.32206740000401624,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -9563,7 +9563,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.11086959999920509,
+            "runtime_s": 0.15845669999544043,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -9585,7 +9585,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.18125549999967916,
+            "runtime_s": 0.42443749999802094,
             "nodes": 1
           }
         },
@@ -9599,7 +9599,7 @@
           "cons_log_cost": 21.10329096676793,
           "cons_gamma": 1462321336.8466916,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009725199999593315,
+          "cons_mip_runtime_s": 0.011400000003050081,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -9619,7 +9619,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.26735399999961373,
+            "runtime_s": 0.3394652999995742,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -9641,7 +9641,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.14973819999977422,
+            "runtime_s": 0.18709389999276027,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -9663,7 +9663,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.14761080000062066,
+            "runtime_s": 0.46059560000139754,
             "nodes": 1
           }
         },
@@ -9677,7 +9677,7 @@
           "cons_log_cost": 21.103290966767926,
           "cons_gamma": 1462321336.8466864,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008758800000578049,
+          "cons_mip_runtime_s": 0.010596100008115172,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -9697,7 +9697,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.6501878999988548,
+            "runtime_s": 0.18812909998814575,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -9719,7 +9719,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.09333780000088154,
+            "runtime_s": 0.5712828000105219,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -9741,7 +9741,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.2645738999999594,
+            "runtime_s": 0.3922517000028165,
             "nodes": 1
           }
         },
@@ -9755,7 +9755,7 @@
           "cons_log_cost": 16.733679372946035,
           "cons_gamma": 18507365.999645386,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.010109900000315974,
+          "cons_mip_runtime_s": 0.01254989999870304,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 16.73367937294604,
@@ -9775,7 +9775,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.013109299999996438,
+            "runtime_s": 0.018943000002764165,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -9797,7 +9797,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.01757499999985157,
+            "runtime_s": 0.0338874000008218,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -9819,7 +9819,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.015280199999324395,
+            "runtime_s": 0.02501309999206569,
             "nodes": 1
           }
         }
@@ -9844,7 +9844,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.4589766999997664,
+          "runtime_s": 0.8439186999894446,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -9866,8 +9866,8 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.14983260000008158,
-          "nodes": 1
+          "runtime_s": 0.33482329999969807,
+          "nodes": 4
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -9888,8 +9888,8 @@
           "num_direct_cuts": 2,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.15334049999910349,
-          "nodes": 5
+          "runtime_s": 0.16421210000407882,
+          "nodes": 1
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -9910,8 +9910,8 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.15662180000072112,
-          "nodes": 3
+          "runtime_s": 0.19262349999917205,
+          "nodes": 1
         }
       },
       "regret_primitive": {
@@ -10418,7 +10418,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 7.880174899999474
+      "runtime_s": 12.036537300009513
     },
     {
       "name": "VBE adder 3b",
@@ -10444,7 +10444,7 @@
           "cons_log_cost": 19.34054379272884,
           "cons_gamma": 250894676.30778143,
           "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.054998399999021785,
+          "cons_mip_runtime_s": 0.10015159999602474,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 18.471588986134577,
@@ -10465,169 +10465,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.2080590999994456,
-            "nodes": 6
-          },
-          "racf_lifted_schumann": {
-            "status": "optimal",
-            "log_cost": 13.183347464017316,
-            "gamma": 531441.0000000001,
-            "partition": [
-              0,
-              1,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 2,
-            "max_ancillas": 1,
-            "certified": true,
-            "runtime_s": 0.19328300000051968,
-            "nodes": 9
-          },
-          "racf_lifted_schumann_counted": {
-            "status": "optimal",
-            "log_cost": 13.183347464017316,
-            "gamma": 531441.0000000001,
-            "partition": [
-              0,
-              1,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 2,
-            "max_ancillas": 1,
-            "certified": true,
-            "runtime_s": 0.18390410000029078,
-            "nodes": 9
-          }
-        },
-        "ibm_ecr": {
-          "native_2q_gates": 45,
-          "final_permutation_trivial": true,
-          "unitary_verified": true,
-          "prim_log_cost": 21.972245773362193,
-          "prim_gamma": 3486784400.999997,
-          "prim_num_optima": 3,
-          "cons_log_cost": 19.34054379272884,
-          "cons_gamma": 250894676.30778143,
-          "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.05735839999942982,
-          "racf_lifted_sw_only": {
-            "status": "optimal",
-            "log_cost": 18.471588986134577,
-            "gamma": 105222633.88607869,
-            "partition": [
-              0,
-              1,
-              0,
-              1,
-              1,
-              0,
-              0,
-              1,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 0,
-            "max_ancillas": 0,
-            "certified": true,
-            "runtime_s": 0.1926677000010386,
-            "nodes": 6
-          },
-          "racf_lifted_schumann": {
-            "status": "optimal",
-            "log_cost": 13.183347464017316,
-            "gamma": 531441.0000000001,
-            "partition": [
-              0,
-              1,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 2,
-            "max_ancillas": 1,
-            "certified": true,
-            "runtime_s": 0.16672189999917464,
-            "nodes": 9
-          },
-          "racf_lifted_schumann_counted": {
-            "status": "optimal",
-            "log_cost": 13.183347464017316,
-            "gamma": 531441.0000000001,
-            "partition": [
-              0,
-              1,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 2,
-            "max_ancillas": 1,
-            "certified": true,
-            "runtime_s": 0.1793898000014451,
-            "nodes": 9
-          }
-        },
-        "google_siswap": {
-          "native_2q_gates": 90,
-          "final_permutation_trivial": true,
-          "unitary_verified": true,
-          "prim_log_cost": 62.980830703179514,
-          "prim_gamma": 2.250231708208893e+27,
-          "prim_num_optima": 3,
-          "cons_log_cost": 19.34054379272884,
-          "cons_gamma": 250894676.30778143,
-          "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.05971240000144462,
-          "racf_lifted_sw_only": {
-            "status": "optimal",
-            "log_cost": 18.471588986134577,
-            "gamma": 105222633.88607869,
-            "partition": [
-              0,
-              1,
-              0,
-              1,
-              1,
-              0,
-              0,
-              1,
-              1
-            ],
-            "num_mq_gates": 4,
-            "num_lifted_gates": 4,
-            "num_direct_cuts": 0,
-            "max_ancillas": 0,
-            "certified": true,
-            "runtime_s": 0.1854999000006501,
+            "runtime_s": 0.27840899999137037,
             "nodes": 5
           },
           "racf_lifted_schumann": {
@@ -10650,7 +10488,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.21484979999877396,
+            "runtime_s": 0.3612954999989597,
             "nodes": 11
           },
           "racf_lifted_schumann_counted": {
@@ -10673,7 +10511,169 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.15679679999993823,
+            "runtime_s": 0.34546680000494234,
+            "nodes": 9
+          }
+        },
+        "ibm_ecr": {
+          "native_2q_gates": 45,
+          "final_permutation_trivial": true,
+          "unitary_verified": true,
+          "prim_log_cost": 21.972245773362193,
+          "prim_gamma": 3486784400.999997,
+          "prim_num_optima": 3,
+          "cons_log_cost": 19.34054379272884,
+          "cons_gamma": 250894676.30778143,
+          "cons_num_optima": 2,
+          "cons_mip_runtime_s": 0.09188490000087768,
+          "racf_lifted_sw_only": {
+            "status": "optimal",
+            "log_cost": 18.471588986134577,
+            "gamma": 105222633.88607869,
+            "partition": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 0,
+            "max_ancillas": 0,
+            "certified": true,
+            "runtime_s": 0.2732061999995494,
+            "nodes": 5
+          },
+          "racf_lifted_schumann": {
+            "status": "optimal",
+            "log_cost": 13.183347464017316,
+            "gamma": 531441.0000000001,
+            "partition": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 2,
+            "max_ancillas": 1,
+            "certified": true,
+            "runtime_s": 0.2688869999983581,
+            "nodes": 11
+          },
+          "racf_lifted_schumann_counted": {
+            "status": "optimal",
+            "log_cost": 13.183347464017316,
+            "gamma": 531441.0000000001,
+            "partition": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 2,
+            "max_ancillas": 1,
+            "certified": true,
+            "runtime_s": 0.2476940999913495,
+            "nodes": 9
+          }
+        },
+        "google_siswap": {
+          "native_2q_gates": 90,
+          "final_permutation_trivial": true,
+          "unitary_verified": true,
+          "prim_log_cost": 62.980830703179514,
+          "prim_gamma": 2.250231708208893e+27,
+          "prim_num_optima": 3,
+          "cons_log_cost": 19.34054379272884,
+          "cons_gamma": 250894676.30778143,
+          "cons_num_optima": 2,
+          "cons_mip_runtime_s": 0.09113159999833442,
+          "racf_lifted_sw_only": {
+            "status": "optimal",
+            "log_cost": 18.471588986134577,
+            "gamma": 105222633.88607869,
+            "partition": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 0,
+            "max_ancillas": 0,
+            "certified": true,
+            "runtime_s": 0.22132810000039171,
+            "nodes": 5
+          },
+          "racf_lifted_schumann": {
+            "status": "optimal",
+            "log_cost": 13.183347464017316,
+            "gamma": 531441.0000000001,
+            "partition": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 3,
+            "max_ancillas": 1,
+            "certified": true,
+            "runtime_s": 0.31624749999900814,
+            "nodes": 21
+          },
+          "racf_lifted_schumann_counted": {
+            "status": "optimal",
+            "log_cost": 13.183347464017316,
+            "gamma": 531441.0000000001,
+            "partition": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "num_mq_gates": 4,
+            "num_lifted_gates": 4,
+            "num_direct_cuts": 2,
+            "max_ancillas": 1,
+            "certified": true,
+            "runtime_s": 0.2776357000111602,
             "nodes": 11
           }
         },
@@ -10687,7 +10687,7 @@
           "cons_log_cost": 18.93090395028226,
           "cons_gamma": 166566293.99680945,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.05158350000056089,
+          "cons_mip_runtime_s": 0.08901409999816678,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 18.930903950282257,
@@ -10708,8 +10708,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.23164980000001378,
-            "nodes": 8
+            "runtime_s": 0.4123866000009002,
+            "nodes": 7
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -10731,8 +10731,8 @@
             "num_direct_cuts": 4,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.272802600000432,
-            "nodes": 21
+            "runtime_s": 0.44180149999738205,
+            "nodes": 25
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -10754,8 +10754,8 @@
             "num_direct_cuts": 4,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.31267339999976684,
-            "nodes": 31
+            "runtime_s": 0.3749190999951679,
+            "nodes": 35
           }
         }
       },
@@ -10780,7 +10780,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.2749199999998382,
+          "runtime_s": 0.39582019999215845,
           "nodes": 5
         },
         "ufrecht_0anc": {
@@ -10803,8 +10803,8 @@
           "num_direct_cuts": 3,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.3271893999990425,
-          "nodes": 31
+          "runtime_s": 0.43520220000937115,
+          "nodes": 19
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -10812,22 +10812,22 @@
           "gamma": 6561.000000000005,
           "partition": [
             0,
-            1,
-            0,
             0,
             1,
             0,
             0,
             1,
+            1,
+            0,
             1
           ],
           "num_mq_gates": 8,
           "num_lifted_gates": 0,
-          "num_direct_cuts": 3,
+          "num_direct_cuts": 4,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.36590570000043954,
-          "nodes": 55
+          "runtime_s": 0.6712278000049992,
+          "nodes": 49
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -10849,7 +10849,7 @@
           "num_direct_cuts": 3,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.46076320000065607,
+          "runtime_s": 0.6952004000049783,
           "nodes": 53
         }
       },
@@ -11357,7 +11357,7 @@
         "executable_counted": true,
         "executable_consolidated": false
       },
-      "runtime_s": 11.6902484000002
+      "runtime_s": 20.16858610000054
     },
     {
       "name": "MQT qwalk n=5",
@@ -11386,7 +11386,7 @@
           "cons_log_cost": 249.44270662586743,
           "cons_gamma": 2.145808882106838e+108,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.01137909999852127,
+          "cons_mip_runtime_s": 0.01636720000533387,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 214.30312573078697,
@@ -11403,7 +11403,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.7705363999994006,
+            "runtime_s": 1.7716223999887006,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -11422,7 +11422,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.1509970000006433,
+            "runtime_s": 0.3051496000116458,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -11441,7 +11441,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.3938543000003847,
+            "runtime_s": 0.462127299993881,
             "nodes": 1
           }
         },
@@ -11455,7 +11455,7 @@
           "cons_log_cost": 249.44270662586723,
           "cons_gamma": 2.145808882106411e+108,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.008406099999774597,
+          "cons_mip_runtime_s": 0.01708209999196697,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 214.30312573078683,
@@ -11472,8 +11472,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.18494680000003427,
-            "nodes": 0
+            "runtime_s": 0.4962474000058137,
+            "nodes": 1
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -11491,7 +11491,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.16502220000074885,
+            "runtime_s": 0.2300519999989774,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -11510,7 +11510,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.16360440000062226,
+            "runtime_s": 0.3179901000112295,
             "nodes": 1
           }
         },
@@ -11524,7 +11524,7 @@
           "cons_log_cost": 249.44270662586723,
           "cons_gamma": 2.145808882106411e+108,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009792000000743428,
+          "cons_mip_runtime_s": 0.016769099995144643,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 214.30312573078683,
@@ -11541,7 +11541,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.6195668000000296,
+            "runtime_s": 0.31050380000669975,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -11560,7 +11560,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.17779709999922488,
+            "runtime_s": 0.21728529999381863,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -11579,7 +11579,7 @@
             "num_direct_cuts": 12,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.1312738000015088,
+            "runtime_s": 0.3108784999931231,
             "nodes": 1
           }
         },
@@ -11593,7 +11593,7 @@
           "cons_log_cost": 229.7625002228948,
           "cons_gamma": 6.089561138516974e+99,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.002158600000257138,
+          "cons_mip_runtime_s": 0.003758499995456077,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 217.036409874641,
@@ -11610,7 +11610,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.45972079999955895,
+            "runtime_s": 0.7943583000014769,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -11629,7 +11629,7 @@
             "num_direct_cuts": 18,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.7027765999991971,
+            "runtime_s": 0.9441884999978356,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -11648,7 +11648,7 @@
             "num_direct_cuts": 18,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.4195638000001054,
+            "runtime_s": 0.6921939000021666,
             "nodes": 1
           }
         }
@@ -11670,8 +11670,8 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 5.063281499998993,
-          "nodes": 7
+          "runtime_s": 2.338771299997461,
+          "nodes": 9
         },
         "ufrecht_0anc": {
           "status": "optimal",
@@ -11689,8 +11689,8 @@
           "num_direct_cuts": 12,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 4.608728200000769,
-          "nodes": 103
+          "runtime_s": 4.090012600005139,
+          "nodes": 214
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -11708,8 +11708,8 @@
           "num_direct_cuts": 12,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 1.59247139999934,
-          "nodes": 51
+          "runtime_s": 3.220663699990837,
+          "nodes": 119
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -11727,8 +11727,8 @@
           "num_direct_cuts": 12,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 4.843101000000388,
-          "nodes": 177
+          "runtime_s": 8.860459899995476,
+          "nodes": 135
         }
       },
       "regret_primitive": {
@@ -12235,7 +12235,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 37.624157600001126
+      "runtime_s": 56.93105129999458
     },
     {
       "name": "MQT qwalk n=6",
@@ -12265,7 +12265,7 @@
           "cons_log_cost": 791.1484017166362,
           "cons_gamma": null,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.013867200001186575,
+          "cons_mip_runtime_s": 0.017565500005730428,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 545.7796280024766,
@@ -12283,7 +12283,79 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 4.537956800000757,
+            "runtime_s": 9.789229600006365,
+            "nodes": 7
+          },
+          "racf_lifted_schumann": {
+            "status": "optimal",
+            "log_cost": 365.2663401143443,
+            "gamma": 4.2969068269772593e+158,
+            "partition": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "num_mq_gates": 84,
+            "num_lifted_gates": 84,
+            "num_direct_cuts": 72,
+            "max_ancillas": 1,
+            "certified": true,
+            "runtime_s": 9.264619599998696,
+            "nodes": 137
+          },
+          "racf_lifted_schumann_counted": {
+            "status": "optimal",
+            "log_cost": 387.61544431831265,
+            "gamma": 2.183979552243543e+168,
+            "partition": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "num_mq_gates": 84,
+            "num_lifted_gates": 84,
+            "num_direct_cuts": 72,
+            "max_ancillas": 0,
+            "certified": true,
+            "runtime_s": 14.439345399994636,
+            "nodes": 264
+          }
+        },
+        "ibm_ecr": {
+          "native_2q_gates": 798,
+          "final_permutation_trivial": true,
+          "unitary_verified": true,
+          "prim_log_cost": 856.9175851611251,
+          "prim_gamma": null,
+          "prim_num_optima": 1,
+          "cons_log_cost": 791.1484017166362,
+          "cons_gamma": null,
+          "cons_num_optima": 1,
+          "cons_mip_runtime_s": 0.01538569999684114,
+          "racf_lifted_sw_only": {
+            "status": "optimal",
+            "log_cost": 545.7796280024766,
+            "gamma": 1.0692537367817052e+237,
+            "partition": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "num_mq_gates": 84,
+            "num_lifted_gates": 84,
+            "num_direct_cuts": 0,
+            "max_ancillas": 0,
+            "certified": true,
+            "runtime_s": 6.752689499990083,
             "nodes": 3
           },
           "racf_lifted_schumann": {
@@ -12303,8 +12375,8 @@
             "num_direct_cuts": 72,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 5.529607099999339,
-            "nodes": 235
+            "runtime_s": 11.16893689999415,
+            "nodes": 301
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -12323,80 +12395,8 @@
             "num_direct_cuts": 72,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 9.76208079999924,
-            "nodes": 239
-          }
-        },
-        "ibm_ecr": {
-          "native_2q_gates": 798,
-          "final_permutation_trivial": true,
-          "unitary_verified": true,
-          "prim_log_cost": 856.9175851611251,
-          "prim_gamma": null,
-          "prim_num_optima": 1,
-          "cons_log_cost": 791.1484017166362,
-          "cons_gamma": null,
-          "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009562100000039209,
-          "racf_lifted_sw_only": {
-            "status": "optimal",
-            "log_cost": 545.7796280024766,
-            "gamma": 1.0692537367817052e+237,
-            "partition": [
-              0,
-              0,
-              1,
-              1,
-              1,
-              0
-            ],
-            "num_mq_gates": 84,
-            "num_lifted_gates": 84,
-            "num_direct_cuts": 0,
-            "max_ancillas": 0,
-            "certified": true,
-            "runtime_s": 6.083497499999794,
-            "nodes": 7
-          },
-          "racf_lifted_schumann": {
-            "status": "optimal",
-            "log_cost": 365.2663401143443,
-            "gamma": 4.2969068269772593e+158,
-            "partition": [
-              0,
-              0,
-              1,
-              1,
-              1,
-              0
-            ],
-            "num_mq_gates": 84,
-            "num_lifted_gates": 84,
-            "num_direct_cuts": 72,
-            "max_ancillas": 1,
-            "certified": true,
-            "runtime_s": 8.27261340000041,
-            "nodes": 457
-          },
-          "racf_lifted_schumann_counted": {
-            "status": "optimal",
-            "log_cost": 387.61544431831265,
-            "gamma": 2.183979552243543e+168,
-            "partition": [
-              0,
-              0,
-              1,
-              1,
-              1,
-              0
-            ],
-            "num_mq_gates": 84,
-            "num_lifted_gates": 84,
-            "num_direct_cuts": 72,
-            "max_ancillas": 0,
-            "certified": true,
-            "runtime_s": 8.295784099998855,
-            "nodes": 111
+            "runtime_s": 9.27754750000895,
+            "nodes": 80
           }
         },
         "google_siswap": {
@@ -12409,7 +12409,7 @@
           "cons_log_cost": 791.1484017166362,
           "cons_gamma": null,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011094499999671825,
+          "cons_mip_runtime_s": 0.017018899990944192,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 545.7796280024767,
@@ -12427,7 +12427,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 5.5585023000003275,
+            "runtime_s": 7.1242906999978,
             "nodes": 5
           },
           "racf_lifted_schumann": {
@@ -12447,8 +12447,8 @@
             "num_direct_cuts": 72,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 4.840906499999619,
-            "nodes": 165
+            "runtime_s": 11.559629899988067,
+            "nodes": 455
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -12467,8 +12467,8 @@
             "num_direct_cuts": 72,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 8.543952800000625,
-            "nodes": 203
+            "runtime_s": 12.243490799999563,
+            "nodes": 278
           }
         },
         "rzz_continuous": {
@@ -12481,7 +12481,7 @@
           "cons_log_cost": 791.1484017166362,
           "cons_gamma": null,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.012412599999152008,
+          "cons_mip_runtime_s": 0.013111899999785237,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 551.1423822071455,
@@ -12499,8 +12499,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 3.746830099998988,
-            "nodes": 7
+            "runtime_s": 4.616435299991281,
+            "nodes": 5
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -12519,8 +12519,8 @@
             "num_direct_cuts": 78,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 7.190284399999655,
-            "nodes": 405
+            "runtime_s": 10.34171750000678,
+            "nodes": 289
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -12539,8 +12539,8 @@
             "num_direct_cuts": 78,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 7.004992899999706,
-            "nodes": 87
+            "runtime_s": 12.432976900003268,
+            "nodes": 166
           }
         }
       },
@@ -12562,7 +12562,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 4.301046200000201,
+          "runtime_s": 11.880496400000993,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -12582,8 +12582,8 @@
           "num_direct_cuts": 18,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 3.4737285999999585,
-          "nodes": 150
+          "runtime_s": 6.650028599993675,
+          "nodes": 111
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -12602,8 +12602,8 @@
           "num_direct_cuts": 18,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 2.8038522000006196,
-          "nodes": 147
+          "runtime_s": 5.662038800001028,
+          "nodes": 168
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -12622,8 +12622,8 @@
           "num_direct_cuts": 18,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 5.5774403999985225,
-          "nodes": 222
+          "runtime_s": 8.728918499997235,
+          "nodes": 55
         }
       },
       "regret_primitive": {
@@ -13130,7 +13130,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 149.1446419999993
+      "runtime_s": 224.76943870000832
     },
     {
       "name": "MQT grover n=5",
@@ -13158,7 +13158,7 @@
           "cons_log_cost": 171.17991608510934,
           "cons_gamma": 2.2003560838226102e+74,
           "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.011319799999910174,
+          "cons_mip_runtime_s": 0.028233799996087328,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 141.48642729580092,
@@ -13166,17 +13166,17 @@
             "partition": [
               0,
               1,
-              0,
-              0,
-              1
+              1,
+              1,
+              0
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.701185700001588,
-            "nodes": 3
+            "runtime_s": 0.9818077999952948,
+            "nodes": 5
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -13194,8 +13194,8 @@
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.5223401000002923,
-            "nodes": 386
+            "runtime_s": 2.087138799994136,
+            "nodes": 167
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -13204,17 +13204,17 @@
             "partition": [
               0,
               1,
-              1,
-              1,
-              0
+              0,
+              0,
+              1
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.415457900000547,
-            "nodes": 1
+            "runtime_s": 2.0903484000009485,
+            "nodes": 163
           }
         },
         "ibm_ecr": {
@@ -13227,7 +13227,7 @@
           "cons_log_cost": 171.17991608510937,
           "cons_gamma": 2.2003560838226727e+74,
           "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.014914299999873037,
+          "cons_mip_runtime_s": 0.01627609999559354,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 141.48642729580098,
@@ -13244,7 +13244,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.6836640999990777,
+            "runtime_s": 0.8006965000095079,
             "nodes": 5
           },
           "racf_lifted_schumann": {
@@ -13254,17 +13254,17 @@
             "partition": [
               0,
               1,
-              1,
-              1,
-              0
+              0,
+              0,
+              1
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.2738726999996288,
-            "nodes": 338
+            "runtime_s": 3.2358922000130406,
+            "nodes": 659
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -13282,8 +13282,8 @@
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.326492700000017,
-            "nodes": 105
+            "runtime_s": 2.432812900005956,
+            "nodes": 1
           }
         },
         "google_siswap": {
@@ -13296,7 +13296,7 @@
           "cons_log_cost": 171.17991608510934,
           "cons_gamma": 2.2003560838226102e+74,
           "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.014904499999829568,
+          "cons_mip_runtime_s": 0.01685420000285376,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 141.48642729580098,
@@ -13304,16 +13304,16 @@
             "partition": [
               0,
               1,
-              1,
-              1,
-              0
+              0,
+              0,
+              1
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.7956972000010865,
+            "runtime_s": 1.0056951999868033,
             "nodes": 5
           },
           "racf_lifted_schumann": {
@@ -13332,8 +13332,8 @@
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.4266274999990856,
-            "nodes": 321
+            "runtime_s": 1.7479141000076197,
+            "nodes": 263
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -13351,8 +13351,8 @@
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.523063300001013,
-            "nodes": 232
+            "runtime_s": 1.4671531000058167,
+            "nodes": 37
           }
         },
         "rzz_continuous": {
@@ -13365,7 +13365,7 @@
           "cons_log_cost": 171.17991608510937,
           "cons_gamma": 2.2003560838226727e+74,
           "cons_num_optima": 2,
-          "cons_mip_runtime_s": 0.013301499999215594,
+          "cons_mip_runtime_s": 0.017058600002201274,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 141.48642729580098,
@@ -13382,8 +13382,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.6924642000012682,
-            "nodes": 3
+            "runtime_s": 0.673327700002119,
+            "nodes": 5
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -13392,17 +13392,17 @@
             "partition": [
               0,
               1,
-              1,
-              1,
-              0
+              0,
+              0,
+              1
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.6964134000008926,
-            "nodes": 505
+            "runtime_s": 2.1261908000014955,
+            "nodes": 263
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -13411,17 +13411,17 @@
             "partition": [
               0,
               1,
-              1,
-              1,
-              0
+              0,
+              0,
+              1
             ],
             "num_mq_gates": 16,
             "num_lifted_gates": 16,
             "num_direct_cuts": 16,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 1.877799400001095,
-            "nodes": 437
+            "runtime_s": 1.8352290999901015,
+            "nodes": 353
           }
         }
       },
@@ -13442,8 +13442,8 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 2.618152299999565,
-          "nodes": 7
+          "runtime_s": 4.926083099999232,
+          "nodes": 1
         },
         "ufrecht_0anc": {
           "status": "optimal",
@@ -13461,8 +13461,8 @@
           "num_direct_cuts": 6,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 1.8615961000014067,
-          "nodes": 75
+          "runtime_s": 1.9802013000007719,
+          "nodes": 35
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -13473,15 +13473,15 @@
             1,
             0,
             1,
-            1
+            0
           ],
           "num_mq_gates": 6,
           "num_lifted_gates": 0,
           "num_direct_cuts": 6,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 1.2356983000008768,
-          "nodes": 49
+          "runtime_s": 1.9343942999985302,
+          "nodes": 7
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -13499,8 +13499,8 @@
           "num_direct_cuts": 6,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 1.0632814000000508,
-          "nodes": 25
+          "runtime_s": 2.4443860999890603,
+          "nodes": 85
         }
       },
       "regret_primitive": {
@@ -14007,7 +14007,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 33.47194909999962
+      "runtime_s": 48.77671730000293
     },
     {
       "name": "MQT grover n=6",
@@ -14035,7 +14035,7 @@
           "cons_log_cost": 453.64526210995484,
           "cons_gamma": 1.036654592270637e+197,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009391100000357255,
+          "cons_mip_runtime_s": 0.017173700005514547,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 366.1517180041074,
@@ -14053,7 +14053,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 2.0632621999993717,
+            "runtime_s": 3.1334787999949185,
             "nodes": 9
           },
           "racf_lifted_schumann": {
@@ -14073,8 +14073,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 9.657129799999893,
-            "nodes": 865
+            "runtime_s": 6.156715999997687,
+            "nodes": 332
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -14093,8 +14093,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 5.578960900000311,
-            "nodes": 143
+            "runtime_s": 16.00580899999477,
+            "nodes": 339
           }
         },
         "ibm_ecr": {
@@ -14107,7 +14107,7 @@
           "cons_log_cost": 453.64526210995484,
           "cons_gamma": 1.036654592270637e+197,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009474099999351893,
+          "cons_mip_runtime_s": 0.016246200000750832,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 366.15171800410747,
@@ -14125,8 +14125,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 1.3042879000004177,
-            "nodes": 11
+            "runtime_s": 2.9411359000077937,
+            "nodes": 9
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -14145,8 +14145,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 4.206356599999708,
-            "nodes": 423
+            "runtime_s": 6.1378269999986514,
+            "nodes": 425
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -14165,8 +14165,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 4.943123300001389,
-            "nodes": 266
+            "runtime_s": 10.924636700001429,
+            "nodes": 537
           }
         },
         "google_siswap": {
@@ -14179,7 +14179,7 @@
           "cons_log_cost": 453.64526210995484,
           "cons_gamma": 1.036654592270637e+197,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.010348600000725128,
+          "cons_mip_runtime_s": 0.018317099995329045,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 366.1517180041074,
@@ -14197,7 +14197,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 1.4015114000012545,
+            "runtime_s": 2.5059180999960518,
             "nodes": 9
           },
           "racf_lifted_schumann": {
@@ -14217,8 +14217,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 5.071150899999338,
-            "nodes": 343
+            "runtime_s": 5.83091279999644,
+            "nodes": 261
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -14237,8 +14237,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 5.761597400000028,
-            "nodes": 258
+            "runtime_s": 8.711523299993132,
+            "nodes": 201
           }
         },
         "rzz_continuous": {
@@ -14251,7 +14251,7 @@
           "cons_log_cost": 453.64526210995484,
           "cons_gamma": 1.036654592270637e+197,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.009997699999075849,
+          "cons_mip_runtime_s": 0.019158499999321066,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 366.1517180041075,
@@ -14269,8 +14269,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 2.3115161000005173,
-            "nodes": 9
+            "runtime_s": 2.845091200011666,
+            "nodes": 11
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -14289,8 +14289,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 3.974417800000083,
-            "nodes": 294
+            "runtime_s": 6.549923500002478,
+            "nodes": 447
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -14309,8 +14309,8 @@
             "num_direct_cuts": 52,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 6.377715000000535,
-            "nodes": 154
+            "runtime_s": 9.050359899993055,
+            "nodes": 269
           }
         }
       },
@@ -14332,7 +14332,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.013488999999026419,
+          "runtime_s": 0.024975599997560494,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -14341,18 +14341,18 @@
           "gamma": 17045272351.113821,
           "partition": [
             0,
-            0,
             1,
             1,
             0,
-            1
+            1,
+            0
           ],
           "num_mq_gates": 8,
           "num_lifted_gates": 0,
           "num_direct_cuts": 8,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 3.0673386999987997,
+          "runtime_s": 0.9043839000078151,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -14361,19 +14361,19 @@
           "gamma": 43046721.00000006,
           "partition": [
             0,
-            1,
             0,
             1,
-            0,
-            1
+            1,
+            1,
+            0
           ],
           "num_mq_gates": 8,
           "num_lifted_gates": 0,
           "num_direct_cuts": 8,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 1.353013899999496,
-          "nodes": 0
+          "runtime_s": 1.6217124000104377,
+          "nodes": 64
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -14381,10 +14381,10 @@
           "gamma": 17045272351.113821,
           "partition": [
             0,
-            1,
             0,
             1,
             0,
+            1,
             1
           ],
           "num_mq_gates": 8,
@@ -14392,7 +14392,7 @@
           "num_direct_cuts": 8,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.5547585999993316,
+          "runtime_s": 0.77680569999211,
           "nodes": 25
         }
       },
@@ -14900,7 +14900,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 85.1413164000005
+      "runtime_s": 129.1545991000021
     },
     {
       "name": "MQT vbe_ripple_carry_adder n=7",
@@ -14927,7 +14927,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.007350700001552468,
+          "cons_mip_runtime_s": 0.008960000006482005,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -14946,7 +14946,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009209299998474307,
+            "runtime_s": 0.013946100007160567,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -14967,7 +14967,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.056849200000215205,
+            "runtime_s": 0.06496689999767113,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -14988,7 +14988,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0817773999988276,
+            "runtime_s": 0.06612890001269989,
             "nodes": 1
           }
         },
@@ -15002,7 +15002,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.005461400000058347,
+          "cons_mip_runtime_s": 0.005823700004839338,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -15021,7 +15021,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.009113699999943492,
+            "runtime_s": 0.01509749999968335,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -15042,7 +15042,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.04921199999989767,
+            "runtime_s": 0.06341509999765549,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -15063,7 +15063,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.044023399999787216,
+            "runtime_s": 0.049927000000025146,
             "nodes": 1
           }
         },
@@ -15077,7 +15077,7 @@
           "cons_log_cost": 6.591673732008658,
           "cons_gamma": 729.0000000000001,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.00525759999982256,
+          "cons_mip_runtime_s": 0.008326399998622946,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 6.591673732008658,
@@ -15096,7 +15096,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.01078129999950761,
+            "runtime_s": 0.01622740000311751,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -15117,7 +15117,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.07536310000068625,
+            "runtime_s": 0.09146319999126717,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -15138,7 +15138,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0529065000009723,
+            "runtime_s": 0.0540154999907827,
             "nodes": 1
           }
         },
@@ -15152,7 +15152,7 @@
           "cons_log_cost": 8.354420906047745,
           "cons_gamma": 4248.923373939974,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.006266000000323402,
+          "cons_mip_runtime_s": 0.009064300000318326,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 8.354420906047745,
@@ -15171,7 +15171,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.023608699999385863,
+            "runtime_s": 0.034493400002247654,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -15192,8 +15192,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.32752570000047854,
-            "nodes": 1
+            "runtime_s": 0.5062621999968542,
+            "nodes": 0
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -15213,7 +15213,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.266987799999697,
+            "runtime_s": 0.2979607000015676,
             "nodes": 19
           }
         }
@@ -15237,7 +15237,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.06905259999984992,
+          "runtime_s": 0.09905299999809358,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -15258,8 +15258,8 @@
           "num_direct_cuts": 1,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.09569339999870863,
-          "nodes": 1
+          "runtime_s": 0.2801245000009658,
+          "nodes": 0
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -15279,8 +15279,8 @@
           "num_direct_cuts": 1,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.1366648000002897,
-          "nodes": 3
+          "runtime_s": 0.1799134999891976,
+          "nodes": 1
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -15300,8 +15300,8 @@
           "num_direct_cuts": 1,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.15520180000021355,
-          "nodes": 1
+          "runtime_s": 0.3609625999961281,
+          "nodes": 19
         }
       },
       "regret_primitive": {
@@ -15808,7 +15808,7 @@
         "executable_counted": true,
         "executable_consolidated": true
       },
-      "runtime_s": 3.8624806000007084
+      "runtime_s": 5.420391699997708
     },
     {
       "name": "MQT full_adder n=8",
@@ -15835,7 +15835,7 @@
           "cons_log_cost": 21.10329096676793,
           "cons_gamma": 1462321336.8466916,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.02891309999904479,
+          "cons_mip_runtime_s": 0.0655722999945283,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -15855,8 +15855,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.13339079999968817,
-            "nodes": 2
+            "runtime_s": 0.24172249999537598,
+            "nodes": 3
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -15877,8 +15877,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.24397079999835114,
-            "nodes": 1
+            "runtime_s": 0.23066250000556465,
+            "nodes": 7
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -15899,7 +15899,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.17218839999986812,
+            "runtime_s": 0.391548799991142,
             "nodes": 1
           }
         },
@@ -15913,7 +15913,7 @@
           "cons_log_cost": 21.10329096676793,
           "cons_gamma": 1462321336.8466916,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.02780220000022382,
+          "cons_mip_runtime_s": 0.07122169999638572,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -15933,8 +15933,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.13976779999939026,
-            "nodes": 2
+            "runtime_s": 0.25341829999524634,
+            "nodes": 3
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -15955,8 +15955,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.2761513000004925,
-            "nodes": 1
+            "runtime_s": 0.2529097000078764,
+            "nodes": 7
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -15977,7 +15977,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.1601223999987269,
+            "runtime_s": 0.34776309999870136,
             "nodes": 1
           }
         },
@@ -15991,7 +15991,7 @@
           "cons_log_cost": 21.103290966767926,
           "cons_gamma": 1462321336.8466864,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.026314800001273397,
+          "cons_mip_runtime_s": 0.0588897999987239,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 17.168156776243173,
@@ -16011,8 +16011,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.22317719999955443,
-            "nodes": 2
+            "runtime_s": 0.34815160000289325,
+            "nodes": 1
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -16033,8 +16033,8 @@
             "num_direct_cuts": 2,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.43758099999831757,
-            "nodes": 1
+            "runtime_s": 0.2126023000018904,
+            "nodes": 7
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -16055,7 +16055,7 @@
             "num_direct_cuts": 2,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.18536130000029516,
+            "runtime_s": 0.4522549999965122,
             "nodes": 1
           }
         },
@@ -16069,7 +16069,7 @@
           "cons_log_cost": 16.733679372946035,
           "cons_gamma": 18507365.999645386,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.011255800000071758,
+          "cons_mip_runtime_s": 0.02378329999919515,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 16.733679372946035,
@@ -16089,8 +16089,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.21681680000074266,
-            "nodes": 1
+            "runtime_s": 0.3034281000000192,
+            "nodes": 0
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -16111,7 +16111,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.06248050000067451,
+            "runtime_s": 0.0948387999960687,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -16133,7 +16133,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.0656992000003811,
+            "runtime_s": 0.09826089999114629,
             "nodes": 0
           }
         }
@@ -16158,8 +16158,8 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.5403461999994761,
-          "nodes": 1
+          "runtime_s": 0.21948330001032446,
+          "nodes": 0
         },
         "ufrecht_0anc": {
           "status": "optimal",
@@ -16180,7 +16180,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.09123639999961597,
+          "runtime_s": 0.4609755999990739,
           "nodes": 1
         },
         "schumann_1anc": {
@@ -16202,7 +16202,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.2776458999996976,
+          "runtime_s": 0.22571230000176,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -16224,8 +16224,8 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.16308130000106758,
-          "nodes": 1
+          "runtime_s": 0.23732919999747537,
+          "nodes": 9
         }
       },
       "regret_primitive": {
@@ -16732,7 +16732,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 7.514599100000851
+      "runtime_s": 10.834575700006098
     },
     {
       "name": "MQT half_adder n=7",
@@ -16759,7 +16759,7 @@
           "cons_log_cost": 21.537768370065063,
           "cons_gamma": 2258052086.770038,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.03615250000075321,
+          "cons_mip_runtime_s": 0.05525100001250394,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 18.471588986134574,
@@ -16778,7 +16778,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06393159999970521,
+            "runtime_s": 0.0984255000075791,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -16799,7 +16799,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.055022700000336044,
+            "runtime_s": 0.0959071999968728,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -16820,7 +16820,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.06405040000026929,
+            "runtime_s": 0.0852434000116773,
             "nodes": 1
           }
         },
@@ -16834,7 +16834,7 @@
           "cons_log_cost": 21.537768370065063,
           "cons_gamma": 2258052086.770038,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.04091369999878225,
+          "cons_mip_runtime_s": 0.05022770000505261,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 18.471588986134574,
@@ -16853,7 +16853,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.06266499999946973,
+            "runtime_s": 0.09122729999944568,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -16874,7 +16874,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.05565200000091863,
+            "runtime_s": 0.0752916999917943,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -16895,7 +16895,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.060205199999472825,
+            "runtime_s": 0.09321120000095107,
             "nodes": 1
           }
         },
@@ -16909,7 +16909,7 @@
           "cons_log_cost": 21.537768370065063,
           "cons_gamma": 2258052086.770038,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.019623600001068553,
+          "cons_mip_runtime_s": 0.050826999999117106,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 18.471588986134574,
@@ -16928,7 +16928,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.16475290000016685,
+            "runtime_s": 0.272767999995267,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -16949,7 +16949,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.0509953000000678,
+            "runtime_s": 0.08363100000133272,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -16970,7 +16970,7 @@
             "num_direct_cuts": 1,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.06359239999983402,
+            "runtime_s": 0.08453819999704137,
             "nodes": 1
           }
         },
@@ -16984,7 +16984,7 @@
           "cons_log_cost": 14.970932198906954,
           "cons_gamma": 3175361.9979337766,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.01599999999962165,
+          "cons_mip_runtime_s": 0.02042519999668002,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 14.970932198906954,
@@ -17003,8 +17003,8 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.1974436999989848,
-            "nodes": 1
+            "runtime_s": 0.3242245000001276,
+            "nodes": 3
           },
           "racf_lifted_schumann": {
             "status": "optimal",
@@ -17024,8 +17024,8 @@
             "num_direct_cuts": 3,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.09863519999998971,
-            "nodes": 5
+            "runtime_s": 0.18267850000120234,
+            "nodes": 7
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -17045,8 +17045,8 @@
             "num_direct_cuts": 3,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.1572117999985494,
-            "nodes": 11
+            "runtime_s": 0.426955499991891,
+            "nodes": 0
           }
         }
       },
@@ -17069,8 +17069,8 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.5082738999990397,
-          "nodes": 0
+          "runtime_s": 2.0366074000048684,
+          "nodes": 1
         },
         "ufrecht_0anc": {
           "status": "optimal",
@@ -17090,8 +17090,8 @@
           "num_direct_cuts": 2,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.10917309999967983,
-          "nodes": 5
+          "runtime_s": 0.23082540000905283,
+          "nodes": 7
         },
         "schumann_1anc": {
           "status": "optimal",
@@ -17111,7 +17111,7 @@
           "num_direct_cuts": 2,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.22904059999927995,
+          "runtime_s": 0.4646536000072956,
           "nodes": 1
         },
         "schumann_1anc_counted": {
@@ -17132,7 +17132,7 @@
           "num_direct_cuts": 3,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.2086023000010755,
+          "runtime_s": 0.2121408000093652,
           "nodes": 5
         }
       },
@@ -17640,7 +17640,7 @@
         "executable_counted": true,
         "executable_consolidated": false
       },
-      "runtime_s": 4.338283600000068
+      "runtime_s": 8.897210700000869
     },
     {
       "name": "MQT hrs_cumulative_multiplier n=5",
@@ -17667,7 +17667,7 @@
           "cons_log_cost": 84.05489598306848,
           "cons_gamma": 3.1957846204402346e+36,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.0025681999995867955,
+          "cons_mip_runtime_s": 0.003450800009886734,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 66.21818172377772,
@@ -17684,7 +17684,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.49378710000019055,
+            "runtime_s": 0.7459615999978269,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -17703,8 +17703,8 @@
             "num_direct_cuts": 10,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.6639648000000307,
-            "nodes": 45
+            "runtime_s": 0.5728638000000501,
+            "nodes": 43
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -17722,7 +17722,7 @@
             "num_direct_cuts": 10,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.48519060000035097,
+            "runtime_s": 0.834675200007041,
             "nodes": 1
           }
         },
@@ -17736,7 +17736,7 @@
           "cons_log_cost": 84.05489598306848,
           "cons_gamma": 3.1957846204402346e+36,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.001933699999426608,
+          "cons_mip_runtime_s": 0.0030364999984158203,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 66.21818172377772,
@@ -17753,7 +17753,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.37247190000016417,
+            "runtime_s": 0.978539500007173,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -17772,8 +17772,8 @@
             "num_direct_cuts": 10,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.6377099000001181,
-            "nodes": 17
+            "runtime_s": 0.7038903999928152,
+            "nodes": 41
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -17791,7 +17791,7 @@
             "num_direct_cuts": 10,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.4923583999989205,
+            "runtime_s": 0.7775955999968573,
             "nodes": 1
           }
         },
@@ -17805,7 +17805,7 @@
           "cons_log_cost": 87.04486584770504,
           "cons_gamma": 6.354844318921314e+37,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.0024479999992763624,
+          "cons_mip_runtime_s": 0.0035428999981377274,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 77.46152541431758,
@@ -17822,7 +17822,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.3180517000000691,
+            "runtime_s": 0.5154891999991378,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -17841,8 +17841,8 @@
             "num_direct_cuts": 8,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.7581530000006751,
-            "nodes": 1
+            "runtime_s": 0.6816630999965128,
+            "nodes": 13
           },
           "racf_lifted_schumann_counted": {
             "status": "optimal",
@@ -17860,7 +17860,7 @@
             "num_direct_cuts": 8,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.36715449999974226,
+            "runtime_s": 0.576794599997811,
             "nodes": 31
           }
         },
@@ -17874,7 +17874,7 @@
           "cons_log_cost": 71.13327117032955,
           "cons_gamma": 7.812448167716159e+30,
           "cons_num_optima": 1,
-          "cons_mip_runtime_s": 0.0029948999999760417,
+          "cons_mip_runtime_s": 0.00357659999281168,
           "racf_lifted_sw_only": {
             "status": "optimal",
             "log_cost": 68.50283705158428,
@@ -17891,7 +17891,7 @@
             "num_direct_cuts": 0,
             "max_ancillas": 0,
             "certified": true,
-            "runtime_s": 0.20682830000077956,
+            "runtime_s": 0.3321989999967627,
             "nodes": 1
           },
           "racf_lifted_schumann": {
@@ -17910,7 +17910,7 @@
             "num_direct_cuts": 5,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.25784849999945436,
+            "runtime_s": 0.5519386999949347,
             "nodes": 1
           },
           "racf_lifted_schumann_counted": {
@@ -17929,7 +17929,7 @@
             "num_direct_cuts": 5,
             "max_ancillas": 1,
             "certified": true,
-            "runtime_s": 0.2039150000000518,
+            "runtime_s": 0.30592760001309216,
             "nodes": 1
           }
         }
@@ -17951,7 +17951,7 @@
           "num_direct_cuts": 0,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.42004049999923154,
+          "runtime_s": 0.5663539000088349,
           "nodes": 1
         },
         "ufrecht_0anc": {
@@ -17970,7 +17970,7 @@
           "num_direct_cuts": 11,
           "max_ancillas": 0,
           "certified": true,
-          "runtime_s": 0.689846999999645,
+          "runtime_s": 0.7046298000059323,
           "nodes": 35
         },
         "schumann_1anc": {
@@ -17989,8 +17989,8 @@
           "num_direct_cuts": 12,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.855175099999542,
-          "nodes": 94
+          "runtime_s": 1.0196934999985388,
+          "nodes": 69
         },
         "schumann_1anc_counted": {
           "status": "optimal",
@@ -18008,8 +18008,8 @@
           "num_direct_cuts": 12,
           "max_ancillas": 1,
           "certified": true,
-          "runtime_s": 0.47491989999980433,
-          "nodes": 1
+          "runtime_s": 1.0431456999940565,
+          "nodes": 59
         }
       },
       "regret_primitive": {
@@ -18516,7 +18516,7 @@
         "executable_counted": false,
         "executable_consolidated": false
       },
-      "runtime_s": 14.877529100000174
+      "runtime_s": 22.41261790000135
     }
   ]
 }

@@ -3,7 +3,7 @@
 Supports:
 - 3-qubit gates: CCP(alpha), CCZ, CCX (full S_3 Sleator-Weinfurter lowering + direct ZX cut).
 - 4-qubit gates: C^3P(alpha), C^3Z/MCZ(4), C^3X/MCX(4) (S_4-symmetric recursive SW lowering
-  covering both 2+2 and 1+3 zero-CX cuts + direct ZX cut).
+  with zero-CX 2+2 cuts, Gray-code network with zero-CX 1+3 cuts, + direct cuts).
 - General k-qubit (k >= 5) MCZ / MCX gates: Qiskit lowered consolidated 2q baseline + direct ZX cut.
 - Certified 3-qubit pattern lifting for already-lowered circuits (including post-opt3
   consolidated Sleator-Weinfurter and 6-CX Toffoli blocks) via exact operator-Schmidt rank-2
@@ -117,18 +117,21 @@ def _append_sw_c3p_22(qc: QuantumCircuit, a: int, b: int, c: int, d: int, alpha:
     _append_sw_ccp(qc, c, d, a, half)
 
 
-def _append_sw_c3p_13(qc: QuantumCircuit, a: int, b: int, c: int, d: int, alpha: float) -> None:
-    """Append recursive Barenco-Sleator-Weinfurter C^3P(alpha) isolating {a}|{b,c,d}.
+def _append_gray_c3p(qc: QuantumCircuit, a: int, b: int, c: int, d: int, alpha: float) -> None:
+    """Append the Gray-code network of Barenco et al. (1995, Lemma 7.1) for C^3P(alpha), isolating {d}|{a,b,c}.
 
-    Outer CX pair sits on (b, c); inner CCPs place their heavy CX pairs on (c, d) and (b, d),
-    so zero CX gates touch wire a.
+    Seven CP(+-alpha/4) act on d, controlled by the parities of a, b, c; six CX compute the parities.
+    The recursive form with every wire ordering reduces to it once two canceling phase gates are removed.
     """
-    half = 0.5 * alpha
-    _append_sw_ccp(qc, c, d, a, half)
-    qc.cx(b, c)
-    _append_sw_ccp(qc, c, d, a, -half)
-    qc.cx(b, c)
-    _append_sw_ccp(qc, b, d, a, half)
+    quarter = 0.25 * alpha
+    qc.cp(quarter, a, d)
+    qc.cx(a, b)
+    qc.cp(-quarter, b, d)
+    qc.cx(a, b)
+    qc.cp(quarter, b, d)
+    for sign, control in ((-1, b), (1, a), (-1, b), (1, a)):
+        qc.cx(control, c)
+        qc.cp(sign * quarter, c, d)
 
 
 def and_ancilla_realization(
@@ -377,33 +380,28 @@ def build_candidates_for_gate(
                         description=f"Recursive SW 4q isolating {{{a},{b}}}|{{{c},{d}}}",
                     )
                 )
-        # Family 2: 1+3 zero-CX splits {a} | {b,c,d} (full S_4 closure)
+        # Family 2: Gray-code networks, zero-CX splits {d} | {a,b,c} (full S_4 closure)
         for perm in permutations(qubits):
             a, b, c, d = perm
-            weights = {}
-            for edge, val in (
-                (_edge_key(b, c), 2.0 * LOG_CX_OVERHEAD),
-                (_edge_key(c, d), 4.0 * LOG_CX_OVERHEAD),
-                (_edge_key(b, d), 2.0 * LOG_CX_OVERHEAD),
-                (_edge_key(d, a), 6.0 * w_cp4),
-                (_edge_key(c, a), 2.0 * w_cp4),
-                (_edge_key(b, a), 1.0 * w_cp4),
-            ):
-                weights[edge] = weights.get(edge, 0.0) + val
-            sig = tuple((e, round(w, 12)) for e, w in sorted(weights.items()))
-            if sig not in seen_signatures:
-                seen_signatures.add(sig)
-                candidates.append(
-                    CandidateDecomposition(
-                        candidate_id=f"sw4_13_{a}_{b}_{c}_{d}",
-                        kind="2q_lowering",
-                        edge_log_weights=tuple(sorted(weights.items())),
-                        ancillas_required=0,
-                        permutation=perm,
-                        strategy="sw4_13",
-                        description=f"Recursive SW 4q isolating {{{a}}}|{{{b},{c},{d}}}",
-                    )
+            weights = {
+                _edge_key(a, b): 2.0 * LOG_CX_OVERHEAD,
+                _edge_key(b, c): 2.0 * LOG_CX_OVERHEAD,
+                _edge_key(a, c): 2.0 * LOG_CX_OVERHEAD,
+                _edge_key(a, d): 1.0 * w_cp4,
+                _edge_key(b, d): 2.0 * w_cp4,
+                _edge_key(c, d): 4.0 * w_cp4,
+            }
+            candidates.append(
+                CandidateDecomposition(
+                    candidate_id=f"gray4_{a}_{b}_{c}_{d}",
+                    kind="2q_lowering",
+                    edge_log_weights=tuple(sorted(weights.items())),
+                    ancillas_required=0,
+                    permutation=perm,
+                    strategy="gray4",
+                    description=f"Gray-code 4q network isolating {{{d}}}|{{{a},{b},{c}}}",
                 )
+            )
     else:
         weights = _default_qiskit_lowered_edge_weights(gate_kind, qubits, alpha, target_local_index)
         candidates.append(
@@ -521,9 +519,9 @@ def append_candidate_to_circuit(
         elif candidate.strategy == "sw4_22":
             a, b, c, d = candidate.permutation
             _append_sw_c3p_22(qc, a, b, c, d, alpha)
-        elif candidate.strategy == "sw4_13":
+        elif candidate.strategy == "gray4":
             a, b, c, d = candidate.permutation
-            _append_sw_c3p_13(qc, a, b, c, d, alpha)
+            _append_gray_c3p(qc, a, b, c, d, alpha)
         elif candidate.strategy == "as_lowered":
             raise ValueError("'as_lowered' candidates are realized from the source circuit by build_realized_circuit")
         elif candidate.strategy == "qiskit_lowered":

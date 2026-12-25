@@ -132,6 +132,9 @@ scripts/*
 !scripts/run_chain_cut_optimality.py
 !scripts/run_chain_cut_readout.py
 !scripts/run_ccz_multi_round_cut.py
+!scripts/run_chain_cut_noise.py
+!scripts/run_racf_cost_checks.py
+!scripts/run_racf_fragment_family.py
 
 # Local submission deliverables
 submission/

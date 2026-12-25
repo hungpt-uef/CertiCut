@@ -10,7 +10,7 @@ Under the independent gate-level quasiprobability-decomposition (QPD) model of Q
 - set-level regret ($\Delta$, $\Delta^{\max}$) between representations and a scale-invariant $\ell_1$ stability certificate;
 - two-qubit block consolidation with Weyl-formula cost checks;
 - executable four-qubit circuits on which no tested compiler pass removes the representation dependence;
-- **representation-aware cut finding (RACF)**, which chooses each multi-qubit gate's decomposition (Sleator–Weinfurter orderings, ancilla-free or one-ancilla ZX cuts, an ancilla-free chain cut of multi-controlled phases, and an ancilla rewrite for controlled phases with other angles) jointly with the partition (`certicut/optimization/racf.py`);
+- **representation-aware cut finding (RACF)**, which chooses each multi-qubit gate's decomposition (Sleator–Weinfurter orderings and Gray-code networks, ancilla-free or one-ancilla ZX cuts, an ancilla-free chain cut of multi-controlled phases, and an ancilla rewrite for controlled phases with other angles) jointly with the partition (`certicut/optimization/racf.py`);
 - benchmarks on four hardware gate sets, finite-shot QPD simulations, and a QAOA amortization experiment.
 
 ## Quick start
@@ -38,12 +38,16 @@ py -3.11 -m venv .venv
 | `scripts/run_racf_zx_finite_shot.py` | Sect. VI-D and Appendix D: finite-shot run of the ancilla-free direct cuts (chain cut and Ufrecht et al.) |
 | `scripts/run_chain_cut_dynamic.py` | Sect. VI-D and Appendix D: chain cut executed as dynamic circuits (nested `if_test`, no ancilla) |
 | `scripts/run_racf_ablation.py` | Sect. VI-C: RACF against a fixed direct-cut rule and a two-stage choice |
+| `scripts/run_racf_cost_checks.py` | Sect. V-D and VI-B: optimum over all two-qubit candidates after consolidation, and the CCZ cost at which each adder becomes executable |
+| `scripts/run_racf_fragment_family.py` | Table VII: circuits whose controlled phases join three fragments |
 | `scripts/run_racf_wire_mip.py` | Sect. VI-C and Appendix C: RACF with gate and wire cuts in one MIP (`certicut.optimization.racf_wire`) |
-| `scripts/run_chain_cut_optimality.py` | Sect. V-C and Appendix A: numerical search for cuts cheaper than the chain cut that also use one round of adaptive measurements between two outcome-independent unitaries. For CCZ none exists; `tests/test_ccz_optimality_proof.py` checks each step of the proof |
+| `scripts/run_chain_cut_optimality.py` | Sect. V-C and Appendix A: numerical search for ancilla-free cuts cheaper than the chain cut that also use one round of adaptive measurements between two outcome-independent unitaries. For CCZ none exists; `tests/test_ccz_optimality_proof.py` checks each step of the proof |
 | `scripts/run_ccz_multi_round_cut.py` | Sect. V-C and Appendix A: numerical cut of CCZ with a further unitary between two rounds of measurements (overhead 12.03); `--verify` checks the stored cut |
+| `scripts/run_chain_cut_noise.py` | Sect. V-C, VI-D and Appendix D: CX count of the CCZ cuts, and their worst-case bias under gate noise and unequal readout errors |
+| `scripts/run_racf_wire_mip.py --locc` | Sect. VI-C: wire cuts with classical communication (cost 9) on the 20 gate-set circuits |
 | `scripts/run_chain_cut_readout.py` | Appendix D: exact effect of mid-circuit readout errors on the CCZ cuts |
 | `scripts/verify_conditioned_ccz_cut.py` | Sect. V-C: checks the numerical CCZ cut with conditioned gates (overhead 11.75) |
-| `scripts/run_stability_amortization.py` | Table VI and Fig. 5: stability-certificate amortization |
+| `scripts/run_stability_amortization.py` | Table VIII and Fig. 5: stability-certificate amortization |
 | `scripts/run_normalization_limits_benchmark.py` | Table II and Fig. 3: CCP and Toffoli counterexamples across eight pipelines |
 | `scripts/run_locc_wire_cut_check.py` | LOCC wire-cut enumeration |
 | `scripts/run_benchmarks.py` | 96-pair MQT Bench study (regime counts in Sect. III) |

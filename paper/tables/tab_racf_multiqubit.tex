@@ -1,12 +1,12 @@
 \begin{table*}[t]
-\caption{RACF on circuits with multi-qubit gates (balanced $K=2$). RACF values are optimal for the MIP objective. Values above $10^4$ are written as $10^x$, with a second decimal where one decimal would make different entries of a row look equal; $^\dagger$ not converged; -- not run. Columns are defined in Sect.~\ref{sec:exp-racf}.}\label{tab:racf}
+\caption{RACF on circuits with multi-qubit gates (balanced $K=2$). RACF values are optimal for the MIP objective. Values above $10^4$ are written as $10^x$, with a second decimal where one decimal would make different entries of a row look equal; $^\dagger$ not converged; -- not run. ``Tamura'' uses the partition that is optimal for the compiled circuit, not one chosen for that method, and pays for the other gates cut there. Columns are defined in Sect.~\ref{sec:exp-racf}.}\label{tab:racf}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3.2pt}%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
  & & & & & \multicolumn{4}{c}{RACF} & \\
 \cmidrule(lr){6-9}
-Circuit & $n$ & Compiled & Qiskit & Best fixed SW & SW & + direct, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
+Circuit & $n$ & Compiled & Qiskit & Best fixed SW & 2q QPD & + direct, 0 anc. & + 1 anc. & + 1 anc. & Tamura\\
  & & & cut finder & & & & (in capacity) & (+1 width) & (2 anc.)\\
 \midrule
 $\mathrm{CCP}(\pi/4)\cdot R_{ZZ}$ & 4 & 302.53 & 302.53 & 7.22 & 7.22 & 3.98 & 3.98 & 3.12 & --\\
@@ -14,7 +14,7 @@ $\mathrm{CCZ}\cdot R_{ZZ}$ & 4 & 912.39 & 912.39 & 197.99 & 197.99 & 12.52 & 12.
 Toffoli carry-fanout & 4 & 4{,}248.92 & 4{,}248.92 & 197.99 & 197.99 & 12.52 & 12.52 & 9.00 & 729.00\\
 Modular $\mathrm{CCP}(\pi/4)$ & 24 & 302.53 & -- & 7.22 & 7.22 & 3.98 & 3.98 & 3.12 & --\\
 Modular Toffoli & 24 & 4{,}248.92 & -- & 197.99 & 197.99 & 12.52 & 12.52 & 9.00 & 729.00\\
-$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 6 & $10^{6.0}$ & $10^{4.6}$ & -- & 25.08 & 4.28 & 4.28 & 3.12 & --\\
+$\mathrm{C}^3\mathrm{P}(\pi/4)$ bridge & 6 & $10^{6.0}$ & $10^{4.6}$ & -- & 12.26 & 4.28 & 4.28 & 3.12 & --\\
 $\mathrm{C}^3\mathrm{X}$ bridge & 6 & $10^{6.2}$ & $10^{6.0}$ & -- & 2{,}451.86 & 13.86 & 13.86 & 9.00 & 6{,}561.00\\
 $\mathrm{C}^3\mathrm{X}$ bridge & 8 & 9.00 & -- & -- & 9.00 & 9.00 & 9.00 & 9.00 & 9.00\\
 Cuccaro adder, 3 bits & 8 & $10^{9.2}$ & $10^{4.82}$ & -- & $10^{7.5}$ & $10^{5.1}$ & $10^{5.1}$ & $10^{4.77}$ & $10^{7.6}$\\

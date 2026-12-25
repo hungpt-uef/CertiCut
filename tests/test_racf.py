@@ -146,17 +146,17 @@ def test_all_4q_sw_candidates_exact_unitary_and_zero_cx_cuts(alpha: float) -> No
         for e, w in cand.weight_map().items():
             assert isclose(recomputed[e], w, rel_tol=1e-12, abs_tol=1e-12)
 
-    # Every balanced 2+2 bipartition and every 1+3 split admits a 0-CX crossing candidate
-    # (and at alpha = pi, a 2-CX + 3-CP candidate can be strictly cheaper than 9-CP on 1+3 splits!)
+    # Every split admits a candidate without crossing CX: nine CP on 2+2 (recursive), seven on 1+3 (Gray code).
+    # At alpha = pi, a candidate with 2 crossing CX and 3 CP is even cheaper on 1+3 splits.
     w_cp4 = 2.0 * log(1.0 + 2.0 * abs(np.sin(0.125 * alpha)))
-    expected_9_cp = 9.0 * w_cp4
     for part in [(0, 0, 1, 1), (0, 1, 0, 1), (0, 1, 1, 0), (0, 1, 1, 1), (1, 0, 1, 1), (1, 1, 0, 1), (1, 1, 1, 0)]:
         costs = [
             sum(w for (u, v), w in cand.edge_log_weights if part[u] != part[v])
             for cand in cands
         ]
-        assert any(isclose(c, expected_9_cp, rel_tol=1e-10, abs_tol=1e-10) for c in costs)
-        assert min(costs) <= expected_9_cp + 1e-10
+        expected = (9.0 if sum(part) == 2 else 7.0) * w_cp4
+        assert any(isclose(c, expected, rel_tol=1e-10, abs_tol=1e-10) for c in costs)
+        assert min(costs) <= expected + 1e-10
 
 
 # ---------------------------------------------------------------------------

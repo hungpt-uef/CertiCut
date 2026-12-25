@@ -1,6 +1,6 @@
 {
   "fragments": 4,
-  "wire_overhead": 16,
+  "wire_overhead": 16.0,
   "time_limit_s": 100.0,
   "benchmarks": [
     {
@@ -636,7 +636,7 @@
         "wire_cuts": 0,
         "direct_cuts": 12,
         "segments": 84,
-        "runtime_s": 99.35069250000015,
+        "runtime_s": 99.87632819999999,
         "status": "timelimit",
         "input": "logical"
       },
@@ -646,7 +646,7 @@
         "wire_cuts": 0,
         "direct_cuts": 12,
         "segments": 84,
-        "runtime_s": 99.87385149999864,
+        "runtime_s": 99.86732240000856,
         "status": "timelimit",
         "input": "logical"
       },
@@ -656,7 +656,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 540,
-        "runtime_s": 100.30511000000115,
+        "runtime_s": 99.75915499999246,
         "status": "timelimit",
         "input": "compiled"
       },
@@ -684,7 +684,7 @@
         "wire_cuts": 0,
         "direct_cuts": 18,
         "segments": 120,
-        "runtime_s": 99.44362490000094,
+        "runtime_s": 99.85213670000667,
         "status": "timelimit",
         "input": "logical"
       },
@@ -694,7 +694,7 @@
         "wire_cuts": 0,
         "direct_cuts": 18,
         "segments": 120,
-        "runtime_s": 99.9566348999997,
+        "runtime_s": 99.22974569999496,
         "status": "timelimit",
         "input": "logical"
       },
@@ -704,7 +704,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 1428,
-        "runtime_s": 104.27861380000104,
+        "runtime_s": 103.24952840000333,
         "status": "timelimit",
         "input": "compiled"
       },
@@ -732,7 +732,7 @@
         "wire_cuts": 0,
         "direct_cuts": 6,
         "segments": 27,
-        "runtime_s": 99.34690650000084,
+        "runtime_s": 99.98475099999632,
         "status": "timelimit",
         "input": "logical"
       },
@@ -742,7 +742,7 @@
         "wire_cuts": 0,
         "direct_cuts": 6,
         "segments": 27,
-        "runtime_s": 100.06215350000093,
+        "runtime_s": 99.64099200000055,
         "status": "timelimit",
         "input": "logical"
       },
@@ -752,7 +752,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 294,
-        "runtime_s": 99.72681039999952,
+        "runtime_s": 100.01287650001177,
         "status": "timelimit",
         "input": "compiled"
       },
@@ -1374,7 +1374,7 @@
         "wire_cuts": 0,
         "direct_cuts": 1,
         "segments": 8,
-        "runtime_s": 0.04579139999987092,
+        "runtime_s": 0.05839839999680407,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1384,7 +1384,7 @@
         "wire_cuts": 0,
         "direct_cuts": 1,
         "segments": 8,
-        "runtime_s": 0.11544839999987744,
+        "runtime_s": 0.15575219999300316,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1400,7 +1400,7 @@
           0
         ],
         "segments": 38,
-        "runtime_s": 3.8483141000015166,
+        "runtime_s": 2.8994938999967417,
         "status": "optimal",
         "input": "compiled"
       },
@@ -1428,7 +1428,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 12,
-        "runtime_s": 0.026324499998736428,
+        "runtime_s": 0.01706890000787098,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1438,7 +1438,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 12,
-        "runtime_s": 0.020968999999240623,
+        "runtime_s": 0.019523900002241135,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1448,7 +1448,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 42,
-        "runtime_s": 0.021383799999966868,
+        "runtime_s": 0.01743119998718612,
         "status": "infeasible",
         "input": "compiled"
       },
@@ -1476,7 +1476,7 @@
         "wire_cuts": 0,
         "direct_cuts": 1,
         "segments": 10,
-        "runtime_s": 0.04292359999999462,
+        "runtime_s": 0.025530400002026,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1486,7 +1486,7 @@
         "wire_cuts": 0,
         "direct_cuts": 1,
         "segments": 10,
-        "runtime_s": 0.0714378000011493,
+        "runtime_s": 0.060570200002985075,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1502,7 +1502,7 @@
           0
         ],
         "segments": 32,
-        "runtime_s": 3.5357186000001093,
+        "runtime_s": 2.9465125999995507,
         "status": "optimal",
         "input": "compiled"
       },
@@ -1530,7 +1530,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 14,
-        "runtime_s": 0.05801210000026913,
+        "runtime_s": 0.04473510000389069,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1540,7 +1540,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 14,
-        "runtime_s": 0.5730363000002399,
+        "runtime_s": 0.2370504999998957,
         "status": "infeasible",
         "input": "logical"
       },
@@ -1550,7 +1550,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 36,
-        "runtime_s": 0.059546800001044176,
+        "runtime_s": 0.05394140000862535,
         "status": "infeasible",
         "input": "compiled"
       },
@@ -2022,7 +2022,7 @@
           0
         ],
         "segments": 8,
-        "runtime_s": 1.3014437000001635,
+        "runtime_s": 1.0137055999948643,
         "status": "optimal",
         "input": "logical"
       },
@@ -2038,7 +2038,7 @@
           0
         ],
         "segments": 8,
-        "runtime_s": 3.0493730000016512,
+        "runtime_s": 2.7802968000032706,
         "status": "optimal",
         "input": "logical"
       },
@@ -2048,7 +2048,7 @@
         "wire_cuts": 0,
         "direct_cuts": 0,
         "segments": 68,
-        "runtime_s": 31.340535700001055,
+        "runtime_s": 28.594569399996544,
         "status": "infeasible",
         "input": "compiled"
       },
